@@ -4,12 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProjectWiki Graph</title>
+<script id="themeInit">
+try { document.documentElement.dataset.theme = localStorage.getItem("projectwiki-theme") === "light" ? "light" : "dark"; }
+catch (_) { document.documentElement.dataset.theme = "dark"; }
+</script>
 <script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
 <style>
 :root {
   color-scheme: dark;
   --bg: #1e1e1e; --panel: #262626; --text: #dedede; --muted: #a3a3a3; --line: #363636;
   --accent: #b49af4; --ok: #7cbb9c; --bad: #e98b90; --chip: #333136; --rail: #202020;
+  --node-label: #b8b5bf; --node-outline: #eee9f8; --edge: #66616e; --edge-inferred: #45424b;
+  --edge-hover: #a394bb; --edge3d: #a29aaa; --edge3d-inferred: #736b80;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9fc; --panel: #f1f0f5; --rail: #eae9ef; --text: #302d38; --muted: #696472;
+  --line: #d8d5e0; --chip: #e8e5ee; --accent: #7050aa; --ok: #287449; --bad: #b83d4b;
+  --node-label: #534d60; --node-outline: #493666; --edge: #96909f; --edge-inferred: #b6b0bd;
+  --edge-hover: #7050aa; --edge3d: #81768f; --edge3d-inferred: #aaa0b5;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
@@ -156,6 +169,36 @@ body[data-approved] .edit-control, body:not([data-approved]) #approvalNotice { d
 .changeList li { margin-bottom: 8px; overflow-wrap: anywhere; }
 .hint { color: var(--muted); font-size: 12px; }
 code { color: #bba6db; overflow-wrap: anywhere; }
+[data-theme="light"] button:hover { background: #ded8e9; }
+[data-theme="light"] button.primary { background: #7658b9; color: #fff; }
+[data-theme="light"] button.active, [data-theme="light"] .view-mode button[aria-pressed="true"],
+[data-theme="light"] .file.selected, [data-theme="light"] .card-file.selected,
+[data-theme="light"] .card-file.search-match { background: #e0d5f0; color: #55357e; }
+[data-theme="light"] .ribbon .active { background: #e0d5f0; }
+[data-theme="light"] .file-tree summary, [data-theme="light"] .file,
+[data-theme="light"] .inspector h3 { color: var(--text); }
+[data-theme="light"] .toolbar { border-color: var(--line); }
+[data-theme="light"] .group-card { background: #fff; box-shadow: 0 4px 14px #33284912; }
+[data-theme="light"] .group-card-header { border-color: var(--line); }
+[data-theme="light"] .card-file .file-type-badge { background: #f1eff5; color: #514b5c; border-color: #bdb6c8; }
+[data-theme="light"] .group-connection .connection-line { stroke: #93889f; }
+[data-theme="light"] .group-connection:hover .connection-line,
+[data-theme="light"] .group-connection.selected .connection-line { stroke: var(--accent); }
+[data-theme="light"] .group-connection rect { fill: #f1edf7; stroke: #b5a7c8; }
+[data-theme="light"] .group-connection text { fill: var(--text); }
+[data-theme="light"] .graph-caption strong { color: var(--text); }
+[data-theme="light"] .graph-error { color: var(--bad); }
+[data-theme="light"] .badge.direct { background: #e7dcf5; color: #65408d; }
+[data-theme="light"] .badge.user { background: #deeee5; color: #276442; }
+[data-theme="light"] .badge.removed { background: #f6dfe3; color: #9d3442; }
+[data-theme="light"] blockquote, [data-theme="light"] .preview { background: #eae7f0; }
+[data-theme="light"] code { color: #745096; }
+[data-theme="light"] .file-icon { filter: saturate(1.15) brightness(.75); }
+[data-theme="light"] .visibility-switch { background: #c5c0ce; border-color: #a49bad; }
+[data-theme="light"] .visibility-switch[aria-checked="true"] { background: #8060bd; border-color: #8060bd; }
+[data-theme="light"] .visibility-switch[data-partial="true"] { background: #a18abf; }
+#toggleTheme { font-size: 12px; padding: 3px 9px; white-space: nowrap; }
+#toggleTheme[aria-pressed="true"] { background: #e0d5f0; color: #55357e; border-color: #a38abb; }
 footer { height: 27px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 14px; border-top: 1px solid var(--line); background: var(--rail); color: var(--muted); font-size: 12px; }
 #meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #sessionStatus { margin-left: auto; white-space: nowrap; }
@@ -175,7 +218,7 @@ body.hide-explorer .explorer, body.hide-inspector .inspector { display: none; }
 </style>
 </head>
 <body>
-<header><span class="brand" aria-hidden="true">◈</span><h1>ProjectWiki</h1><span class="header-note">연결을 따라, 프로젝트를 더 깊이.</span></header>
+<header><span class="brand" aria-hidden="true">◈</span><h1>ProjectWiki</h1><span class="header-note">연결을 따라, 프로젝트를 더 깊이.</span><button id="toggleTheme" aria-label="라이트 모드" aria-pressed="false">라이트 모드</button></header>
 <div class="workspace">
   <nav class="ribbon" aria-label="작업 공간 도구">
     <button class="icon-button" id="toggleExplorer" title="파일 탐색기 접기 / 펼치기" aria-label="파일 탐색기 접기 / 펼치기" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z"/></svg></button>
@@ -263,8 +306,6 @@ const APPROVED = document.body.hasAttribute("data-approved");
 const VISIBLE = new Set(["proposed", "confirmed"]);
 const PALETTE = ["#b49af4", "#83b6c9", "#c7ad77", "#8bbb9a", "#ce92aa", "#8b9cd1", "#c18e70", "#a4ba77",
   "#9c96b9", "#80b8af", "#bc8fbf", "#c6ba8b", "#94b4d5", "#d6a1a1", "#a2b9a0", "#aaa7b3"];
-const SHAPE = {pdf: "square", markdown: "dot", python: "diamond", notebook: "triangle", text: "dot",
-  image: "star", media: "triangleDown", other: "dot"};
 const DIRECTED = new Set(["imports", "links_to", "mentions", "implements", "describes", "uses", "produces",
   "extends", "supports", "contradicts"]);
 const STORE_KEY = "projectwiki-feedback:" + (LIVE_FEEDBACK ? location.pathname : DATA.meta.run_id);
@@ -536,7 +577,7 @@ function refresh3DHighlight() {
   graph3D.nodeColor(n => groupColor[state.nodes.get(n.id)?.group] || "#9aa0a6")
     .nodeVal(n => highlighted3D.has(n.id) ? 6 : 3)
     .linkColor(e => selected?.kind === "edge" && selected.id === e.id ? css("--accent")
-      : !VISIBLE.has(e.status) ? css("--bad") : e.origin === "user" ? css("--ok") : e.direct ? "#a29aaa" : "#736b80")
+      : !VISIBLE.has(e.status) ? css("--bad") : e.origin === "user" ? css("--ok") : e.direct ? css("--edge3d") : css("--edge3d-inferred"))
     .linkWidth(e => selected?.kind === "edge" && selected.id === e.id ? 1.8 : .7);
 }
 
@@ -633,7 +674,16 @@ function fitGraph(ids) {
     if (graph3D.graphData().nodes.length && (!filter || filter.size)) {
       graph3D.zoomToFit(reducedMotion ? 0 : 500, 55, filter ? n => filter.has(n.id) : undefined);
     }
-  } else if (!visible || visible.length) network.fit({nodes: visible, animation: !reducedMotion, maxZoomLevel: 1.6});
+  } else {
+    const nodes = visible ?? [...state.nodes.keys()].filter(fileVisible);
+    if (!nodes.length) return;
+    // Explicit IDs avoid including hidden files or passing an undefined node list.
+    // Refit after settling too, since layout can still move nodes out of view.
+    layout2DHasFit = true;
+    pending2DFit = $("graph").dataset.layoutState === "arranging" ? nodes : null;
+    network.redraw();
+    network.fit({nodes, animation: !reducedMotion, maxZoomLevel: 1.6});
+  }
 }
 
 function focusGraphNodes(ids, focus = false) {
@@ -729,6 +779,7 @@ async function setGraphMode(mode) {
         .nodeLabel(n => esc(n.path)).nodeVal(3).nodeOpacity(.95)
         .nodeThreeObjectExtend(true).nodeThreeObject(n => {
           const label = new SpriteText(base(n.path), 6, css("--text"));
+          label.userData.themeColor = "--text";
           label.position.y = -9; label.material.depthWrite = false; return label;
         })
         .linkLabel(e => esc(REL[e.relation] || e.relation)).linkOpacity(.8)
@@ -736,6 +787,7 @@ async function setGraphMode(mode) {
         .linkDirectionalArrowLength(e => DIRECTED.has(e.relation) ? 4 : 0)
         .linkThreeObjectExtend(true).linkThreeObject(e => {
           const label = new SpriteText(REL[e.relation] || e.relation, 3, css("--muted"));
+          label.userData.themeColor = "--muted";
           label.visible = $("showLabels").checked; label.material.depthWrite = false; return label;
         }).linkPositionUpdate((label, {start, end}) => {
           label.position.set((start.x + end.x) / 2, (start.y + end.y) / 2, (start.z + end.z) / 2);
@@ -757,6 +809,7 @@ async function setGraphMode(mode) {
     }
   }
   graphMode = mode;
+  if (mode !== "2d") { stop2DLayout(); pending2DFit = null; }
   $("graph").hidden = mode !== "2d"; $("graph3d").hidden = mode !== "3d";
   $("groupgraph").hidden = mode !== "groups";
   $("graphHelp").hidden = mode === "2d";
@@ -780,8 +833,8 @@ async function setGraphMode(mode) {
     graph3D?.pauseAnimation(); network.setOptions({physics: {enabled: false}});
     renderGroupCards(); fitGroupCards();
   } else {
-    graph3D?.pauseAnimation(); network.setOptions({physics: {enabled: $("physics").checked}});
-    network.redraw();
+    graph3D?.pauseAnimation(); network.setOptions({physics: {enabled: false}});
+    network.redraw(); start2DLayout(true);
   }
   if (mode !== "groups") $("graphStats").textContent = `표시 파일 ${[...state.nodes.keys()].filter(fileVisible).length} / ${state.nodes.size}개 · 표시된 연결 ${visibleEdges().length}개`;
 }
@@ -828,28 +881,224 @@ function visibleEdges() {
 }
 
 const nodesDS = new vis.DataSet(), edgesDS = new vis.DataSet();
+let layout2D = null, layout2DFrame = null, layout2DKey = "", layout2DHasFit = false;
+let pending2DFit = null;
+let dragging2D = false;
+
+function create2DLayout(nodes, edges, positions = {}) {
+  const index = new Map(nodes.map((n, i) => [n.id, i]));
+  const neighbors = nodes.map(() => new Set());
+  const links = edges.filter(e => index.has(e.source) && index.has(e.target) && e.source !== e.target)
+    .map(e => ({a: index.get(e.source), b: index.get(e.target), direct: e.direct, id: e.id}));
+  links.forEach(e => { neighbors[e.a].add(e.b); neighbors[e.b].add(e.a); });
+  const weighted = nodes.map(() => []);
+  for (const e of links) {
+    let common = 0;
+    for (const id of neighbors[e.a]) if (neighbors[e.b].has(id)) common++;
+    e.common = common;
+    const weight = (e.direct ? 1 : .55) * (1 + common);
+    weighted[e.a].push({id: e.b, weight}); weighted[e.b].push({id: e.a, weight});
+  }
+  // Layout communities follow connectivity; semantic groups and their colors stay intact.
+  const labels = nodes.map((_, i) => i);
+  const order = nodes.map((_, i) => i).sort((a, b) => neighbors[a].size - neighbors[b].size || a - b);
+  for (let pass = 0; pass < 8; pass++) {
+    let changed = false;
+    for (const i of order) {
+      const votes = new Map();
+      for (const n of weighted[i]) votes.set(labels[n.id], (votes.get(labels[n.id]) || 0) + n.weight);
+      let best = labels[i], score = votes.get(best) || 0;
+      for (const [label, vote] of votes) if (vote > score || (vote === score && label < best)) { best = label; score = vote; }
+      if (best !== labels[i]) { labels[i] = best; changed = true; }
+    }
+    if (!changed) break;
+  }
+  const groups = [...new Set(labels)], counts = new Map();
+  const span = groups.length > 1 ? Math.min(480, 100 + Math.sqrt(nodes.length) * 24) : 0;
+  const points = nodes.map((n, i) => {
+    const group = labels[i], gi = groups.indexOf(group), k = counts.get(group) || 0;
+    counts.set(group, k + 1);
+    const angle = k * 2.399963, radius = 30 + 30 * Math.sqrt(k), direction = gi * Math.PI * 2 / groups.length;
+    const old = positions[n.id];
+    return {id: n.id, group, degree: neighbors[i].size, radius: 4.5 + Math.min(6, Math.sqrt(neighbors[i].size) * 1.7),
+      x: Number.isFinite(old?.x) ? old.x : Math.cos(direction) * span + Math.cos(angle) * radius,
+      y: Number.isFinite(old?.y) ? old.y : Math.sin(direction) * span + Math.sin(angle) * radius,
+      vx: 0, vy: 0};
+  });
+  for (const e of links) {
+    e.length = 85 + 95 / Math.sqrt((points[e.a].degree + 1) * (points[e.b].degree + 1));
+    e.strength = (e.direct ? .035 : .018) * (1 + Math.min(1.5, e.common * .35));
+    if (labels[e.a] !== labels[e.b]) { e.length *= 1.6; e.strength *= .55; }
+  }
+  return {points, links, iteration: 0, repair: 0};
+}
+
+function spatial2D(points, cellSize = 100) {
+  const cells = new Map();
+  points.forEach((p, i) => {
+    const key = `${Math.floor(p.x / cellSize)},${Math.floor(p.y / cellSize)}`;
+    if (!cells.has(key)) cells.set(key, []);
+    cells.get(key).push(i);
+  });
+  return {cellSize, cells};
+}
+
+function segmentCandidates2D(a, b, grid) {
+  const result = new Set(), size = grid.cellSize;
+  const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (size * .65)));
+  for (let i = 0; i <= steps; i++) {
+    const x = Math.floor((a.x + (b.x - a.x) * i / steps) / size);
+    const y = Math.floor((a.y + (b.y - a.y) * i / steps) / size);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      for (const id of grid.cells.get(`${x + dx},${y + dy}`) || []) result.add(id);
+    }
+  }
+  return result;
+}
+
+function edgeNodeGap2D(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, length2 = dx * dx + dy * dy;
+  if (length2 < 1e-8) return null;
+  const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / length2;
+  if (t <= 0 || t >= 1) return null;
+  const x = p.x - a.x - t * dx, y = p.y - a.y - t * dy;
+  return {x, y, distance: Math.hypot(x, y), dx, dy, t, length: Math.sqrt(length2)};
+}
+
+function repelEdgeNodes2D(model, gain = 1, forces = null) {
+  // Repel unrelated nodes from the actual straight segment, including a visible margin.
+  const {points, links} = model, grid = spatial2D(points);
+  let collisions = 0;
+  for (const e of links) {
+    const a = points[e.a], b = points[e.b];
+    for (const i of segmentCandidates2D(a, b, grid)) {
+      if (i === e.a || i === e.b) continue;
+      const p = points[i], gap = edgeNodeGap2D(p, a, b), clearance = p.radius + 13;
+      if (!gap || gap.distance >= clearance - .05) continue;
+      collisions++;
+      const sign = i % 2 ? 1 : -1;
+      const nx = gap.distance > .01 ? gap.x / gap.distance : -gap.dy / gap.length * sign;
+      const ny = gap.distance > .01 ? gap.y / gap.distance : gap.dx / gap.length * sign;
+      const amount = Math.min(18, (clearance - gap.distance + .5) * gain);
+      if (forces) { forces[i].x += nx * amount; forces[i].y += ny * amount; }
+      else {
+        p.x += nx * amount * .7; p.y += ny * amount * .7;
+        a.x -= nx * amount * .3 * (1 - gap.t); a.y -= ny * amount * .3 * (1 - gap.t);
+        b.x -= nx * amount * .3 * gap.t; b.y -= ny * amount * .3 * gap.t;
+      }
+    }
+  }
+  return collisions;
+}
+
+function step2DLayout(model) {
+  const {points, links} = model, forces = points.map(() => ({x: 0, y: 0}));
+  // Settle communities first, then repair intersections without springs pulling them back.
+  const grid = spatial2D(points, 180), spring = model.iteration < 210;
+  let overlaps = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], gx = Math.floor(a.x / 180), gy = Math.floor(a.y / 180);
+    for (let x = gx - 2; x <= gx + 2; x++) for (let y = gy - 2; y <= gy + 2; y++) {
+      for (const j of grid.cells.get(`${x},${y}`) || []) {
+        if (j <= i) continue;
+        const b = points[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        if (Math.abs(dx) + Math.abs(dy) < .01) { dx = Math.cos(i + j); dy = Math.sin(i + j); }
+        const distance = Math.hypot(dx, dy), minimum = a.radius + b.radius + 22;
+        if (distance < minimum) overlaps++;
+        const repulsion = spring ? Math.min(12, 8500 * (1 + 1 / (a.degree + 1) + 1 / (b.degree + 1)) / (distance * distance))
+          : Math.max(0, minimum - distance) * .65;
+        const fx = dx / distance * repulsion, fy = dy / distance * repulsion;
+        forces[i].x -= fx; forces[i].y -= fy; forces[j].x += fx; forces[j].y += fy;
+      }
+    }
+    if (spring) {
+      forces[i].x -= a.x * .0012; forces[i].y -= a.y * .0012;
+      if (!a.degree) {
+        const distance = Math.hypot(a.x, a.y) || 1, outside = 200 + Math.sqrt(points.length) * 40;
+        const outward = Math.max(0, outside - distance) * .018;
+        forces[i].x += a.x / distance * outward; forces[i].y += a.y / distance * outward;
+      }
+    }
+  }
+  if (spring) for (const e of links) {
+    const a = points[e.a], b = points[e.b], dx = b.x - a.x, dy = b.y - a.y;
+    const distance = Math.max(1, Math.hypot(dx, dy));
+    const force = Math.max(-8, Math.min(8, (distance - e.length) * e.strength));
+    const fx = dx / distance * force, fy = dy / distance * force;
+    forces[e.a].x += fx; forces[e.a].y += fy; forces[e.b].x -= fx; forces[e.b].y -= fy;
+  }
+  if (spring) repelEdgeNodes2D(model, .55, forces);
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i], f = forces[i];
+    p.vx = (p.vx * .55 + f.x * (spring ? .4 : 1));
+    p.vy = (p.vy * .55 + f.y * (spring ? .4 : 1));
+    const speed = Math.hypot(p.vx, p.vy), cap = spring ? 9 : 8;
+    if (speed > cap) { p.vx *= cap / speed; p.vy *= cap / speed; }
+    p.x += p.vx; p.y += p.vy;
+  }
+  model.iteration++;
+  const collisions = spring ? -1 : repelEdgeNodes2D(model, 1);
+  if (!spring) model.repair++;
+  return !spring && ((!collisions && !overlaps) || model.repair >= 240);
+}
+
+function stop2DLayout() {
+  if (layout2DFrame !== null) cancelAnimationFrame(layout2DFrame);
+  layout2DFrame = null;
+}
+
+function start2DLayout(force = false, repairOnly = false) {
+  if (graphMode !== "2d") return;
+  const nodes = [...state.nodes.values()].filter(n => fileVisible(n.id)), edges = visibleEdges();
+  const key = JSON.stringify([nodes.map(n => [n.id, n.group]), edges.map(e => [e.id, e.direct])]);
+  if (!force && key === layout2DKey) return;
+  stop2DLayout(); layout2DKey = key;
+  const positions = layout2D ? network.getPositions(nodes.map(n => n.id)) : {};
+  layout2D = create2DLayout(nodes, edges, positions);
+  if (repairOnly) layout2D.iteration = 210;
+  const model = layout2D, animated = $("physics").checked && !reducedMotion;
+  $("graph").dataset.layoutState = "arranging";
+  const tick = () => {
+    layout2DFrame = null;
+    if (graphMode !== "2d" || dragging2D || model !== layout2D) return;
+    let done = false;
+    for (let i = 0; i < 6 && !done; i++) done = step2DLayout(model);
+    if (animated || done) {
+      nodesDS.update(model.points.map(p => ({id: p.id, x: p.x, y: p.y})));
+      network.redraw();
+    }
+    if (!done) layout2DFrame = requestAnimationFrame(tick);
+    else {
+      $("graph").dataset.layoutState = "settled";
+      if (pending2DFit) {
+        const ids = pending2DFit; pending2DFit = null; fitGraph(ids);
+      } else if (!layout2DHasFit) {
+        layout2DHasFit = true; network.redraw();
+        network.fit({nodes: model.points.map(p => p.id), animation: false, maxZoomLevel: 1.25});
+      }
+    }
+  };
+  layout2DFrame = requestAnimationFrame(tick);
+}
+
 function nodeView(n, degree) {
   const c = groupColor[n.group] || "#9aa0a6";
-  // Reduced-motion users skip physics, so give their nodes a readable initial layout.
-  const index = DATA.nodes.findIndex(item => item.id === n.id);
-  const angle = 2 * Math.PI * index / Math.max(1, DATA.nodes.length) - Math.PI / 2;
-  const radius = Math.max(180, DATA.nodes.length * 18);
-  const position = reducedMotion && !nodesDS.get(n.id) ? {x: radius * Math.cos(angle), y: radius * Math.sin(angle)} : {};
-  return {id: n.id, label: base(n.path), title: n.path, shape: SHAPE[n.type] || "dot",
-    ...position,
-    hidden: !fileVisible(n.id), physics: fileVisible(n.id),
-    size: 6 + Math.min(10, (degree[n.id] || 0)),
-    color: {background: c, border: c, highlight: {background: c, border: css("--text")}},
-    font: {color: css("--text"), size: 12, strokeWidth: 3, strokeColor: css("--bg")}};
+  return {id: n.id, label: base(n.path), title: n.path, shape: "dot",
+    hidden: !fileVisible(n.id), physics: false,
+    size: 4.5 + Math.min(6, Math.sqrt(degree[n.id] || 0) * 1.7), borderWidth: 0, borderWidthSelected: 1.5,
+    color: {background: c, border: c, highlight: {background: c, border: css("--node-outline")}, hover: {background: c, border: css("--node-outline")}},
+    font: {color: css("--node-label"), size: 13, strokeWidth: 3, strokeColor: css("--bg")}};
 }
 function edgeView(e) {
   const removed = !VISIBLE.has(e.status), user = e.origin === "user";
   const color = removed ? css("--bad") : user ? css("--ok") : e.status === "confirmed" ? css("--accent")
-    : e.direct ? "#66616e" : "#45424b";
+    : e.direct ? css("--edge") : css("--edge-inferred");
   return {id: e.id, from: e.source, to: e.target,
     label: $("showLabels").checked ? (REL[e.relation] || e.relation) : undefined,
-    dashes: !e.direct || removed, width: (e.status === "confirmed" || user) ? 3 : 1 + 1.5 * Math.max(0, Math.min(1, e.score)),
-    color: {color, highlight: css("--accent")}, arrows: DIRECTED.has(e.relation) ? {to: {enabled: true, scaleFactor: 0.5}} : undefined,
+    dashes: removed, width: (e.status === "confirmed" || user) ? 1.5 : (e.direct ? .7 : .4) + .35 * Math.max(0, Math.min(1, e.score || 0)),
+    smooth: false, selectionWidth: 1, hoverWidth: .8,
+    color: {color, highlight: css("--accent"), hover: css("--edge-hover"), opacity: e.direct ? .7 : .45}, arrows: DIRECTED.has(e.relation) ? {to: {enabled: true, scaleFactor: 0.28}} : undefined,
     font: {size: 10, color: css("--muted"), strokeWidth: 3, strokeColor: css("--bg")}};
 }
 
@@ -859,6 +1108,7 @@ function render() {
   edges.forEach(e => { degree[e.source] = (degree[e.source] || 0) + 1; degree[e.target] = (degree[e.target] || 0) + 1; });
   nodesDS.update([...state.nodes.values()].map(n => nodeView(n, degree)));
   edgesDS.clear(); edgesDS.add(edges.map(edgeView));
+  if (graphMode === "2d") start2DLayout();
   if (graphMode === "3d") sync3D();
   renderLegend(); renderFeedback(); renderFiles();
   const count = [...state.nodes.keys()].filter(fileVisible).length;
@@ -1054,7 +1304,8 @@ $("meta").textContent = `${projectName} · 파일 ${DATA.nodes.length} · 연결
 ["showInferred", "showLabels", "showHidden"].forEach(id => $(id).onchange = render);
 $("physics").onchange = () => {
   const enabled = $("physics").checked;
-  network.setOptions({physics: {enabled: enabled && graphMode === "2d"}});
+  network.setOptions({physics: {enabled: false}});
+  if (graphMode === "2d") start2DLayout(true, !enabled);
   if (graph3D && graphMode === "3d") {
     sync3D();
     if (enabled) {
@@ -1185,6 +1436,35 @@ $("search").oninput = ev => {
   focusGraphNodes(ids);
 };
 
+function updateThemeControl() {
+  const light = document.documentElement.dataset.theme === "light";
+  $("toggleTheme").setAttribute("aria-pressed", String(light));
+  $("toggleTheme").textContent = "라이트 모드";
+  $("toggleTheme").title = light ? "다크 모드로 전환" : "라이트 모드로 전환";
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+  try { localStorage.setItem("projectwiki-theme", document.documentElement.dataset.theme); } catch (_) {}
+  updateThemeControl();
+  // Refresh canvas colors without rebuilding the layout, selection, or card positions.
+  const degree = {};
+  visibleEdges().forEach(e => { degree[e.source] = (degree[e.source] || 0) + 1; degree[e.target] = (degree[e.target] || 0) + 1; });
+  nodesDS.update([...state.nodes.values()].map(n => nodeView(n, degree)));
+  edgesDS.update(visibleEdges().map(edgeView));
+  network.redraw();
+  if (graph3D) {
+    graph3D.backgroundColor(css("--bg"));
+    graph3D.scene().traverse(object => {
+      if (object.userData?.themeColor) object.color = css(object.userData.themeColor);
+    });
+    if (floor3D) { floor3D.upLabel.color = css("--accent"); floor3D.floorLabel.color = css("--muted"); }
+    refresh3DHighlight();
+  }
+}
+
+updateThemeControl();
+$("toggleTheme").onclick = () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 $("physics").checked = !reducedMotion;
 $("view2d").onclick = () => setGraphMode("2d");
@@ -1236,11 +1516,15 @@ document.addEventListener("keydown", ev => {
 
 applyEvents();
 const network = new vis.Network($("graph"), {nodes: nodesDS, edges: edgesDS}, {
-  interaction: {hover: true, tooltipDelay: 150},
-  physics: {enabled: !reducedMotion, solver: "barnesHut",
-    barnesHut: {gravitationalConstant: -6000, centralGravity: 0.15, springLength: 170, springConstant: 0.04, avoidOverlap: 0.7},
-    stabilization: {iterations: 400}},
-  edges: {smooth: {type: "continuous"}},
+  interaction: {hover: true, tooltipDelay: 150, selectConnectedEdges: false, hoverConnectedEdges: false},
+  physics: {enabled: false},
+  edges: {smooth: false},
+  nodes: {chosen: true},
+});
+network.on("dragStart", p => { if (p.nodes.length) { dragging2D = true; stop2DLayout(); } });
+network.on("dragEnd", () => {
+  if (!dragging2D) return;
+  dragging2D = false; start2DLayout(true, !$("physics").checked);
 });
 const setup = DATA.meta.setup;
 if (setup && (setup.purpose || setup.priority)) {
@@ -1277,8 +1561,6 @@ function handleGraphClick(p) {
 }
 network.on("click", handleGraphClick);
 render();
-network.once("stabilized", () => network.fit({maxZoomLevel: 1.6}));
-setTimeout(() => network.fit({maxZoomLevel: 1.6}), 1500);
 </script>
 </body>
 </html>
