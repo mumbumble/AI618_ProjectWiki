@@ -1635,18 +1635,21 @@
   {
    "id": "c_plot",
    "level": "self",
-   "need": "정확도 그래프를 그리는 코드가 그래프와 다른 그룹에 떨어져 있다",
+   "need": "정확도 그래프를 그리는 코드가 그래프와 다른 그룹(다른 색)으로 묶여 있다",
    "files": [
     "src/plot_results.py"
    ],
    "fix": "node_move",
-   "look": "figures/accuracy_vs_shots.png",
+   "look": [
+    "src/plot_results.py",
+    "figures/accuracy_vs_shots.png"
+   ],
    "hints": [
-    "정확도 그래프와 ‘생성’ 선으로 이어진 코드가 어느 그룹 상자에 들어 있는지 보세요.",
-    "plot_results.py를 누르고 [그룹 옮기기]를 누른 다음 ‘결과와 그림’ 상자를 누르세요."
+    "두 파일을 눌러 오른쪽 그룹 표시를 비교해 보세요. 점 색이 다르면 다른 그룹입니다.",
+    "plot_results.py를 누르고 [그룹 옮기기]를 누른 다음 왼쪽 그룹 목록에서 ‘결과와 그림’을 누르세요."
    ],
    "wrongs": {
-    "edge_confirm": "선은 굵어졌지만 plot_results.py는 여전히 다른 그룹에 있어서 그래프 옆에 보이지 않습니다."
+    "edge_confirm": "선은 굵어졌지만 plot_results.py는 여전히 다른 그룹(다른 색)입니다. 파일의 그룹은 [그룹 옮기기]로 바꿉니다."
    },
    "nofix": "그래프를 그리는 코드가 그래프와 같은 그룹에 있는지 한 번 더 보세요.",
    "after": "plot_results.py가 결과표, 그래프와 같은 그룹으로 옮겨졌습니다.",

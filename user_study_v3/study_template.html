@@ -384,7 +384,8 @@ details.rep{margin:10px 0} details.rep>summary{cursor:pointer;font-weight:600;fo
 .memobox .mwarn{font-size:13px;color:#ffb38a;margin:0 0 6px} .memobox .skipfix{font-size:12px;opacity:.75}
 .fixbar.flat{position:static!important;box-shadow:none!important;margin-top:4px}
 /* ---- the story (scenes 1-5) ---- */
-.pstrip.st5 li{font-size:11px;padding:4px 1px} .pstrip.st5 li::before{content:none} .pstrip.st5 li.ok::before{content:"✓ "}
+.pseg{display:flex;gap:4px;margin:8px 0 6px} .pseg i{flex:1;height:5px;border-radius:3px;background:#3d3a46} .pseg i.ok{background:#7cbb9c} .pseg i.now{background:#b49af4}
+.pnow{font-size:13.5px;color:var(--text);font-weight:600;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap} .pnow b{color:#cbb8ff;font-size:12px;font-weight:600} .pnow span{color:var(--muted);font-size:12px;font-weight:400}
 .ik.base{background:#3a3a42;color:#ddd}
 .msg{display:flex;gap:12px;align-items:flex-start;margin:2px 0 14px}
 .msg .av{flex:none;width:40px;height:40px;border-radius:50%;background:#3b4a63;color:#dce8ff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
@@ -526,6 +527,13 @@ table.anst{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13
 .workspace.lmin .taskpane .pane-title{padding:0;justify-content:center}
 #ba.seen button:not([aria-pressed=true]){box-shadow:none}
 #zfaint{font-size:12.5px;padding:0 9px}
+#net.bigshot{position:fixed!important;left:-6000px!important;top:0!important;width:1400px!important;height:1000px!important}
+.fxhelp{margin-top:10px} .fxhelp>summary{cursor:pointer;font-size:13px;color:var(--sub);padding:2px 0} .fxhelp .fxh{margin-top:8px}
+.fxh{display:grid;gap:10px;margin:10px 0 12px} .fxh .fh{font-size:12.5px;font-weight:700;color:#cbb8ff;margin-bottom:4px}
+.fxh dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;line-height:1.5} .fxh dt{white-space:nowrap;color:#fff;font-weight:600} .fxh dd{margin:0;color:var(--sub)}
+.tourbub .fxh{grid-template-columns:1fr 1fr;gap:14px 22px} .tourbub .fxh dl{font-size:14px}
+.gbadge{color:#fff}
+#themeBtn{margin-left:auto;margin-right:14px;padding:3px 10px;font-size:12.5px}
 .ovc.zoom .ovim img.thumb{transform:none}
 .ovbig{position:absolute;inset:46px 14px 12px;z-index:9;pointer-events:none;display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#1d1c21;border:1px solid #8768ca;border-radius:12px;box-shadow:0 18px 50px #000d}
 .ovbig b{font-size:15px;color:#e1d3ff} .ovbig img{flex:1;min-height:0;width:100%;object-fit:contain}
@@ -570,11 +578,90 @@ details.more>summary{cursor:pointer;font-size:12.5px;color:var(--accent);padding
  .tourbub .k3 svg{max-height:130px} svg.concept{max-height:150px} .msg{margin-bottom:10px} .msg p{font-size:14.5px}
 }
 </style>
+<style id="lightfix">
+[data-theme="light"] #graphwrap{background:#faf9fc}
+:root[data-theme="light"]{color-scheme:light}
+[data-theme="light"] .page{background:radial-gradient(900px 420px at 50% -120px,#e6def5 0%,rgba(241,241,241,0) 70%),var(--bg)}
+[data-theme="light"] button.primary{background:#7658b9;color:#fff;border-color:#6a4daa} [data-theme="light"] button.primary:hover{background:#6a4daa}
+[data-theme="light"] .gbadge{color:#fff}
+[data-theme="light"] button.primary:disabled{background:#c9bfdc;color:#fff;border-color:#c9bfdc}
+</style>
 </head>
 <body>
-<header><span class="brand" aria-hidden="true">◈</span><h1>연구 폴더 정리 스터디</h1><span id="where"></span><button class="ghost sm" id="hback" hidden>이전 단계</button><span id="hand"></span><div id="prog"></div></header>
+<header><span class="brand" aria-hidden="true">◈</span><h1>연구 폴더 정리 스터디</h1><span id="where"></span><button class="ghost sm" id="hback" hidden>이전 단계</button><span id="hand"></span><button class="ghost sm" id="themeBtn" onclick="toggleTheme()"></button><div id="prog"></div></header>
 <div id="app"></div>
 <script>
+/* ---------- light mode. The page is written in dark colours; in light mode each colour is mapped where it is drawn:
+   style sheets, inline styles and SVG attributes (their dark originals are kept, so switching back restores them), and
+   canvas drawing (the graph) through the 2D context. The mapping depends on what the colour paints:
+     bg    surfaces get lighter the more raised they were (page < panel < card), dark tints become pale tints
+     line  borders and rules stay mid grey so they still separate things
+     text  flips (light text becomes dark), tinted text is darkened
+     fill / stroke  on the graph: faint links, arrows and dimmed files stay visible grey; the page colour (label
+                    backgrounds) becomes the page colour
+   The page opens dark. The switch happens in place (nothing reloads) and lasts for this browser tab. */
+let THEME=(()=>{try{return sessionStorage.getItem("pw-study-theme")=="light"?"light":"dark"}catch(e){return "dark"}})();
+let LIGHT=THEME=="light";
+document.documentElement.dataset.theme=THEME;
+const PAGE_L=.965;
+function lightRGB(r,g,b,role,al){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;
+ if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx==r?(g-b)/d+(g<b?6:0):mx==g?(b-r)/d+2:(r-g)/d+4;h/=6}
+ const surf=x=>Math.min(1,PAGE_L+(x-.117)*.55);
+ let L;
+ if(s<.2){
+  if(role=="bg"&&l<.25){const L2=Math.min(.958,.915+(l-.117)*.6);h=.12;s=.34;L=L2}
+  else if(role=="bg")L=1-l*.95;
+  else if(role=="line")L=Math.max(.45,Math.min(.78,1-l*1.05));
+  else if(role=="fill"||role=="stroke"){if(l<.135)return [250,249,252];L=Math.max(.22,Math.min(role=="stroke"?.74:.8,1-l*1.1))}
+  else L=l<.3?Math.max(.9,1-l):Math.min(.42,1-l*1.05);
+ }else{
+  if(l>.6)L=al&&role=="bg"?.82:Math.max(.26,1-l*(role=="bg"?.78:.88));
+  else if(l<.36)L=role=="bg"?1-l*.4:role=="line"?1-l*.8:role=="text"?Math.max(.85,1-l):Math.min(.76,1-l);
+  else L=l*(role=="bg"?.85:.75);
+  if(role=="bg"&&l<.36)s=Math.min(s,.5);
+ }
+ const q=L<.5?L*(1+s):L+s-L*s,P=2*L-q,f=t=>{t=(t+1)%1;return t<1/6?P+(q-P)*6*t:t<.5?q:t<2/3?P+(q-P)*(2/3-t)*6:P};
+ return [f(h+1/3),f(h),f(h-1/3)].map(v=>Math.round(v*255))}
+const LC=new Map();
+function lightColor(v,role){if(!LIGHT||typeof v!="string")return v;role=role||"bg";const key=role+"|"+v;if(LC.has(key))return LC.get(key);
+ const out=v.replace(/#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g,(m,x)=>{if(x.length==3)x=x.split("").map(c=>c+c).join("");const a=x.length==8?x.slice(6):"";
+   return "#"+lightRGB(...[0,2,4].map(k=>parseInt(x.slice(k,k+2),16)),role,a&&a!="ff").map(n=>n.toString(16).padStart(2,"0")).join("")+a})
+  .replace(/rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)\s*(?:[,/]\s*([\d.]+%?))?\s*\)/g,(m,a,b,c,al)=>{const alpha=al!=null&&parseFloat(al)<1;const [x,y,z]=lightRGB(+a,+b,+c,role,alpha);return al!=null?`rgba(${x}, ${y}, ${z}, ${al})`:`rgb(${x}, ${y}, ${z})`});
+ LC.set(key,out);return out}
+/* what a CSS property paints */
+function roleOf(prop){prop=prop.trim().toLowerCase();
+ if(prop.startsWith("--"))return /line|edge|border/.test(prop)?"line":/text|sub|muted|label/.test(prop)?"text":"bg";
+ if(/border|outline|box-shadow|column-rule|stroke|text-decoration|caret/.test(prop))return "line";
+ if(prop=="color"||prop=="-webkit-text-fill-color")return "text";
+ return "bg"}
+const lightDecl=css=>css.split(";").map(d=>{const i=d.indexOf(":");if(i<0)return d;const p=d.slice(0,i);return p+":"+lightColor(d.slice(i+1),roleOf(p))}).join(";");
+const HASC=/#[0-9a-f]{3}|rgb/i;
+/* canvas: the graph, its labels, and the overview pictures */
+{const CP=CanvasRenderingContext2D.prototype;[["fillStyle","fill"],["strokeStyle","stroke"],["shadowColor","line"]].forEach(([k,role])=>{const d=Object.getOwnPropertyDescriptor(CP,k);
+  Object.defineProperty(CP,k,{get(){return d.get.call(this)},set(v){d.set.call(this,LIGHT?lightColor(v,role):v)},configurable:true})})}
+/* style sheets: the dark values are read once and kept */
+let SHEET=null;
+function sheetEntries(){if(SHEET)return SHEET;SHEET=[];const walk=rules=>{for(const ru of rules){if(ru.cssRules)walk(ru.cssRules);const st=ru.style;if(!st)continue;
+  for(let i=0;i<st.length;i++){const k=st[i],v=st.getPropertyValue(k);if(HASC.test(v))SHEET.push([st,k,v,st.getPropertyPriority(k)])}}};
+ [...document.styleSheets].forEach(s=>{if(s.ownerNode&&s.ownerNode.id=="lightfix")return;try{walk(s.cssRules)}catch(e){}});return SHEET}
+function paintSheets(){sheetEntries().forEach(([st,k,v,p])=>st.setProperty(k,LIGHT?lightColor(v,roleOf(k)):v,p));
+ const hl=document.querySelector('link[href*="highlight.js"][href*="styles/github"]');if(hl)hl.href=hl.href.replace(/github(-dark)?\.min\.css/,LIGHT?"github.min.css":"github-dark.min.css")}
+/* inline styles and SVG colours written by the page's scripts: each element keeps its dark original */
+const ATTR={style:"",fill:"bg",stroke:"line","stop-color":"bg"};
+function paintEl(el){if(el.nodeType!=1)return;const o=el.__lo||(el.__lo={}),m=el.__lm||(el.__lm={});
+ for(const a in ATTR){const v=el.getAttribute(a);if(v==null)continue;
+  if(v!==m[a])o[a]=v;                        /* a value the page wrote (not one this code set) is the new original */
+  const orig=o[a];if(!HASC.test(orig)){m[a]=orig;continue}
+  const w=!LIGHT?orig:a=="style"?lightDecl(orig):lightColor(orig,el.tagName=="text"&&a=="fill"?"text":ATTR[a]);
+  m[a]=w;if(w!==v)el.setAttribute(a,w)}}
+const paintTree=el=>{if(el.nodeType!=1)return;paintEl(el);el.querySelectorAll("[style],[fill],[stroke],[stop-color]").forEach(paintEl)};
+new MutationObserver(ms=>ms.forEach(m=>{if(m.type=="attributes")paintEl(m.target);else m.addedNodes.forEach(paintTree)})).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:Object.keys(ATTR)});
+if(LIGHT){paintSheets();addEventListener("DOMContentLoaded",()=>paintTree(document.body))}
+/* switching: colours are repainted in place, the graph is redrawn, the overview pictures are drawn again */
+function toggleTheme(){LIGHT=!LIGHT;THEME=LIGHT?"light":"dark";document.documentElement.dataset.theme=THEME;try{sessionStorage.setItem("pw-study-theme",THEME)}catch(e){}
+ paintSheets();paintTree(document.body);$("themeBtn").textContent=LIGHT?"다크 모드":"라이트 모드";log("theme",THEME);
+ if(typeof net!="undefined"&&net&&V){restyle();net.redraw()}
+ if(V&&FLOW[step]&&FLOW[step].id=="s1"&&V.phase=="visit"){V.thumbStale=true;if(V.ov&&!V.pre)overview(true)}}
 /*DATA*/
 /* ---------- basics ---------- */
 const $=id=>document.getElementById(id);
@@ -659,6 +746,7 @@ function resume(saved){
 }
 addEventListener("resize",()=>{const n=$("narrow");if(n)n.hidden=innerWidth>=1100});
 addEventListener("beforeunload",e=>{if(step>0&&LOG.sent!="ok"){e.preventDefault();e.returnValue=""}});
+$("themeBtn").textContent=LIGHT?"다크 모드":"라이트 모드";
 
 /* ---------- questions ---------- */
 function qHtml(x,n){
@@ -789,7 +877,7 @@ function nodeStyle(n,dg){
  const lv=V.lvl&&n.level?{top:17,middle:11,bottom:7}[n.level]:null,pl=V.pulse&&V.pulse.has(n.id);
  return {shape:SHAPE[ext(n.path)]||"dot",size:(lv!=null?lv+(pr?3:0):(pr?14:8)+Math.min(9,dg[n.id]||0))+(st?3:0),
   color:{background:cc,border:pl?"#ff8f6b":st||pk?"#ffffff":nw?"#7fd6ff":pr?"#ffffff":hot?C.text:cc,highlight:{background:c,border:C.text},hover:{background:c,border:C.text}},borderWidth:pl?(V.pulseOn?6:3):st||pk?3:nw?4:pr?3:hot?(V.hov?1.2:1.6):1,
-  font:{color:dim?mix(C.text,C.bg,V.hov?.08:.16):C.text,size:st?19:pr?17:15,strokeWidth:4,strokeColor:C.bg,bold:pr||st}};
+  font:{color:dim?mix(C.text,C.bg,V.hov?.08:.16):C.text,size:st?19:pr?17:15,strokeWidth:4,strokeColor:C.bg,bold:pr||st,background:dim?"rgba(30,30,30,0.55)":"rgba(30,30,30,0.82)"}};
 }
 function edgeStyle(e){
  /* strength tiers only mean something for ProjectWiki scores; the comparison graphs draw every link the same */
@@ -818,6 +906,190 @@ function restyle(){if(!NS)return;const dg=degree();
  ES.update(up);if(add.length)ES.add(add);stats();
 }
 function stick(s){V.stick=s;restyle()}
+/* ---------- the team viewer's 2D layout, copied from projectwiki/srcs/view_template.html (ui-update 636d25c). The
+   comparison build (VL) places files with it: files that share links come together, groups are told apart by colour only
+   (no boxes). The default build keeps the group boxes. ---------- */
+const VL=true;
+function create2DLayout(nodes, edges, positions = {}) {
+  const index = new Map(nodes.map((n, i) => [n.id, i]));
+  const neighbors = nodes.map(() => new Set());
+  const links = edges.filter(e => index.has(e.source) && index.has(e.target) && e.source !== e.target)
+    .map(e => ({a: index.get(e.source), b: index.get(e.target), direct: e.direct, id: e.id}));
+  links.forEach(e => { neighbors[e.a].add(e.b); neighbors[e.b].add(e.a); });
+  const weighted = nodes.map(() => []);
+  for (const e of links) {
+    let common = 0;
+    for (const id of neighbors[e.a]) if (neighbors[e.b].has(id)) common++;
+    e.common = common;
+    const weight = (e.direct ? 1 : .55) * (1 + common);
+    weighted[e.a].push({id: e.b, weight}); weighted[e.b].push({id: e.a, weight});
+  }
+  // Layout communities follow connectivity; semantic groups and their colors stay intact.
+  const labels = nodes.map((_, i) => i);
+  const order = nodes.map((_, i) => i).sort((a, b) => neighbors[a].size - neighbors[b].size || a - b);
+  for (let pass = 0; pass < 8; pass++) {
+    let changed = false;
+    for (const i of order) {
+      const votes = new Map();
+      for (const n of weighted[i]) votes.set(labels[n.id], (votes.get(labels[n.id]) || 0) + n.weight);
+      let best = labels[i], score = votes.get(best) || 0;
+      for (const [label, vote] of votes) if (vote > score || (vote === score && label < best)) { best = label; score = vote; }
+      if (best !== labels[i]) { labels[i] = best; changed = true; }
+    }
+    if (!changed) break;
+  }
+  const groups = [...new Set(labels)], counts = new Map();
+  const span = groups.length > 1 ? Math.min(480, 100 + Math.sqrt(nodes.length) * 24) : 0;
+  const points = nodes.map((n, i) => {
+    const group = labels[i], gi = groups.indexOf(group), k = counts.get(group) || 0;
+    counts.set(group, k + 1);
+    const angle = k * 2.399963, radius = 30 + 30 * Math.sqrt(k), direction = gi * Math.PI * 2 / groups.length;
+    const old = positions[n.id];
+    return {id: n.id, group, degree: neighbors[i].size, radius: 4.5 + Math.min(6, Math.sqrt(neighbors[i].size) * 1.7),
+      x: Number.isFinite(old?.x) ? old.x : Math.cos(direction) * span + Math.cos(angle) * radius,
+      y: Number.isFinite(old?.y) ? old.y : Math.sin(direction) * span + Math.sin(angle) * radius,
+      vx: 0, vy: 0};
+  });
+  for (const e of links) {
+    e.length = 85 + 95 / Math.sqrt((points[e.a].degree + 1) * (points[e.b].degree + 1));
+    e.strength = (e.direct ? .035 : .018) * (1 + Math.min(1.5, e.common * .35));
+    if (labels[e.a] !== labels[e.b]) { e.length *= 1.6; e.strength *= .55; }
+  }
+  return {points, links, iteration: 0, repair: 0};
+}
+
+function spatial2D(points, cellSize = 100) {
+  const cells = new Map();
+  points.forEach((p, i) => {
+    const key = `${Math.floor(p.x / cellSize)},${Math.floor(p.y / cellSize)}`;
+    if (!cells.has(key)) cells.set(key, []);
+    cells.get(key).push(i);
+  });
+  return {cellSize, cells};
+}
+
+function segmentCandidates2D(a, b, grid) {
+  const result = new Set(), size = grid.cellSize;
+  const steps = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (size * .65)));
+  for (let i = 0; i <= steps; i++) {
+    const x = Math.floor((a.x + (b.x - a.x) * i / steps) / size);
+    const y = Math.floor((a.y + (b.y - a.y) * i / steps) / size);
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      for (const id of grid.cells.get(`${x + dx},${y + dy}`) || []) result.add(id);
+    }
+  }
+  return result;
+}
+
+function edgeNodeGap2D(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, length2 = dx * dx + dy * dy;
+  if (length2 < 1e-8) return null;
+  const t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / length2;
+  if (t <= 0 || t >= 1) return null;
+  const x = p.x - a.x - t * dx, y = p.y - a.y - t * dy;
+  return {x, y, distance: Math.hypot(x, y), dx, dy, t, length: Math.sqrt(length2)};
+}
+
+function repelEdgeNodes2D(model, gain = 1, forces = null) {
+  // Repel unrelated nodes from the actual straight segment, including a visible margin.
+  const {points, links} = model, grid = spatial2D(points);
+  let collisions = 0;
+  for (const e of links) {
+    const a = points[e.a], b = points[e.b];
+    for (const i of segmentCandidates2D(a, b, grid)) {
+      if (i === e.a || i === e.b) continue;
+      const p = points[i], gap = edgeNodeGap2D(p, a, b), clearance = p.radius + 13;
+      if (!gap || gap.distance >= clearance - .05) continue;
+      collisions++;
+      const sign = i % 2 ? 1 : -1;
+      const nx = gap.distance > .01 ? gap.x / gap.distance : -gap.dy / gap.length * sign;
+      const ny = gap.distance > .01 ? gap.y / gap.distance : gap.dx / gap.length * sign;
+      const amount = Math.min(18, (clearance - gap.distance + .5) * gain);
+      if (forces) { forces[i].x += nx * amount; forces[i].y += ny * amount; }
+      else {
+        p.x += nx * amount * .7; p.y += ny * amount * .7;
+        a.x -= nx * amount * .3 * (1 - gap.t); a.y -= ny * amount * .3 * (1 - gap.t);
+        b.x -= nx * amount * .3 * gap.t; b.y -= ny * amount * .3 * gap.t;
+      }
+    }
+  }
+  return collisions;
+}
+
+function step2DLayout(model) {
+  const {points, links} = model, forces = points.map(() => ({x: 0, y: 0}));
+  // Settle communities first, then repair intersections without springs pulling them back.
+  const grid = spatial2D(points, 180), spring = model.iteration < 210;
+  let overlaps = 0;
+  for (let i = 0; i < points.length; i++) {
+    const a = points[i], gx = Math.floor(a.x / 180), gy = Math.floor(a.y / 180);
+    for (let x = gx - 2; x <= gx + 2; x++) for (let y = gy - 2; y <= gy + 2; y++) {
+      for (const j of grid.cells.get(`${x},${y}`) || []) {
+        if (j <= i) continue;
+        const b = points[j];
+        let dx = b.x - a.x, dy = b.y - a.y;
+        if (Math.abs(dx) + Math.abs(dy) < .01) { dx = Math.cos(i + j); dy = Math.sin(i + j); }
+        const distance = Math.hypot(dx, dy), minimum = a.radius + b.radius + 22;
+        if (distance < minimum) overlaps++;
+        const repulsion = spring ? Math.min(12, 8500 * (1 + 1 / (a.degree + 1) + 1 / (b.degree + 1)) / (distance * distance))
+          : Math.max(0, minimum - distance) * .65;
+        const fx = dx / distance * repulsion, fy = dy / distance * repulsion;
+        forces[i].x -= fx; forces[i].y -= fy; forces[j].x += fx; forces[j].y += fy;
+      }
+    }
+    if (spring) {
+      forces[i].x -= a.x * .0012; forces[i].y -= a.y * .0012;
+      if (!a.degree) {
+        const distance = Math.hypot(a.x, a.y) || 1, outside = 200 + Math.sqrt(points.length) * 40;
+        const outward = Math.max(0, outside - distance) * .018;
+        forces[i].x += a.x / distance * outward; forces[i].y += a.y / distance * outward;
+      }
+    }
+  }
+  if (spring) for (const e of links) {
+    const a = points[e.a], b = points[e.b], dx = b.x - a.x, dy = b.y - a.y;
+    const distance = Math.max(1, Math.hypot(dx, dy));
+    const force = Math.max(-8, Math.min(8, (distance - e.length) * e.strength));
+    const fx = dx / distance * force, fy = dy / distance * force;
+    forces[e.a].x += fx; forces[e.a].y += fy; forces[e.b].x -= fx; forces[e.b].y -= fy;
+  }
+  if (spring) repelEdgeNodes2D(model, .55, forces);
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i], f = forces[i];
+    p.vx = (p.vx * .55 + f.x * (spring ? .4 : 1));
+    p.vy = (p.vy * .55 + f.y * (spring ? .4 : 1));
+    const speed = Math.hypot(p.vx, p.vy), cap = spring ? 9 : 8;
+    if (speed > cap) { p.vx *= cap / speed; p.vy *= cap / speed; }
+    p.x += p.vx; p.y += p.vy;
+  }
+  model.iteration++;
+  const collisions = spring ? -1 : repelEdgeNodes2D(model, 1);
+  if (!spring) model.repair++;
+  return !spring && ((!collisions && !overlaps) || model.repair >= 240);
+}
+
+/* positions from the viewer's layout, starting from where the files are now; labels get a little more room */
+function viewerLayout(g,from){const ours=(g.meta||{}).method=="ours";
+ /* the links that are drawn place the files (faint links hidden by the purpose do not pull) */
+ const drawn=e=>shown(e)&&!(V.hideFaint&&!V.showFaint&&ours&&tier(+e.score)===0&&!(V.lowered&&V.lowered.has(e.id)));
+ const L=g.edges.filter(drawn).map(e=>({id:e.id,source:e.source,target:e.target,direct:e.direct!==false}));
+ /* files of one group are tied in a ring of weak links (not drawn), so groups gather and a regrouping is seen as files moving */
+ g.groups.forEach(gr=>{const m=gr.members.filter(x=>V.node[x]);if(m.length<2)return;m.forEach((a,i)=>{const b=m[(i+1)%m.length];if(m.length>2||i==0)L.push({id:"grp:"+a+"|"+b,source:a,target:b,direct:false})})});
+ const deg={};L.forEach(e=>{deg[e.source]=1;deg[e.target]=1});
+ const m=create2DLayout(g.nodes.filter(n=>deg[n.id]).map(n=>({id:n.id})),L,from||{});
+ for(let i=0;i<1400&&!step2DLayout(m);i++);
+ const P={};m.points.forEach(p=>P[p.id]={x:p.x,y:p.y});
+ const xs=Object.values(P).map(p=>p.x),ys=Object.values(P).map(p=>p.y),bx1=xs.length?Math.min(...xs):0,bx2=xs.length?Math.max(...xs):0,by2=ys.length?Math.max(...ys):0;
+ const taken=Object.values(P),free=(x,y)=>taken.every(q=>Math.hypot(q.x-x,q.y-y)>75),lone=[];
+ /* a file linked only by hidden faint links sits next to its partner; files with no links at all go in a row underneath
+    (the viewer pushes them out to a ring, which made the whole graph small here) */
+ g.nodes.filter(n=>!P[n.id]).forEach(n=>{const e=g.edges.find(e=>shown(e)&&(e.source==n.id&&P[e.target]||e.target==n.id&&P[e.source]));
+  if(!e){lone.push(n);return}const o=P[e.source==n.id?e.target:e.source];let spot=null;
+  for(let r=85;r<320&&!spot;r+=40)for(let k=0;k<12&&!spot;k++){const a=k/12*6.283,x=o.x+Math.cos(a)*r,y=o.y+Math.sin(a)*r;if(free(x,y))spot={x,y}}
+  P[n.id]=spot||{x:o.x+90,y:o.y+60};taken.push(P[n.id])});
+ const step=Math.max(210,(bx2-bx1)/4);lone.forEach((n,i)=>{P[n.id]={x:bx1+(i%5)*step,y:by2+85+Math.floor(i/5)*60}});
+ /* a little wider than tall: the graph area is wide */
+ Object.keys(P).forEach(k=>{P[k]={x:P[k].x*1.3/1.85,y:P[k].y*.88/1.05}});const s=spreadPos(P);V.lw=Object.assign({},V.lw||{},s.lw);return s.pos}
 /* draw: fresh layout, or start from pos and let the nodes move to their new groups (live) */
 function draw(opt={}){
  const g=V.g,dg=degree();
@@ -825,6 +1097,7 @@ function draw(opt={}){
  let seed={};if(!opt.pos&&g.groups.length){const G=g.groups.length,cols=Math.ceil(Math.sqrt(G*1.6)),rnd=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return (h%1000)/1000};
   g.groups.forEach((gr,i)=>gr.members.forEach((m,j)=>{const a=j/Math.max(1,gr.members.length)*6.283;seed[m]={x:(i%cols)*420+Math.cos(a)*60+rnd(m)*20,y:Math.floor(i/cols)*300+Math.sin(a)*60}}));
   g.nodes.forEach((n,i)=>{if(!seed[n.id])seed[n.id]={x:cols*420,y:i*40}})}
+ if(VL&&!opt.pos){opt=Object.assign({},opt,{pos:viewerLayout(g,{}),fixed:true})}
  const at=opt.pos||seed;
  const nodes=g.nodes.map(n=>Object.assign({id:n.id,label:base(n.path),title:n.path+(n.summary?" · "+n.summary:"")},nodeStyle(n,dg),at[n.id]?{x:at[n.id].x,y:at[n.id].y}:{}));
  const edges=g.edges.map(e=>Object.assign({id:e.id,from:e.source,to:e.target},edgeStyle(e)));
@@ -861,7 +1134,7 @@ function draw(opt={}){
 let tmpS=null;function stickTmp(s){const keep=V.stick;if(s){V.stick=s;V.hov=true;restyle();V.hov=false;V.stick=keep}else restyle()}
 /* group regions: every group is a tinted box with its name, so groups read at a glance without a separate card view */
 function regions(ctx){
- if(!V)return;V.grect=[];if(!V.g.groups.length)return;const P=net.getPositions(),sc=Math.max(.5,net.getScale());
+ if(!V)return;V.grect=[];if(VL||!V.g.groups.length)return;const P=net.getPositions(),sc=Math.max(.5,net.getScale());
  V.g.groups.forEach((gr,gi)=>{const m=gr.members.filter(x=>P[x]);if(!m.length)return;const sel=V.sel&&V.sel.k=="g"&&V.sel.id==gr.id;
   const lw=i=>(V.lw&&V.lw[i]||90)/2;
   ctx.font="600 15px Segoe UI, Malgun Gothic, sans-serif";
@@ -925,6 +1198,7 @@ function separate(g,P){const cv=document.createElement("canvas").getContext("2d"
 async function morph(g,opt={}){
  const from=net.getPositions(),id=V.morphId=(V.morphId||0)+1,cam0={scale:net.getScale(),position:net.getViewPosition()};
  let to=opt.key&&V.lay&&V.lay[opt.key],cv=null;V.lwc=V.lwc||{};
+ if(!to&&VL){setGraph(g);to=viewerLayout(g,opt.key?{}:from);   /* a purpose or view switch is laid out afresh, so what it emphasises gathers; a fix keeps the files in place */if(opt.key){(V.lay=V.lay||{})[opt.key]=to;V.lwc[opt.key]=V.lw}}
  if(!to){setGraph(g);const st=spreadPos(Object.fromEntries(Object.entries(gentleStart(g,from)).map(([i,q])=>[i,{x:q.x/1.85,y:q.y/1.05}])));V.lw=Object.assign({},V.lw||{},st.lw);
   to=separate(g,st.pos);if(opt.key){(V.lay=V.lay||{})[opt.key]=to;V.lwc[opt.key]=V.lw}}
  else if(opt.key&&V.lwc[opt.key])V.lw=V.lwc[opt.key];
@@ -1001,7 +1275,7 @@ function bindDetail(){const r=$("detail"),b=$("back");if(b)b.onclick=home;
 function fileLink(p,extra){return `<button class="edge-link" data-f="${esc(p)}">${fileIcon(p)}<span>${esc(base(p))}${extra?` <span class="hint">· ${esc(extra)}</span>`:""}</span></button>`}
 const arrowOf=(e,from)=>!DIRECTED.has(e.relation)?"↔":e.source==from?"→":"←";
 const pairName=e=>`${base(e.source)} ${DIRECTED.has(e.relation)?"→":"↔"} ${base(e.target)}`;
-function groupBadge(n){if(n.group==null||!(n.group in V.gi))return "";const gr=V.g.groups[V.gi[n.group]];return `<span class="badge" style="background:${gcolor(n.group)};color:#fff;cursor:pointer" data-g="${esc(gr.id)}">${esc(gr.name)}</span>`}
+function groupBadge(n){if(n.group==null||!(n.group in V.gi))return "";const gr=V.g.groups[V.gi[n.group]];return `<span class="badge gbadge" style="background:${gcolor(n.group)};cursor:pointer" data-g="${esc(gr.id)}">${esc(gr.name)}</span>`}
 function openFile(p){
  const n=V.node[p];if(!n)return;if(V.addFrom!==undefined){pickAdd(p);return}if(V.pick=="file"){pickMove(p);return}if(!V.quiet)qAway();V.sel={k:"f",id:p};if(!V.quiet)log("open",p);tree();legend();stick(neighbours(p));
  const es=V.g.edges.filter(e=>shown(e)&&(e.source==p||e.target==p)),c=V.P.content[p];
@@ -1062,7 +1336,7 @@ function bindNodeFix(n){$("detail").querySelectorAll("[data-lv]").forEach(b=>b.o
  const l=$("fxLink");if(l)l.onclick=()=>{V.addFrom=n.id;edGuide(`${base(n.id)}와 이을 파일을 그래프에서 누르세요`,"Esc를 누르면 취소합니다.");log("pick",["link",n.id])}}
 function edGuide(a,b){const g=$("edgeGuide");if(!g)return;g.hidden=!a;if(a)g.innerHTML=`<b>${esc(a)}</b><span>${esc(b||"")}</span>`}
 function pickAdd(id){const a=V.addFrom;V.addFrom=undefined;edGuide("");if(!a||a==id)return;push({type:"edge_add",source:a,target:id,relation:"user"})}
-function pickMove(p){if(!V.node[p])return;V.pick="group";V.moveFile=p;edGuide(`${base(p)}을(를) 옮길 그룹의 색 상자를 누르세요`,"왼쪽 그룹 목록에서 골라도 됩니다. Esc를 누르면 취소합니다.");
+function pickMove(p){if(!V.node[p])return;V.pick="group";V.moveFile=p;edGuide(`${base(p)}을(를) 옮길 그룹을 왼쪽 그룹 목록에서 누르세요`,"왼쪽 그룹 목록에서 골라도 됩니다. Esc를 누르면 취소합니다.");
  const sg=$("secG");if(sg)sg.open=true;legend();restyle();log("pick",["group",p]);V.o.onPick&&V.o.onPick()}
 function doMove(gid){const n=V.node[V.moveFile];V.pick="";V.moveFile=null;edGuide("");legend();if(!n||(n.group||"")==(gid||"")){restyle();return}
  push(gid?{type:"node_move",node:n.id,group:gid}:{type:"node_ungroup",node:n.id})}
@@ -1258,7 +1532,9 @@ function qAway(){if(V&&V.q&&V.qOpen)qtab(false)}
 const SCENES=[["s1","합류"],["s2","발표 준비"],["s3","인수인계 부탁"],["s4","인수인계 점검"],["s5","넘겨주기"]];
 const NFILES={s1:"s1",s2:"s1",s3:"s2",s4:"s2",s5:"s3"};
 function flowStrip(){const id=FLOW[step]&&FLOW[step].id,i=SCENES.findIndex(x=>x[0]==id);if(i<0)return "";
- return `<div class="pstrip st5"><div class="pk"><b>프로젝트 진행</b><span>폴더 파일 ${D.states[NFILES[id]].length}개</span></div><ol>${SCENES.map((x,j)=>`<li class="${j<i?"ok":j==i?"now":""}">${x[1]}</li>`).join("")}</ol></div>`}
+ return `<div class="pstrip st5"><div class="pk"><b>프로젝트 진행</b><span>폴더 파일 ${D.states[NFILES[id]].length}개</span></div>
+  <div class="pseg">${SCENES.map((x,j)=>`<i class="${j<i?"ok":j==i?"now":""}" title="${x[1]}"></i>`).join("")}</div>
+  <div class="pnow"><b>${i+1} / ${SCENES.length}</b>${SCENES[i][1]}${SCENES[i+1]?`<span>다음: ${SCENES[i+1][1]}</span>`:""}</div></div>`}
 const msgHtml=t=>`<div class="msg"><span class="av">선배</span><div><span class="who">선배</span><p>${t}</p></div></div>`;
 function capIntent(l){$("gcap").innerHTML=`<span class="ik">용도</span>${esc(l)}`}
 const LEG_BASE=()=>`<span><i style="border-color:${C.hi}"></i>핵심 연결</span><span><i style="border-color:${C.mid};border-top-width:2px"></i>약한 연결</span><span>큰 점: 중요한 파일</span>`;
@@ -1278,12 +1554,12 @@ function conceptHtml(){const N={tr:[392,92],cf:[330,178],rs:[560,96],pl:[606,190
   <rect x="4" y="8" width="190" height="234" rx="12" fill="#26252b" stroke="#45424d"/><text x="20" y="32" fill="#9a96a3" font-size="12">폴더</text>
   ${tree.map(([f,d],i)=>`<text x="${22+d*16}" y="${56+i*21}" fill="${d?"#e6e6e6":"#b8b4c2"}" font-size="13">${f}</text>`).join("")}
   <path d="M206 125 h44" stroke="#8a84a0" stroke-width="2.5" marker-end="url(#cA2)"/><defs><marker id="cA2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#8a84a0"/></marker></defs>
-  <rect x="290" y="56" width="148" height="160" rx="14" fill="#b49af4" fill-opacity=".12" stroke="#b49af4" stroke-opacity=".6"/><text x="298" y="48" fill="#cbb8ff" font-size="13" font-weight="700">학습 코드</text>
-  <rect x="520" y="56" width="230" height="170" rx="14" fill="#83b6c9" fill-opacity=".12" stroke="#83b6c9" stroke-opacity=".6"/><text x="528" y="48" fill="#9fd0e0" font-size="13" font-weight="700">결과</text>
+  <text x="298" y="48" fill="#cbb8ff" font-size="13" font-weight="700">학습 코드</text>
+  <text x="528" y="48" fill="#9fd0e0" font-size="13" font-weight="700">결과</text>
   ${L("tr","cf","사용")}${L("tr","rs","생성")}${L("pl","rs","사용")}${L("rp","rs","인용",1.6)}
   ${dot("tr","train.py","#b49af4")}${dot("cf","config.yaml","#b49af4")}${dot("rs","results.csv","#83b6c9")}${dot("pl","plot.py","#83b6c9")}${dot("rp","report.md","#83b6c9")}
  </svg>
- <div class="cnotes"><div><i class="d"></i><b>점</b>파일 하나입니다.</div><div><i class="l"></i><b>선</b>두 파일 사이의 관계입니다. 누르면 ‘사용’, ‘생성’ 같은 관계 이름이 나옵니다.</div><div><i class="b"></i><b>색 상자</b>하는 일이 비슷한 파일을 묶은 그룹입니다.</div></div></div>`}
+ <div class="cnotes"><div><i class="d"></i><b>점</b>파일 하나입니다.</div><div><i class="l"></i><b>선</b>두 파일 사이의 관계입니다. 누르면 ‘사용’, ‘생성’ 같은 관계 이름이 나옵니다.</div><div><i class="d" style="background:#83b6c9"></i><b>점 색</b>하는 일이 비슷한 파일을 묶은 그룹입니다.</div></div></div>`}
 /* a look-up, played in a loop: the start file lights up, a link is opened, its relation shows, the answer is marked */
 function findAnim(){return `<svg viewBox="0 0 440 160" class="fanim" aria-hidden="true">
  <line x1="110" y1="80" x2="175" y2="24" class="fa-o"/><line x1="110" y1="80" x2="168" y2="142" class="fa-o"/><line x1="320" y1="80" x2="392" y2="34" class="fa-o"/><line x1="320" y1="80" x2="388" y2="132" class="fa-o"/>
@@ -1310,7 +1586,12 @@ const THUMBS={};
 function prerender(list){const m=list[0];if(!m||!V||!FLOW[step]||FLOW[step].id!="s1"||V.phase!="visit"||!V.ov){if(V)V.pre=null;return}
  if(V.cache[m]&&(V.shots||{})[m]){prerender(list.slice(1));return}
  V.pre=m;V.tab=m;V.sel=null;V.stick=null;V.lvl=m=="ours";V.lw=null;setGraph(clone(D.projects[D.main].graphs[m]));
- draw({then:()=>setTimeout(()=>{if(!V||V.pre!=m)return;t1shot(m);V.cache[m]={pos:net.getPositions(),lw:V.lw};V.tab=null;prerender(list.slice(1))},350)})}
+ const el=$("net");el.classList.add("bigshot");
+ const back=()=>{el.classList.remove("bigshot");if(net){net.setSize("100%","100%");net.redraw()}};
+ draw({then:()=>setTimeout(()=>{if(!V||V.pre!=m){back();return}
+  /* the picture is taken at the large size: the canvas is set to it, fitted and drawn again first */
+  net.setSize("1400px","1000px");fitView();net.moveTo({scale:net.getScale()*.9,position:net.getViewPosition()});net.redraw();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!V||V.pre!=m){back();return}
+   t1shot(m);V.cache[m]={pos:net.getPositions(),lw:V.lw};V.tab=null;back();prerender(list.slice(1))}))},300)})}
 const THUMBP={};
 function loadThumbs(){LOG.order.t1.forEach(m=>{if(THUMBS[m]){paintThumbs();return}if(!THUMBP[m])THUMBP[m]=thumbOf(D.projects[D.main].graphs[m]).then(u=>{THUMBS[m]=u;paintThumbs()})})}
 function paintThumbs(){Object.entries(THUMBS).forEach(([m,u])=>document.querySelectorAll(`img.th-${m}`).forEach(i=>{if(i.src!=u)i.src=u}))}
@@ -1320,7 +1601,7 @@ const thumbImg=m=>`<img class="thumb th-${m}" alt="" src="${THUMBS[m]||""}">`;
 const PSTEPS=[
  {k:"file",do:["아무 점(파일)이나 하나 눌러 보세요.",""],why:"점은 파일입니다. 오른쪽에서 요약과 내용을 볼 수 있습니다."},
  {k:"edge",do:["선(연결)을 하나 눌러 보세요.",""],why:"선은 두 파일의 관계입니다. 관계 이름과 근거 문장이 나옵니다."},
- {k:"group",do:["색 상자 위의 그룹 이름을 하나 눌러 보세요.","왼쪽 그룹 목록에서 눌러도 됩니다."],why:"같은 색 상자는 하는 일이 비슷한 파일을 묶은 그룹입니다."},
+ {k:"group",do:["왼쪽 그룹 목록에서 그룹 하나를 눌러 보세요.",""],why:"같은 색 점은 하는 일이 비슷한 파일을 묶은 그룹입니다."},
  {k:"fix",t:1}];
 function practice(){
  const P=D.projects[D.practice],s=S();
@@ -1418,6 +1699,7 @@ function s1(){
 }
 /* the overview: the three pictures side by side over the graph area */
 function overview(on){V.ov=on;let o=$("ov3");
+ if(on&&V.thumbStale&&!V.pre){V.thumbStale=false;V.shots={};V.cache={};setTimeout(()=>prerender([...LOG.order.t1]),100)}
  if(!on){if(o)o.remove();document.querySelectorAll("#ttabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==V.tab));return}
  if(!o){o=document.createElement("div");o.id="ov3";o.className="ov3";$("graphwrap").appendChild(o)}log("tab","all");
  o.innerHTML=`<div class="ovh">같은 폴더(파일 ${D.states.s1.length}개)를 정리한 세 그래프입니다. 그림 위에 마우스를 올려 두면 확대되고, 누르면 그 정리가 열립니다.</div><div class="ovg">${LOG.order.t1.map((m,i)=>`<button class="ovc ovc${i}" data-ov="${m}"><b>정리 ${LBL[i]}</b><div class="ovim">${thumbImg(m)}</div><span>${esc(T1DESC[m][0])}</span><em>${esc(T1DESC[m][1])}</em></button>`).join("")}</div>`;
@@ -1429,23 +1711,23 @@ function ovBig(o,m){let z=o.querySelector(".ovbig");if(!m){if(z)z.remove();retur
 function tab(m){
  const sw=V.ov;if(V.ov)overview(false);
  if(V.tab==m){if(sw){document.querySelectorAll("#ttabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));S().visits[m]++;log("tab",m);s1card()}return}
- if(V.pre){V.pre=null;V.tab=null}else if(V.tab&&net){if(!(V.shots||{})[V.tab])t1shot(V.tab);V.cache[V.tab]={pos:net.getPositions(),lw:V.lw}}
+ if(V.pre){V.pre=null;V.tab=null;$("net").classList.remove("bigshot")}else if(V.tab&&net){if(!(V.shots||{})[V.tab])t1shot(V.tab);V.cache[V.tab]={pos:net.getPositions(),lw:V.lw}}
  const keep=V.phase!="find"&&V.sel&&V.sel.k=="f"?V.sel.id:null;
  V.tab=m;log("tab",m);S().visits[m]++;const g=clone(D.projects[D.main].graphs[m]);V.sel=null;V.stick=null;V.lvl=m=="ours";setGraph(g);
  const after=()=>{if(V.tab!=m)return;if(V.phase=="find"){markStart();return}if(keep&&V.node[keep]&&!V.sel){openFile(keep);revealNode(keep)}};
  const c=V.cache[m];if(c){V.lw=c.lw;draw({pos:c.pos,fixed:true});setTimeout(after,60)}else{V.lw=null;draw({then:()=>{setTimeout(()=>t1shot(m),350);setTimeout(after,420)}})}
  document.querySelectorAll("#ttabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));
  const d=T1DESC[m];$("gcap").textContent=`정리 ${LBL[LOG.order.t1.indexOf(m)]}`;
- $("gdesc").innerHTML=`<div><b>선</b><span>${d[0]}</span></div><div><b>색 상자</b><span>${d[1]}</span></div><div><b>선을 누르면</b><span>${d[2]}이 나옵니다.</span></div>${m=="ours"?`<div><b>점 크기</b><span>다른 파일이 많이 기대는 파일일수록 큽니다.</span></div>`:""}`;$("gdesc").hidden=false;
+ $("gdesc").innerHTML=`<div><b>선</b><span>${d[0]}</span></div><div><b>점 색</b><span>${d[1]}</span></div><div><b>선을 누르면</b><span>${d[2]}이 나옵니다.</span></div>${m=="ours"?`<div><b>점 크기</b><span>다른 파일이 많이 기대는 파일일수록 큽니다.</span></div>`:""}`;$("gdesc").hidden=false;
  $("gleg").innerHTML=`<span><i style="border-color:${C.hi}"></i>연결</span><span><i style="border-color:${C.mid};border-top-style:dashed"></i>추론한 연결</span><span>→ 관계 방향</span>`;
  const b3=$("z3d");if(b3)b3.hidden=m!="ours";if(!keep)home();s1card();
 }
 function t1shot(m){try{const c=net&&net.canvas.frame.canvas;if(!c||!V||(V.tab!=m&&V.pre!=m))return;
  const P=net.getPositions(),ids=Object.keys(P);if(!ids.length)return;const k=c.width/c.clientWidth,pad=26;
- const pts=ids.map(i=>net.canvasToDOM(P[i])),x1=Math.max(0,Math.min(...pts.map(p=>p.x))-pad-40),x2=Math.min(c.clientWidth,Math.max(...pts.map(p=>p.x))+pad+40),y1=Math.max(0,Math.min(...pts.map(p=>p.y))-pad-20),y2=Math.min(c.clientHeight,Math.max(...pts.map(p=>p.y))+pad);
- const o=document.createElement("canvas");o.width=720;o.height=540;const g=o.getContext("2d");g.fillStyle="#1e1e1e";g.fillRect(0,0,720,540);
- const sw=(x2-x1)*k,sh=(y2-y1)*k,sc=Math.min(720/sw,540/sh);g.drawImage(c,x1*k,y1*k,sw,sh,(720-sw*sc)/2,(540-sh*sc)/2,sw*sc,sh*sc);
- (V.shots||(V.shots={}))[m]=o.toDataURL("image/jpeg",.85);if(V.ov||V.pre){THUMBS[m]=V.shots[m];paintThumbs()}}catch(e){}}
+ const pts=ids.map(i=>net.canvasToDOM(P[i])),x1=Math.max(0,Math.min(...pts.map(p=>p.x))-pad-95),x2=Math.min(c.clientWidth,Math.max(...pts.map(p=>p.x))+pad+95),y1=Math.max(0,Math.min(...pts.map(p=>p.y))-pad-20),y2=Math.min(c.clientHeight,Math.max(...pts.map(p=>p.y))+pad+30);
+ const OW=1400,OH=1000,o=document.createElement("canvas");o.width=OW;o.height=OH;const g=o.getContext("2d");g.fillStyle="#1e1e1e";g.fillRect(0,0,OW,OH);
+ const sw=(x2-x1)*k,sh=(y2-y1)*k,sc=Math.min(OW/sw,OH/sh);g.imageSmoothingQuality="high";g.drawImage(c,x1*k,y1*k,sw,sh,(OW-sw*sc)/2,(OH-sh*sc)/2,sw*sc,sh*sc);
+ (V.shots||(V.shots={}))[m]=o.toDataURL("image/jpeg",.9);if(V.ov||V.pre){THUMBS[m]=V.shots[m];paintThumbs()}}catch(e){}}
 /* the n-th look-up runs on the n-th organisation of the participant's order, so each organisation gets one */
 function s1find(){const s=S(),o=LOG.order.t1,i=s.finds.length;if(i>=D.finds.length){V.phase="rate";s.phase="rate";s1card();return}
  V.phase="find";findOpen(D.finds[i]);if(V.ov)overview(false);if(V.tab==o[i]){markStart();s1card()}else tab(o[i])}
@@ -1639,7 +1921,7 @@ function wrongMsg(it,ev,t){if(!touches(it,ev))return "방금 고친 곳은 이 �
  if(t==it.fix)return "버튼은 맞게 골랐습니다. 고친 곳이 조금 다릅니다.";return `${BTNDO[t]||""} 이 항목에 필요한 것과는 다릅니다.`}
 const secOf=x=>Math.round((Date.now()-(x.t0||Date.now()))/1000);
 function focusItem(it,R){if(!it)return;const x=R[it.id]||(R[it.id]={});if(!x.t0)x.t0=Date.now();log("item",it.id);
- if(it.level=="self"){V.fstart=it.look;const nb=neighbours(it.look);V.pulse.clear();stick(nb);if((x.hint||0)>=1)pulseItem(it);focusOn([...nb.hn]);return}
+ if(it.level=="self"){const lk=[].concat(it.look);V.fstart=lk[0];const nb={hn:new Set(),he:new Set()};lk.forEach(f=>{const s=neighbours(f);s.hn.forEach(x=>nb.hn.add(x));s.he.forEach(x=>nb.he.add(x))});V.pulse.clear();stick(nb);if((x.hint||0)>=1)pulseItem(it);focusOn([...nb.hn]);return}
  V.fstart=null;const hn=new Set(it.files);it.files.forEach(f=>neighbours(f).hn.forEach(n=>hn.add(n)));stick({hn,he:new Set(V.g.edges.filter(e=>it.files.includes(e.source)&&it.files.includes(e.target)).map(e=>e.id))});
  pulseItem(it);focusOn(it.files.length>1?it.files:[...hn])}
 /* the left card: done needs in short, the current one with what to do now, then what is left */
@@ -1650,7 +1932,7 @@ function coachHtml(items,R,cur){const first=items.findIndex(y=>y.level=="self");
  if(it.level=="guide"){const st=stepOf(it);return `<div class="ci cur">${head}<div class="cact">${it.guide.map((g,j)=>`<p class="cstep ${j<st?"past":j==st?"now":"next"}"><i>${j<st?"✓":j+1}</i>${esc(g)}</p>`).join("")}
   ${x.miss?`<p class="cwarn">${esc(it.notyet)} 다른 버튼을 눌렀다면 오른쪽 [되돌리기]를 먼저 눌러 주세요.</p>`:""}</div></div>`}
  const H=it.hints||[],h=x.hint||0;
- const say=it.level=="problem"?it.problem:`${base(it.look)}부터 보세요.`;
+ const say=it.level=="problem"?it.problem:`${[].concat(it.look).map(base).join("와 ")}부터 보세요.`;
  return `<div class="ci cur">${head}<div class="cact"><p class="cstep now"><i>!</i>${esc(say)}</p>
   <div class="cbtn">${h<H.length?`<button class="sm ghost" data-hint="1">힌트 보기</button>`:""}${it.level=="self"&&items.some(y=>!y.fix)?`<button class="sm" data-nofix="1">고칠 것 없음</button>`:""}${it.fix&&h>=H.length?`<button class="sm ghost" data-skip="1">건너뛰기</button>`:""}</div>
   ${x.msg?`<p class="cwarn">${esc(x.msg)}</p>`:""}${H.slice(0,h).map((t,j)=>`<p class="chint"><b>힌트${H.length>1?" "+(j+1):""}</b> ${esc(t)}</p>`).join("")}</div></div>`}).join("")}</div>`}
@@ -1660,9 +1942,7 @@ function coachBind(r,items,R,again){const it=curItem(items,R),x=it?(R[it.id]||(R
   if(!it.fix){x.judge="right";x.fresh=true;x.sec=secOf(x);x.msg=null;V.pulse.clear();const k=ekey(...it.files);log("judge",[it.id,"nofix"]);persist();if(V.E[k])openEdge(k);stick({hn:new Set(it.files),he:new Set(V.E[k]?[k]:[])});focusOn(it.files)}
   else{x.nofix=(x.nofix||0)+1;x.msg="아직 고칠 곳이 남아 있습니다. 아래 힌트를 보세요.";if((x.hint||0)<1){x.hint=1;pulseItem(it)}log("nofix_wrong",it.id)}persist();again()};
  const sk=r.querySelector("[data-skip]");if(sk)sk.onclick=()=>{x.skip=true;x.fresh=true;x.sec=secOf(x);x.msg=null;V.pulse.clear();log("skip",it.id);persist();again()};
- const nx=r.querySelector("#nextItem");if(nx)nx.onclick=()=>{if(it)delete (R[it.id]||{}).fresh;const n=curItem(items,R);persist();home();if(n)focusItem(n,R);else{V.fstart=null;V.pulse.clear();stick(null)}again();
-  if(n&&n.level=="self"&&!S().selfTold){S().selfTold=true;persist();tour([{el:null,wide:true,k:"인수인계 점검",title:"남은 세 항목",btn:"시작하기",text:`<p class="big">남은 세 항목은 어디를 어떻게 고칠지 알려 드리지 않습니다.</p>
-   <p>항목마다 어느 파일부터 볼지만 나옵니다. 그 주변에서 문제를 찾아 오른쪽 버튼으로 고치세요. 처음 쓰는 버튼이 필요한 항목도 있습니다.</p><p class="hint">막히면 [힌트 보기]를 누르세요. 힌트를 두 번 보면 건너뛸 수 있습니다.</p>`}])}}}
+ const nx=r.querySelector("#nextItem");if(nx)nx.onclick=()=>{if(it)delete (R[it.id]||{}).fresh;const n=curItem(items,R);persist();home();if(n)focusItem(n,R);else{V.fstart=null;V.pulse.clear();stick(null)}again();}}
 function coachNudge(items,R){const it=curItem(items,R);if(!it||!it.fix||itemDone(it,R))return null;const x=R[it.id]||{};
  if(it.level!="guide"&&(x.hint||0)<(it.hints||[]).length)return null;const st=stepOf(it);return st==0?null:it.fix=="node_move"&&st==2?null:STEPSEL[1][it.fix]}
 /* after a feedback: the current need is checked; a miss says what the pressed button does and how to take it back */
@@ -1676,6 +1956,8 @@ function coachEvent(items,R,ev){const it=curItem(items,R);if(!it)return;const x=
  x.msg=wrongMsg(it,ev,t)+" 오른쪽 [되돌리기]로 되돌릴 수 있습니다.";if(x.miss>=2&&(x.hint||0)<1&&(it.hints||[]).length){x.hint=1;if(it.level=="self")pulseItem(it)}}
 
 /* ---------- scene 4: what the next student needs, fixed with a guide; the last one judged alone ---------- */
+const FIXHELP=`<div class="fxh"><div><div class="fh">선을 눌렀을 때</div><dl><dt>중요한 연결로 표시</dt><dd>흐린 선을 굵게 해서 잘 보이게 합니다.</dd><dt>방향 바꾸기</dt><dd>화살표 방향을 반대로 바꿉니다.</dd><dt>숨기기: 관계가 틀림</dt><dd>사실과 다른 연결을 숨깁니다.</dd><dt>숨기기: 이번 용도엔 필요 없음</dt><dd>관계는 맞지만 이번 용도에 필요 없는 연결을 숨깁니다.</dd></dl></div>
+ <div><div class="fh">파일을 눌렀을 때</div><dl><dt>중요도 상·중·하</dt><dd>점 크기를 바꿉니다. 처음 볼 파일일수록 크게 합니다.</dd><dt>그룹 옮기기</dt><dd>누른 뒤 왼쪽 그룹 목록에서 옮길 그룹을 고릅니다.</dd><dt>다른 파일과 잇기</dt><dd>새 연결을 만듭니다.</dd></dl></div></div>`;
 const stripRep=rep=>JSON.parse(JSON.stringify({direct:rep.direct,automatic:rep.automatic}));
 function s4(){
  const s=S(),C4=D.check,H=D.intents.handover;s.items=s.items||{};s.applied=s.applied||[];
@@ -1687,14 +1969,14 @@ function s4(){
  if(s.applied.length){V.replay=true;s.applied.forEach(rep=>applyRows(rep));V.replay=false}
  draw({then:()=>{const n=curItem(C4.items,s.items);if(n)focusItem(n,s.items);s4card()}});home();capIntent(H.label);$("gleg").innerHTML=LEG_FIX();s4card();
  if(!s.toured)tour([{el:null,xwide:true,k:"인수인계 점검",title:"후배에게 필요한 것을 점검합니다",btn:"시작하기",text:`${msgHtml("후배가 위키 보다가 막힐 만한 데를 적어 봤어. 하나씩 고쳐 줘.")}
-  <div class="lead3"><p>왼쪽에 선배가 적은 문제 다섯 가지가 있습니다. 하나씩 그래프에서 찾아 고칩니다.</p>
-  <p>첫 항목은 안내를 따라 고칩니다. 그다음부터는 안내가 줄어듭니다.</p>
-  <p>버튼을 누르면 그래프가 바로 바뀌고 오른쪽에 같이 바뀐 것이 나옵니다. 납득되지 않으면 [동의하지 않음]에 체크하세요.</p></div>`}],()=>{s.toured=true});
+  <div class="lead3"><p>왼쪽에 선배가 적은 문제 다섯 가지가 있습니다. 하나씩 그래프에서 찾아 고칩니다. 첫 문제는 단계별로 안내하고, 뒤로 갈수록 안내가 줄어 마지막 세 문제는 어느 파일부터 볼지만 알려 드립니다.</p>
+  <p>고칠 때 쓰는 버튼입니다. 파일이나 선을 누르면 오른쪽에 나오고, 왼쪽 [버튼 설명]에서 다시 볼 수 있습니다.</p>${FIXHELP}
+  <p class="hint">버튼을 누르면 그래프가 바로 바뀌고 오른쪽에 같이 바뀐 것이 나옵니다. 납득되지 않으면 [동의하지 않음]에 체크하세요.</p></div>`}],()=>{s.toured=true});
 }
 function s4home(){return `<div class="empty-state"><h2>점이나 선을 눌러 보세요</h2><p>내용과 고치는 버튼이 여기에 나옵니다.</p></div>`}
 function s4card(){const s=S(),C4=D.check,R=s.items,cur=curItem(C4.items,R),all=!cur;
  const fresh=cur&&(R[cur.id]||{}).fresh;V.nudge=null;
- card("인수인계 점검","",`<div class="sidebox"><div class="sh">선배가 적은 문제</div>${coachHtml(C4.items,R,cur)}</div>
+ card("인수인계 점검","",`<div class="sidebox"><div class="sh">선배가 적은 문제</div>${coachHtml(C4.items,R,cur)}<details class="fxhelp"><summary>버튼 설명</summary>${FIXHELP}</details></div>
   ${fresh?`<div class="pinfoot"><button class="primary wide" id="nextItem">${C4.items.indexOf(cur)==C4.items.length-1?"점검 마치기":"다음 항목"}</button></div>`:""}
   ${all?`<div class="sidebox"><p class="say">다섯 항목을 모두 마쳤습니다.</p></div><div class="pinfoot"><button class="primary wide" id="s4next">다음으로</button></div>`:""}`,
   r=>{coachBind(r,C4.items,R,s4card);const nx=r.querySelector("#s4next");if(nx)nx.onclick=()=>{s.disagree=[...(V.dis||[])];persist();go(step+1)}});
@@ -1790,7 +2072,7 @@ function survey(){
 /* one column per value for the result sheet; the full log goes alongside */
 function resultValues(){
  const St=LOG.steps,P=LOG.profile||{},A=(St.survey||{}).answer||{},v={pid:LOG.pid,name:(LOG.who||{}).name||"",hand_data:LOG.hand?"yes":"no",total_min:Math.round((Date.now()-Date.parse(LOG.started))/60000),
-  level:P.level||"",organize:(P.organize||[]).join(", "),graphtool:P.graphtool||"",s1_order:LOG.order.t1.join(">")};
+  level:P.level||"",organize:(P.organize||[]).join(", "),graphtool:P.graphtool||"",s1_order:LOG.order.t1.join(">"),layout:VL?"viewer":"boxes",theme:THEME};
  const fr=(pre,f)=>{v[`${pre}${f.id}_ok`]=f.skip?"skip":f.ok?"yes":"no";v[`${pre}${f.id}_sec`]=f.sec;v[`${pre}${f.id}_opens`]=f.opens;v[`${pre}${f.id}_edges`]=f.edges};
  const s1=St.s1||{},s2=St.s2||{},s3=St.s3||{},s4=St.s4||{},s5=St.s5||{};
  Object.keys(D.methods).forEach(m=>{v[`s1_${m}_sec`]=(s1.dwell||{})[m]??"";v[`s1_${m}_visits`]=(s1.visits||{})[m]??""});
