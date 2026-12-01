@@ -978,7 +978,8 @@ const REL=D.relations,FBT=D.feedback_types,VIS=new Set(D.visible);
 /* same as the team viewer (projectwiki/srcs/view_template.html) */
 const DIRECTED=new Set(["imports","links_to","mentions","implements","describes","uses","produces","extends","supports","contradicts"]);
 const PALETTE=["#b49af4","#83b6c9","#c7ad77","#8bbb9a","#ce92aa","#8b9cd1","#c18e70","#a4ba77","#9c96b9","#80b8af"];
-const SHAPE={py:"diamond",pdf:"square",ipynb:"triangle",png:"star",jpg:"star",jpeg:"star"};
+/* every file is a round node, as in the team viewer (ui-update 636d25c); file kinds show as icons in the file list */
+const SHAPE={};
 const C={bg:"#1e1e1e",text:"#dedede",muted:"#a3a3a3",accent:"#b49af4",warn:"#e0a458",up:"#5fd38d",neutral:"#8d8a96",
  hi:"#8a84a0",mid:"#625e6c",lo:"#38363d",down:"#4a4750"};
 const STATUS={proposed:"표시",confirmed:"승인됨",removed_wrong:"틀린 연결로 숨김",removed_irrelevant:"불필요로 숨김",
@@ -1228,7 +1229,7 @@ function draw(opt={}){
   physics:opt.fixed?false:{solver:"barnesHut",barnesHut:grouped?{gravitationalConstant:V.roomy?-7500:-4000,centralGravity:.3,springLength:V.roomy?175:130,springConstant:.02,avoidOverlap:1}
    :{gravitationalConstant:-3600,centralGravity:1,springLength:140,springConstant:.05,avoidOverlap:1},
    stabilization:opt.live?false:{iterations:opt.relax?160:600}},
-  edges:{smooth:{type:"continuous"},selectionWidth:1,hoverWidth:1}});
+  edges:{smooth:false,selectionWidth:1,hoverWidth:1}});
  const EP=Object.getPrototypeOf(Object.values(net.body.edges)[0]||{});
  if(EP&&EP.isOverlappingWith&&!EP._wide){EP._wide=1;EP.isOverlappingWith=function(r){if(!this.connected)return false;
   return this.edgeType.getDistanceToEdge(this.from.x,this.from.y,this.to.x,this.to.y,r.left,r.top)<Math.max(10,9/(net?net.getScale():1))}}
