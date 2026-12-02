@@ -533,7 +533,12 @@ table.anst{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13
 .fxh dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;line-height:1.5} .fxh dt{white-space:nowrap;color:#fff;font-weight:600} .fxh dd{margin:0;color:var(--sub)}
 .tourbub .fxh{grid-template-columns:1fr 1fr;gap:14px 22px} .tourbub .fxh dl{font-size:14px}
 .gbadge{color:#fff}
-#themeBtn{margin-left:auto;margin-right:14px;padding:3px 10px;font-size:12.5px}
+#themeBtn{margin-right:14px;padding:3px 10px;font-size:12.5px}
+.layseg{margin-left:auto;margin-right:10px;display:inline-flex;align-items:center;gap:0;font-size:12.5px;color:var(--muted)}
+.layseg>span{margin-right:7px}
+.layseg button{padding:3px 10px;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:0;margin:0}
+.layseg button:first-of-type{border-radius:7px 0 0 7px}.layseg button:last-of-type{border-radius:0 7px 7px 0;border-left:0}
+.layseg button[aria-pressed=true]{background:var(--chip);color:var(--text);font-weight:600}
 .ovc.zoom .ovim img.thumb{transform:none}
 .ovbig{position:absolute;inset:46px 14px 12px;z-index:9;pointer-events:none;display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#1d1c21;border:1px solid #8768ca;border-radius:12px;box-shadow:0 18px 50px #000d}
 .ovbig b{font-size:15px;color:#e1d3ff} .ovbig img{flex:1;min-height:0;width:100%;object-fit:contain}
@@ -588,7 +593,7 @@ details.more>summary{cursor:pointer;font-size:12.5px;color:var(--accent);padding
 </style>
 </head>
 <body>
-<header><span class="brand" aria-hidden="true">◈</span><h1>연구 폴더 정리 스터디</h1><span id="where"></span><button class="ghost sm" id="hback" hidden>이전 단계</button><span id="hand"></span><button class="ghost sm" id="themeBtn" onclick="toggleTheme()"></button><div id="prog"></div></header>
+<header><span class="brand" aria-hidden="true">◈</span><h1>연구 폴더 정리 스터디</h1><span id="where"></span><button class="ghost sm" id="hback" hidden>이전 단계</button><span id="hand"></span><span class="layseg" id="layseg" title="그래프 배치"><span>배치</span><button data-l="boxes" onclick="setLayout('boxes')">그룹 상자</button><button data-l="viewer" onclick="setLayout('viewer')">연결 따라</button></span><button class="ghost sm" id="themeBtn" onclick="toggleTheme()"></button><div id="prog"></div></header>
 <div id="app"></div>
 <script>
 /* ---------- light mode. The page is written in dark colours; in light mode each colour is mapped where it is drawn:
@@ -746,7 +751,7 @@ function resume(saved){
 }
 addEventListener("resize",()=>{const n=$("narrow");if(n)n.hidden=innerWidth>=1100});
 addEventListener("beforeunload",e=>{if(step>0&&LOG.sent!="ok"){e.preventDefault();e.returnValue=""}});
-$("themeBtn").textContent=LIGHT?"다크 모드":"라이트 모드";
+$("themeBtn").textContent=LIGHT?"다크 모드":"라이트 모드";setTimeout(layBtns,0);
 
 /* ---------- questions ---------- */
 function qHtml(x,n){
@@ -906,10 +911,30 @@ function restyle(){if(!NS)return;const dg=degree();
  ES.update(up);if(add.length)ES.add(add);stats();
 }
 function stick(s){V.stick=s;restyle()}
-/* ---------- the team viewer's 2D layout, copied from projectwiki/srcs/view_template.html (ui-update 636d25c). The
-   comparison build (VL) places files with it: files that share links come together, groups are told apart by colour only
-   (no boxes). The default build keeps the group boxes. ---------- */
-const VL=true;
+/* ---------- two layouts, switched in the header and kept for this browser tab:
+   boxes   every group is a tinted box with its name; boxes are packed in rows (the default)
+   viewer  the team viewer's 2D layout, copied from projectwiki/srcs/view_template.html (ui-update 636d25c): files that
+           share links come together, groups are told apart by colour only
+   Both are drawn the same way otherwise; a switch moves the files from one layout to the other. ---------- */
+let VL=(()=>{try{return sessionStorage.getItem("pw-study-layout")=="viewer"}catch(e){return false}})();
+function layBtns(){document.querySelectorAll("#layseg button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.l=="viewer")==VL))}
+function setLayout(mode){const v=mode=="viewer";if(v===VL)return;VL=v;try{sessionStorage.setItem("pw-study-layout",mode)}catch(e){}layBtns();
+ LOG.laySw=(LOG.laySw||0)+1;if(!V||typeof net=="undefined"||!net||!V.g)return;log("layout",mode);
+ /* layouts kept per view belong to the old layout */
+ V.lay={};V.lwc={};
+ if(FLOW[step]&&FLOW[step].id=="s1"){V.cache={};V.shots={};V.thumbStale=true;
+  if(V.pre){V.pre=null;V.tab=null;$("net").classList.remove("bigshot");net.setSize("100%","100%")}
+  if(V.ov){overview(true);return}}
+ relayout()}
+/* the graph on screen is laid out again in the new layout under a still picture of it, then the files glide there */
+function relayout(){const from=net.getPositions(),cam0={scale:net.getScale(),position:net.getViewPosition()},cv=cover(),id=V.morphId=(V.morphId||0)+1,sel=V.sel;
+ const off=()=>cv&&cv.remove();setTimeout(off,4000);
+ draw({then:()=>{if(id!==V.morphId){off();return}const to=net.getPositions(),lw=V.lw;
+  draw({pos:from,fixed:true,nofit:true});net.moveTo(cam0);requestAnimationFrame(()=>requestAnimationFrame(off));
+  if(!VL)V.boxA=0;
+  tween(to,900,()=>{if(id!==V.morphId)return;V.pos=to;V.lw=lw;if(V.view)V.lay[V.view]=to;V.sel=sel;restyle();if(!VL)boxFade()},cam0,fitFor(to))}})}
+/* group boxes come in over a third of a second once the files are in place */
+function boxFade(){const t0=performance.now(),me=net,f=now=>{if(net!==me){V.boxA=1;return}V.boxA=Math.min(1,(now-t0)/350);net.redraw();if(V.boxA<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function create2DLayout(nodes, edges, positions = {}) {
   const index = new Map(nodes.map((n, i) => [n.id, i]));
   const neighbors = nodes.map(() => new Set());
@@ -1068,10 +1093,61 @@ function step2DLayout(model) {
   return !spring && ((!collisions && !overlaps) || model.repair >= 240);
 }
 
+/* the links that are drawn (faint links hidden by the purpose, and links it lowered, do not pull) */
+function drawnLink(g){const ours=(g.meta||{}).method=="ours";return e=>shown(e)&&!(V.hideFaint&&!V.showFaint&&ours&&tier(+e.score)===0&&!(V.lowered&&V.lowered.has(e.id)))}
+/* label widths as the graph draws them */
+const LWC=(()=>{let c=null;return i=>{if(!c){c=document.createElement("canvas").getContext("2d");c.font="15px Segoe UI"}return c.measureText(base(i)).width+8}})();
+/* group boxes: each group is laid out on its own (the viewer's layout on the links inside it, files tied in a ring so the
+   group stays round), labels are pushed apart, then the boxes are packed in rows to fill the graph area. With `from`
+   (the positions on screen) each group starts from its files' current places and the boxes keep their rough order, so
+   a change moves only what changed. */
+function boxLayout(g,from){from=from||{};if(!g.groups.length)return viewerLayout(g,from);
+ const drawn=drawnLink(g),SX=1.15,SY=.75,gapY=V.roomy?44:40,nc=document.createElement("canvas").getContext("2d");nc.font="600 15px Segoe UI, Malgun Gothic, sans-serif";
+ const sets=g.groups.map(gr=>({gr,m:gr.members.filter(x=>V.node[x])})).filter(s=>s.m.length);
+ const loose=g.nodes.filter(n=>!sets.some(s=>s.m.includes(n.id))).map(n=>n.id);if(loose.length)sets.push({gr:null,m:loose});
+ const lw={};g.nodes.forEach(n=>lw[n.id]=LWC(n.id));
+ sets.forEach(s=>{const m=s.m,inS=new Set(m),P={};
+  const had=m.filter(x=>from[x]),c0=had.length?{x:had.reduce((a,x)=>a+from[x].x,0)/had.length,y:had.reduce((a,x)=>a+from[x].y,0)/had.length}:null;
+  s.c0=c0;
+  if(m.length==1)P[m[0]]={x:0,y:0};
+  else{const L=g.edges.filter(e=>drawn(e)&&inS.has(e.source)&&inS.has(e.target)).map(e=>({id:e.id,source:e.source,target:e.target,direct:e.direct!==false}));
+   m.forEach((a,i)=>{const b=m[(i+1)%m.length];if(m.length>2||i==0)L.push({id:"grp:"+a+"|"+b,source:a,target:b,direct:false})});
+   const seed={};if(c0)had.forEach(x=>seed[x]={x:(from[x].x-c0.x)/SX,y:(from[x].y-c0.y)/SY});
+   const md=create2DLayout(m.map(id=>({id})),L,seed);for(let i=0;i<900&&!step2DLayout(md);i++);
+   md.points.forEach(q=>P[q.id]={x:q.x*SX,y:q.y*SY})}
+  /* labels apart: sideways when they mostly overlap sideways, else up and down */
+  const q=m.map(i=>({i,x:P[i].x,y:P[i].y,w:lw[i]+14}));
+  for(let it=0;it<80;it++){let moved=false;
+   for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const A=q[a],B=q[b],ox=(A.w+B.w)/2-Math.abs(A.x-B.x),oy=gapY-Math.abs(A.y-B.y);
+    if(ox>0&&oy>0){moved=true;if(oy<ox){const d=oy/2+1,sg=A.y<=B.y?-1:1;A.y+=sg*d;B.y-=sg*d}else{const d=ox/2+1,sg=A.x<=B.x?-1:1;A.x+=sg*d;B.x-=sg*d}}}
+   if(!moved)break}
+  const cx=q.reduce((a,o)=>a+o.x,0)/q.length,cy=q.reduce((a,o)=>a+o.y,0)/q.length;s.P={};q.forEach(o=>s.P[o.i]={x:o.x-cx,y:o.y-cy});
+  /* the box as regions() draws it (name above it), plus room around */
+  let x1=Math.min(...q.map(o=>o.x-cx-lw[o.i]/2))-12,x2=Math.max(...q.map(o=>o.x-cx+lw[o.i]/2))+12;const y1=Math.min(...q.map(o=>o.y-cy))-34,y2=Math.max(...q.map(o=>o.y-cy))+30;
+  if(s.gr)x2=Math.max(x2,x1+nc.measureText(s.gr.name).width+16);
+  s.x1=x1;s.x2=x2;s.y1=y1-(s.gr?22:0);s.y2=y2;s.w=x2-x1;s.h=s.y2-s.y1});
+ /* order: as on screen before (top to bottom, then left to right), so a change moves only what changed. Fresh, each next
+    group is the one most linked to those already placed; every group is tried as the first one and the packing that
+    shows the graph largest, then with the shortest links between groups, is kept. Files with no group go last. */
+ const boxed=sets.filter(s=>s.gr),tail=sets.filter(s=>!s.gr),kept=boxed.every(s=>s.c0),cut=g.edges.filter(drawn);
+ const el=$("net"),cap=document.querySelector(".graph-caption"),AW=Math.max(400,el.clientWidth-48),AH=Math.max(240,el.clientHeight-(cap?cap.offsetTop+cap.offsetHeight+34:104)-60),GX=46,GY=40;
+ const W=new Map();boxed.forEach(a=>boxed.forEach(b=>{if(a!==b)W.set(a.gr.id+"|"+b.gr.id,cut.filter(e=>a.m.includes(e.source)&&b.m.includes(e.target)||b.m.includes(e.source)&&a.m.includes(e.target)).length)}));
+ const greedy=first=>{const order=[first],left=boxed.filter(s=>s!==first).sort((a,b)=>b.m.length-a.m.length);
+  while(left.length){let bi=0,bv=-1;left.forEach((s,i)=>{const v=order.reduce((a,o)=>a+W.get(o.gr.id+"|"+s.gr.id),0)*10+s.m.length;if(v>bv){bv=v;bi=i}});order.push(left.splice(bi,1)[0])}return order};
+ const orders=kept?[[...boxed].sort((a,b)=>a.c0.y-b.c0.y)]:boxed.map(greedy);
+ const place=rows=>{const out={};const Wd=Math.max(...rows.map(r=>r.reduce((a,s)=>a+s.w+GX,-GX))),H=rows.reduce((a,r)=>a+Math.max(...r.map(s=>s.h))+GY,-GY);let y=-H/2;
+  rows.forEach(r=>{const rw=r.reduce((a,s)=>a+s.w+GX,-GX),rh=Math.max(...r.map(s=>s.h));let x=-rw/2;
+   r.forEach(s=>{const ox=x-s.x1,oy=y-s.y1+(rh-s.h)/2;s.m.forEach(i=>out[i]={x:s.P[i].x+ox,y:s.P[i].y+oy});x+=s.w+GX});y+=rh+GY});
+  return {out,sc:Math.min(1.1,AW/Wd,AH/H),len:cut.reduce((a,e)=>a+(out[e.source]&&out[e.target]?Math.hypot(out[e.source].x-out[e.target].x,out[e.source].y-out[e.target].y):0),0)}};
+ let best=null;
+ orders.forEach(order=>{const lims=new Set([Infinity]);order.forEach((_,i)=>lims.add(order.slice(0,i+1).reduce((a,s)=>a+s.w+GX,-GX)+.5));
+  lims.forEach(lim=>{const rows=[];let cur=[],w=0;order.forEach(s=>{if(cur.length&&w+s.w>lim){rows.push(cur);cur=[];w=0}cur.push(s);w+=s.w+GX});if(cur.length)rows.push(cur);
+   if(kept)rows.forEach(r=>r.sort((a,b)=>a.c0.x-b.c0.x));tail.forEach(s=>rows.push([s]));
+   const z=place(rows);if(!best||z.sc>best.sc*1.04||z.sc>best.sc*.96&&z.len<best.len)best=z})});
+ const out=best.out;
+ V.lw=Object.assign({},V.lw||{},lw);return out}
 /* positions from the viewer's layout, starting from where the files are now; labels get a little more room */
-function viewerLayout(g,from){const ours=(g.meta||{}).method=="ours";
- /* the links that are drawn place the files (faint links hidden by the purpose do not pull) */
- const drawn=e=>shown(e)&&!(V.hideFaint&&!V.showFaint&&ours&&tier(+e.score)===0&&!(V.lowered&&V.lowered.has(e.id)));
+function viewerLayout(g,from){const drawn=drawnLink(g);
  const L=g.edges.filter(drawn).map(e=>({id:e.id,source:e.source,target:e.target,direct:e.direct!==false}));
  /* files of one group are tied in a ring of weak links (not drawn), so groups gather and a regrouping is seen as files moving */
  g.groups.forEach(gr=>{const m=gr.members.filter(x=>V.node[x]);if(m.length<2)return;m.forEach((a,i)=>{const b=m[(i+1)%m.length];if(m.length>2||i==0)L.push({id:"grp:"+a+"|"+b,source:a,target:b,direct:false})})});
@@ -1092,12 +1168,12 @@ function viewerLayout(g,from){const ours=(g.meta||{}).method=="ours";
  Object.keys(P).forEach(k=>{P[k]={x:P[k].x*1.3/1.85,y:P[k].y*.88/1.05}});const s=spreadPos(P);V.lw=Object.assign({},V.lw||{},s.lw);return s.pos}
 /* draw: fresh layout, or start from pos and let the nodes move to their new groups (live) */
 function draw(opt={}){
- const g=V.g,dg=degree();
+ const g=V.g,dg=degree();V.boxA=1;
  /* without given positions, start every group around its own spot on a grid so groups do not pile on top of each other */
  let seed={};if(!opt.pos&&g.groups.length){const G=g.groups.length,cols=Math.ceil(Math.sqrt(G*1.6)),rnd=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return (h%1000)/1000};
   g.groups.forEach((gr,i)=>gr.members.forEach((m,j)=>{const a=j/Math.max(1,gr.members.length)*6.283;seed[m]={x:(i%cols)*420+Math.cos(a)*60+rnd(m)*20,y:Math.floor(i/cols)*300+Math.sin(a)*60}}));
   g.nodes.forEach((n,i)=>{if(!seed[n.id])seed[n.id]={x:cols*420,y:i*40}})}
- if(VL&&!opt.pos){opt=Object.assign({},opt,{pos:viewerLayout(g,{}),fixed:true})}
+ if(!opt.pos){opt=Object.assign({},opt,{pos:VL?viewerLayout(g,{}):boxLayout(g,{}),fixed:true})}
  const at=opt.pos||seed;
  const nodes=g.nodes.map(n=>Object.assign({id:n.id,label:base(n.path),title:n.path+(n.summary?" · "+n.summary:"")},nodeStyle(n,dg),at[n.id]?{x:at[n.id].x,y:at[n.id].y}:{}));
  const edges=g.edges.map(e=>Object.assign({id:e.id,from:e.source,to:e.target},edgeStyle(e)));
@@ -1140,8 +1216,8 @@ function regions(ctx){
   ctx.font="600 15px Segoe UI, Malgun Gothic, sans-serif";
   const x1=Math.min(...m.map(i=>P[i].x-lw(i)))-12,x2=Math.max(Math.max(...m.map(i=>P[i].x+lw(i)))+12,x1+ctx.measureText(gr.name).width+16),y1=Math.min(...m.map(i=>P[i].y))-34,y2=Math.max(...m.map(i=>P[i].y))+30;
   V.grect.push({id:gr.id,x1,y1:y1-24,x2,y2});
-  const c=gcolor(gr.id),rgb=[1,3,5].map(k=>parseInt(c.slice(k,k+2),16)).join(",");
-  ctx.save();ctx.fillStyle=`rgba(${rgb},${sel?.12:.06})`;ctx.strokeStyle=`rgba(${rgb},${sel?.9:.38})`;ctx.lineWidth=(sel?2:1.2)/sc;
+  const c=gcolor(gr.id),rgb=[1,3,5].map(k=>parseInt(c.slice(k,k+2),16)).join(","),A=V.boxA==null?1:V.boxA;if(A<=0)return;
+  ctx.save();ctx.globalAlpha=A;ctx.fillStyle=`rgba(${rgb},${sel?.12:.06})`;ctx.strokeStyle=`rgba(${rgb},${sel?.9:.38})`;ctx.lineWidth=(sel?2:1.2)/sc;
   ctx.beginPath();ctx.roundRect(x1,y1,x2-x1,y2-y1,12);ctx.fill();ctx.stroke();
   ctx.fillStyle=`rgba(${rgb},${sel?1:.85})`;ctx.font="600 15px Segoe UI, Malgun Gothic, sans-serif";ctx.fillText(gr.name,x1+8,y1-7);ctx.restore()});
 }
@@ -1166,41 +1242,12 @@ function seedOf(g){const seed={},G=g.groups.length;if(!G)return seed;const cols=
    old one; then the old graph glides there */
 function cover(){const c=net&&net.canvas.frame.canvas,el=$("net");if(!c)return null;const im=document.createElement("img");im.src=c.toDataURL();
  im.style.cssText=`position:absolute;left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${c.clientWidth}px;height:${c.clientHeight}px;z-index:2;pointer-events:none;background:#1e1e1e`;el.parentNode.appendChild(im);return im}
-/* where each file starts when a graph changes: where it is now, unless its new group sits elsewhere (then next to
-   that group's other files); new files start next to their group */
-function gentleStart(g,from){const P={},R=240,taken=[],avg=(m,k)=>m.reduce((a,x)=>a+P[x][k],0)/m.length;
- const free=(cx,cy)=>{for(let d=0;d<500;d+=30)for(let k=0;k<12;k++){const a=k/12*6.283,x=cx+Math.cos(a)*d*1.6,y=cy+Math.sin(a)*d;if(taken.every(q=>Math.abs(q.x-x)>120||Math.abs(q.y-y)>36))return {x,y}}return {x:cx,y:cy}};
- g.groups.forEach(gr=>{const m=gr.members.filter(x=>from[x]);if(!m.length)return;const cx=m.reduce((a,x)=>a+from[x].x,0)/m.length,cy=m.reduce((a,x)=>a+from[x].y,0)/m.length;
-  m.forEach(x=>{const f=from[x];if(Math.hypot(f.x-cx,f.y-cy)<R){P[x]={x:f.x,y:f.y};taken.push(P[x])}})});
- g.nodes.forEach(n=>{if(n.group==null&&from[n.id]){P[n.id]={x:from[n.id].x,y:from[n.id].y};taken.push(P[n.id])}});
- g.groups.forEach(gr=>{const stay=gr.members.filter(x=>P[x]),all=gr.members.filter(x=>from[x]);
-  const c=stay.length?{x:avg(stay,"x"),y:avg(stay,"y")}:all.length?{x:all.reduce((a,x)=>a+from[x].x,0)/all.length,y:all.reduce((a,x)=>a+from[x].y,0)/all.length}:{x:0,y:0};
-  gr.members.forEach(x=>{if(!P[x]){P[x]=free(c.x,c.y);taken.push(P[x])}})});
- g.nodes.forEach(n=>{if(!P[n.id]){P[n.id]=from[n.id]?{x:from[n.id].x,y:from[n.id].y}:{x:0,y:0}}});
- g.groups.forEach(gr=>{const m=gr.members.filter(x=>P[x]);if(m.length<2)return;const cx=avg(m,"x"),cy=avg(m,"y"),rr=Math.max(...m.map(x=>Math.hypot(P[x].x-cx,P[x].y-cy))),tg=90+40*Math.sqrt(m.length);
-  if(rr<=tg)return;const k=tg/rr;m.forEach(x=>{P[x]={x:cx+(P[x].x-cx)*k,y:cy+(P[x].y-cy)*k}})});return P}
-/* group boxes that ended up overlapping are pushed apart by just the overlap, each group moving as a whole
-   (sideways when it is close, since the graph area is wider than tall) */
-function separate(g,P){const cv=document.createElement("canvas").getContext("2d");cv.font="15px Segoe UI";const W=i=>(cv.measureText(base(i)).width+8)/2,Q={};Object.keys(P).forEach(k=>Q[k]={x:P[k].x,y:P[k].y});
- const nc=document.createElement("canvas").getContext("2d");nc.font="600 15px Segoe UI, Malgun Gothic, sans-serif";
- /* the box as regions() draws it, name included, with a little room around it */
- const box=gr=>{const m=gr.members.filter(x=>Q[x]);if(!m.length)return null;const x1=Math.min(...m.map(i=>Q[i].x-W(i)))-30;return {m,x1,x2:Math.max(Math.max(...m.map(i=>Q[i].x+W(i)))+30,x1+nc.measureText(gr.name).width+42),y1:Math.min(...m.map(i=>Q[i].y))-70,y2:Math.max(...m.map(i=>Q[i].y))+48}};
- /* a group with nothing near it (no links pulled it in) is brought back toward the others first */
- for(let it=0;it<3;it++){const B=g.groups.map(box).filter(Boolean);if(B.length<2)break;const cx=B.reduce((a,b)=>a+(b.x1+b.x2)/2,0)/B.length,cy=B.reduce((a,b)=>a+(b.y1+b.y2)/2,0)/B.length;
-  B.forEach(A=>{const gap=Math.min(...B.filter(C=>C!==A).map(C=>Math.max(C.x1-A.x2,A.x1-C.x2,C.y1-A.y2,A.y1-C.y2)));if(gap<=90)return;
-   const ax=(A.x1+A.x2)/2,ay=(A.y1+A.y2)/2,d=Math.hypot(cx-ax,cy-ay)||1,s=Math.min(gap-50,d)/d;A.m.forEach(i=>{Q[i].x+=(cx-ax)*s;Q[i].y+=(cy-ay)*s})})}
- for(let it=0;it<150;it++){let moved=false;const B=g.groups.map(box).filter(Boolean);
-  for(let a=0;a<B.length;a++)for(let b=a+1;b<B.length;b++){const A=B[a],C=B[b],ox=Math.min(A.x2,C.x2)-Math.max(A.x1,C.x1),oy=Math.min(A.y2,C.y2)-Math.max(A.y1,C.y1);if(ox<=0||oy<=0)continue;moved=true;
-   if(ox<oy*1.8){const d=(ox/2+3)*((A.x1+A.x2)<(C.x1+C.x2)?1:-1);A.m.forEach(i=>Q[i].x-=d);C.m.forEach(i=>Q[i].x+=d);A.x1-=d;A.x2-=d;C.x1+=d;C.x2+=d}
-   else{const d=(oy/2+3)*((A.y1+A.y2)<(C.y1+C.y2)?1:-1);A.m.forEach(i=>Q[i].y-=d);C.m.forEach(i=>Q[i].y+=d);A.y1-=d;A.y2-=d;C.y1+=d;C.y2+=d}}
-  if(!moved)break}
- return Q}
 async function morph(g,opt={}){
  const from=net.getPositions(),id=V.morphId=(V.morphId||0)+1,cam0={scale:net.getScale(),position:net.getViewPosition()};
  let to=opt.key&&V.lay&&V.lay[opt.key],cv=null;V.lwc=V.lwc||{};
- if(!to&&VL){setGraph(g);to=viewerLayout(g,opt.key?{}:from);   /* a purpose or view switch is laid out afresh, so what it emphasises gathers; a fix keeps the files in place */if(opt.key){(V.lay=V.lay||{})[opt.key]=to;V.lwc[opt.key]=V.lw}}
- if(!to){setGraph(g);const st=spreadPos(Object.fromEntries(Object.entries(gentleStart(g,from)).map(([i,q])=>[i,{x:q.x/1.85,y:q.y/1.05}])));V.lw=Object.assign({},V.lw||{},st.lw);
-  to=separate(g,st.pos);if(opt.key){(V.lay=V.lay||{})[opt.key]=to;V.lwc[opt.key]=V.lw}}
+ /* the viewer layout lays a purpose or view switch out afresh, so what it emphasises gathers; group boxes keep their
+    order and each group starts from where its files are. A fix keeps the files in place in both. */
+ if(!to){setGraph(g);to=VL?viewerLayout(g,opt.key?{}:from):boxLayout(g,from);if(opt.key){(V.lay=V.lay||{})[opt.key]=to;V.lwc[opt.key]=V.lw}}
  else if(opt.key&&V.lwc[opt.key])V.lw=V.lwc[opt.key];
  if(id!==V.morphId){cv&&cv.remove();return}
  setGraph(g);V.diff={};if(opt.prio)V.prio=opt.prio;V.stick=null;
@@ -1406,7 +1453,8 @@ function undoLast(){const h=(V.hist||[]).pop();if(!h)return;const cur=clone(V.g)
  if(JSON.stringify(cur.groups.map(g=>g.members))!=JSON.stringify(V.g.groups.map(g=>g.members))&&net)slideRegroup(cur);else restyle();
  home();V.o.onEvent&&V.o.onEvent({type:"undo",of:h.ev},{direct:[],automatic:[]},cur)}
 function renderPending(){}
-function slideRegroup(before){const P=net.getPositions(),was={};before.nodes.forEach(n=>was[n.id]=n.group);const to={};
+function slideRegroup(before){if(!VL){const to=boxLayout(V.g,net.getPositions());tween(to,800,()=>{V.pos=net.getPositions();restyle()},{scale:net.getScale(),position:net.getViewPosition()},fitFor(to));return}
+ const P=net.getPositions(),was={};before.nodes.forEach(n=>was[n.id]=n.group);const to={};
  V.g.nodes.forEach(n=>{if(n.group==was[n.id]||n.group==null||!P[n.id])return;const gr=V.g.groups[V.gi[n.group]],o=gr?gr.members.filter(m=>m!=n.id&&P[m]):[];if(!o.length)return;
   const cx=o.reduce((a,m)=>a+P[m].x,0)/o.length,y=Math.max(...o.map(m=>P[m].y))+70;to[n.id]={x:cx,y}});
  Object.keys(P).forEach(id=>{if(!to[id])to[id]={x:P[id].x,y:P[id].y}});tween(to,700,()=>{V.pos=net.getPositions();restyle()})}
@@ -1724,7 +1772,7 @@ function tab(m){
 }
 function t1shot(m){try{const c=net&&net.canvas.frame.canvas;if(!c||!V||(V.tab!=m&&V.pre!=m))return;
  const P=net.getPositions(),ids=Object.keys(P);if(!ids.length)return;const k=c.width/c.clientWidth,pad=26;
- const pts=ids.map(i=>net.canvasToDOM(P[i])),x1=Math.max(0,Math.min(...pts.map(p=>p.x))-pad-95),x2=Math.min(c.clientWidth,Math.max(...pts.map(p=>p.x))+pad+95),y1=Math.max(0,Math.min(...pts.map(p=>p.y))-pad-20),y2=Math.min(c.clientHeight,Math.max(...pts.map(p=>p.y))+pad+30);
+ const pts=ids.map(i=>net.canvasToDOM(P[i])),x1=Math.max(0,Math.min(...pts.map(p=>p.x))-pad-95),x2=Math.min(c.clientWidth,Math.max(...pts.map(p=>p.x))+pad+95),y1=Math.max(0,Math.min(...pts.map(p=>p.y))-pad-(VL?20:62)),y2=Math.min(c.clientHeight,Math.max(...pts.map(p=>p.y))+pad+30);
  const OW=1400,OH=1000,o=document.createElement("canvas");o.width=OW;o.height=OH;const g=o.getContext("2d");g.fillStyle="#1e1e1e";g.fillRect(0,0,OW,OH);
  const sw=(x2-x1)*k,sh=(y2-y1)*k,sc=Math.min(OW/sw,OH/sh);g.imageSmoothingQuality="high";g.drawImage(c,x1*k,y1*k,sw,sh,(OW-sw*sc)/2,(OH-sh*sc)/2,sw*sc,sh*sc);
  (V.shots||(V.shots={}))[m]=o.toDataURL("image/jpeg",.9);if(V.ov||V.pre){THUMBS[m]=V.shots[m];paintThumbs()}}catch(e){}}
@@ -2072,7 +2120,7 @@ function survey(){
 /* one column per value for the result sheet; the full log goes alongside */
 function resultValues(){
  const St=LOG.steps,P=LOG.profile||{},A=(St.survey||{}).answer||{},v={pid:LOG.pid,name:(LOG.who||{}).name||"",hand_data:LOG.hand?"yes":"no",total_min:Math.round((Date.now()-Date.parse(LOG.started))/60000),
-  level:P.level||"",organize:(P.organize||[]).join(", "),graphtool:P.graphtool||"",s1_order:LOG.order.t1.join(">"),layout:VL?"viewer":"boxes",theme:THEME};
+  level:P.level||"",organize:(P.organize||[]).join(", "),graphtool:P.graphtool||"",s1_order:LOG.order.t1.join(">"),layout:(VL?"viewer":"boxes")+(LOG.laySw?` (switched ${LOG.laySw}x)`:""),theme:THEME};
  const fr=(pre,f)=>{v[`${pre}${f.id}_ok`]=f.skip?"skip":f.ok?"yes":"no";v[`${pre}${f.id}_sec`]=f.sec;v[`${pre}${f.id}_opens`]=f.opens;v[`${pre}${f.id}_edges`]=f.edges};
  const s1=St.s1||{},s2=St.s2||{},s3=St.s3||{},s4=St.s4||{},s5=St.s5||{};
  Object.keys(D.methods).forEach(m=>{v[`s1_${m}_sec`]=(s1.dwell||{})[m]??"";v[`s1_${m}_visits`]=(s1.visits||{})[m]??""});
