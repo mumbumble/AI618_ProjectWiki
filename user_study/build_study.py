@@ -180,7 +180,12 @@ def main():
                 q["a"] = folders[s["proj"]]["files"].index(q["a"])
     data = ("const FD=" + json.dumps(folders, ensure_ascii=False) + ";const ST=" + json.dumps(steps, ensure_ascii=False)
             + ";const FORMS=" + json.dumps(FORMS, ensure_ascii=False) + ";")
-    html = (HERE / "study_template.html").read_text(encoding="utf-8").replace("/*DATA*/", data.replace("</", "<\\/"))
+    viewer = (ROOT / "projectwiki/srcs/view_template.html").read_text(encoding="utf-8")
+    # Share the numerical layout with the production viewer; study interaction stays local.
+    layout = "function create2DLayout(" + viewer.split("function create2DLayout(", 1)[1].split("function stop2DLayout()", 1)[0]
+    html = ((HERE / "study_template.html").read_text(encoding="utf-8")
+            .replace("/*DATA*/", data.replace("</", "<\\/"))
+            .replace("/*__VIEWER_2D_LAYOUT__*/", layout))
     out.write_text(html, encoding="utf-8")
     print(out, f"{out.stat().st_size / 1024:.0f} KB")
 
