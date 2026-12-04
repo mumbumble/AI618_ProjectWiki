@@ -4,17 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ProjectWiki 사용자 스터디</title>
+<script id="themeInit">
+try { document.documentElement.dataset.theme = localStorage.getItem("projectwiki-theme") === "light" ? "light" : "dark"; }
+catch (_) { document.documentElement.dataset.theme = "dark"; }
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.9/standalone/umd/vis-network.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <style>
-/* tokens and base styles follow the team viewer (projectwiki/srcs/view_template.html, main @ aeebcf0) */
+/* Viewer UI follows projectwiki/srcs/view_template.html; study tasks and logging stay here. */
 :root{color-scheme:dark;
  --bg:#1e1e1e;--panel:#262626;--text:#dedede;--sub:#bdbdbd;--muted:#a3a3a3;--line:#363636;--line2:#4a4a4a;
  --accent:#b49af4;--accdeep:#7658b9;--accsoft:#3a3248;--ok:#7cbb9c;--oksoft:#26332c;--bad:#e98b90;--chip:#333136;--rail:#202020;
- --warn:#e0a458;--warnsoft:#33291c}
+ --warn:#e0a458;--warnsoft:#33291c;--edge:#66616e;--edge-inferred:#45424b;--node-label:#b8b5bf;--node-outline:#eee9f8}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif}
 body{display:flex;flex-direction:column;overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
@@ -378,10 +382,73 @@ body.briefing #bottom{visibility:hidden}
 .hidlist{margin-top:12px;font-size:13px} .hidlist div{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--line)} .hidlist .src{flex:none;width:86px;color:var(--muted)}
 .legend2 i{border-top:3px dashed #ff5c6c}
 .shapes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:8px;font-size:12.5px;color:var(--sub)} .shapes span:nth-child(even){margin-right:10px}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #faf9fc; --panel: #f1f0f5; --rail: #eae9ef; --text: #302d38; --muted: #696472;
+  --line: #d8d5e0; --chip: #e8e5ee; --accent: #7050aa; --ok: #287449; --bad: #b83d4b;
+  --node-label: #534d60; --node-outline: #493666; --edge: #96909f; --edge-inferred: #b6b0bd;
+  --edge-hover: #7050aa; --edge3d: #81768f; --edge3d-inferred: #aaa0b5;
+ --sub:#57505f;--line2:#beb7c9;--accsoft:#e0d5f0;--oksoft:#deeee5;--warn:#96601e;--warnsoft:#f5ead6;
+}
+[data-theme="light"] button:hover { background: #ded8e9; }
+[data-theme="light"] button.primary { background: #7658b9; color: #fff; }
+[data-theme="light"] button.active, [data-theme="light"] .view-mode button[aria-pressed="true"],
+[data-theme="light"] .file.selected, [data-theme="light"] .card-file.selected,
+[data-theme="light"] .card-file.search-match { background: #e0d5f0; color: #55357e; }
+[data-theme="light"] .ribbon .active { background: #e0d5f0; }
+[data-theme="light"] .file-tree summary, [data-theme="light"] .file,
+[data-theme="light"] .inspector h3 { color: var(--text); }
+[data-theme="light"] .toolbar { border-color: var(--line); }
+[data-theme="light"] .group-card { background: #fff; box-shadow: 0 4px 14px #33284912; }
+[data-theme="light"] .group-card-header { border-color: var(--line); }
+[data-theme="light"] .card-file .badge-ext { background: #f1eff5; color: #514b5c; border-color: #bdb6c8; }
+[data-theme="light"] .group-connection .cl { stroke: #93889f; }
+[data-theme="light"] .group-connection:hover .cl,
+[data-theme="light"] .group-connection.selected .cl { stroke: var(--accent); }
+[data-theme="light"] .group-connection rect { fill: #f1edf7; stroke: #b5a7c8; }
+[data-theme="light"] .group-connection text { fill: var(--text); }
+[data-theme="light"] .graph-caption strong { color: var(--text); }
+[data-theme="light"] .graph-error { color: var(--bad); }
+[data-theme="light"] .badge.direct { background: #e7dcf5; color: #65408d; }
+[data-theme="light"] .badge.user { background: #deeee5; color: #276442; }
+[data-theme="light"] .badge.removed { background: #f6dfe3; color: #9d3442; }
+[data-theme="light"] blockquote, [data-theme="light"] .preview { background: #eae7f0; }
+[data-theme="light"] code { color: #745096; }
+[data-theme="light"] .file-icon { filter: saturate(1.15) brightness(.75); }
+[data-theme="light"] .visibility-switch { background: #c5c0ce; border-color: #a49bad; }
+[data-theme="light"] .visibility-switch[aria-checked="true"] { background: #8060bd; border-color: #8060bd; }
+[data-theme="light"] .visibility-switch[data-partial="true"] { background: #a18abf; }
+#toggleTheme { font-size: 12px; padding: 3px 9px; white-space: nowrap; }
+#toggleTheme[aria-pressed="true"] { background: #e0d5f0; color: #55357e; border-color: #a38abb; }
+
+/* Study-specific surfaces share the viewer's light theme. */
+[data-theme="light"] #bottom {background:#fff;border-color:var(--line);box-shadow:0 12px 36px #34204b22}
+[data-theme="light"] .bhead,[data-theme="light"] .bhead .fold {border-color:var(--line)}
+[data-theme="light"] .opt {background:#f5f3f8;border-color:var(--line);color:var(--text)}
+[data-theme="light"] .opt:hover {background:#eae4f2}
+[data-theme="light"] .opt.on,[data-theme="light"] #legend .item.on {background:var(--accsoft);color:#55357e}
+[data-theme="light"] .opt.on .k {color:#55357e}
+[data-theme="light"] .opt.right {background:var(--oksoft);border-color:var(--ok)}
+[data-theme="light"] .opt.wrong,[data-theme="light"] .qfb.no {background:#f6dfe3;color:#9d3442}
+[data-theme="light"] .callout,[data-theme="light"] .flow span,[data-theme="light"] .fixbox {background:#eee7f5;color:var(--text);border-color:#b5a1cb}
+[data-theme="light"] .callout .big,[data-theme="light"] .howto b {color:var(--accent)}
+[data-theme="light"] .callout.ready {background:var(--oksoft)}
+[data-theme="light"] .steps li.now {background:var(--warnsoft)}
+[data-theme="light"] .plbl .pill {background:var(--accsoft)}
+[data-theme="light"] .group-card-header:hover {background:#eeebf4}
+[data-theme="light"] blockquote,[data-theme="light"] .code,[data-theme="light"] .doc pre,
+[data-theme="light"] .doc code,[data-theme="light"] .csv th {background:#eae7f0;color:var(--text)}
+[data-theme="light"] .hljs {background:#eae7f0;color:#302d38}
+[data-theme="light"] .hljs-keyword,[data-theme="light"] .hljs-selector-tag {color:#744296}
+[data-theme="light"] .hljs-string,[data-theme="light"] .hljs-title {color:#287449}
+[data-theme="light"] .hljs-number,[data-theme="light"] .hljs-literal {color:#9b532a}
+[data-theme="light"] .hljs-comment {color:var(--muted)}
+.group-connection {user-select:none;-webkit-user-select:none}
+.group-connection:focus,.group-connection:focus-visible {outline:none}
 </style>
 </head>
 <body>
-<header><span class="brand" aria-hidden="true">◈</span><h1>ProjectWiki</h1><span id="where"></span><span class="header-note">사용자 스터디</span><div id="prog"></div></header>
+<header><span class="brand" aria-hidden="true">◈</span><h1>ProjectWiki</h1><span id="where"></span><span class="header-note">사용자 스터디</span><button id="toggleTheme" aria-label="라이트 모드" aria-pressed="false">라이트 모드</button><div id="prog"></div></header>
 <div id="app"></div>
 <script>
 /*DATA*/
@@ -391,23 +458,47 @@ const base=p=>p.split("/").pop();
 const ext=p=>{const n=base(p).toLowerCase();return n.includes(".")?n.split(".").pop():""};
 /* same palette, node shapes and edge colours as the team viewer */
 const PALETTE=["#b49af4","#83b6c9","#c7ad77","#8bbb9a","#ce92aa","#8b9cd1","#c18e70","#a4ba77","#9c96b9","#80b8af"];
-const SHAPE={py:"diamond",pdf:"square",ipynb:"triangle",png:"star",jpg:"star",jpeg:"star"};
-const C={bg:"#1e1e1e",text:"#dedede",muted:"#a3a3a3",accent:"#b49af4",bad:"#e98b90",prop:"#e0a458",direct:"#66616e",inferred:"#45424b",dim:"#2c2b2f"};
+
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C={};
+function themeColors(){Object.assign(C,{bg:css("--bg"),text:css("--text"),muted:css("--muted"),accent:css("--accent"),bad:css("--bad"),prop:css("--warn"),direct:css("--edge"),inferred:css("--edge-inferred"),dim:css("--line")})}
+function updateThemeControl(){const light=document.documentElement.dataset.theme==="light";$("toggleTheme").setAttribute("aria-pressed",String(light));$("toggleTheme").title=light?"다크 모드로 전환":"라이트 모드로 전환"}
+function applyTheme(theme){document.documentElement.dataset.theme=theme==="light"?"light":"dark";
+ try{localStorage.setItem("projectwiki-theme",document.documentElement.dataset.theme)}catch(_){}
+ themeColors();updateThemeControl();if(W&&W.view!=="folder"&&nodes&&$("net"))restyle();if(net)net.redraw();miniViews.forEach(v=>v.refresh());log("theme",document.documentElement.dataset.theme)}
+
 const mix=(hex,to,a)=>{const p=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),x=p(hex),y=p(to);return "#"+x.map((v,k)=>Math.round(v*(1-a)+y[k]*a).toString(16).padStart(2,"0")).join("")};
-function fileIcon(path){
- const name=base(path).toLowerCase(),e=ext(path);let art;
- if(e==="py")art='<path fill="#5aa9df" d="M12 2c-5 0-5 2-5 5h6v1H5c-4 0-4 8 0 8h2v-4c0-2 1-3 3-3h7V6c0-3-2-4-5-4Z"/><path fill="#ffda68" d="M12 22c5 0 5-2 5-5h-6v-1h8c4 0 4-8 0-8h-2v4c0 2-1 3-3 3H7v3c0 3 2 4 5 4Z"/><circle cx="10" cy="5" r="1" fill="#1e1e1e"/><circle cx="14" cy="19" r="1" fill="#1e1e1e"/>';
- else if(["md","markdown"].includes(e))art='<rect x="2" y="4" width="20" height="16" rx="2" stroke="#8fcfff" stroke-width="1.5"/><path d="M5 16V8l3 4 3-4v8M17 8v8m-3-3 3 3 3-3" stroke="#8fcfff" stroke-width="1.8" stroke-linejoin="round"/>';
- else if(["png","jpg","jpeg","gif","webp"].includes(e))art='<rect x="2.5" y="3.5" width="19" height="17" rx="2" stroke="#87d5a2" stroke-width="1.6"/><circle cx="8" cy="9" r="2" fill="#f5d580"/><path d="m4 18 5-6 3 3 3-5 5 8H4Z" fill="#87d5a2"/>';
- else if(e==="pdf")art='<path d="M5 2h9l5 5v15H5Z" stroke="#ef8f91" stroke-width="1.5"/><path d="M14 2v6h5M7 17c5-1 6-9 4-7-2 2 1 8 5 7 3-1-4-3-9 0Z" stroke="#ef8f91" stroke-width="1.5" stroke-linejoin="round"/>';
- else if(e==="ipynb")art='<path d="M4 9c3-7 13-7 16 0M4 15c3 7 13 7 16 0" stroke="#edaa68" stroke-width="2.8" stroke-linecap="round"/><circle cx="6" cy="3" r="1.6" fill="#b7bbc4"/><circle cx="19" cy="21" r="1.6" fill="#b7bbc4"/><path d="m9 10-3 2 3 2m6-4 3 2-3 2" stroke="#edaa68" stroke-width="1.4"/>';
- else if(e==="json")art='<path d="M9 3H7c-2 0-1 5-2 7l-2 2 2 2c1 2 0 7 2 7h2m6-18h2c2 0 1 5 2 7l2 2-2 2c-1 2 0 7-2 7h-2" stroke="#e8ce77" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="9" r="1" fill="#e8ce77"/><circle cx="12" cy="15" r="1" fill="#e8ce77"/>';
- else if(["yaml","yml","toml","ini","cfg"].includes(e))art='<path d="M4 6h16M4 12h16M4 18h16" stroke="#bf9ce7" stroke-width="1.6"/><g fill="#bf9ce7" stroke="#262626" stroke-width="1.2"><rect x="7" y="3" width="4" height="6" rx="1"/><rect x="14" y="9" width="4" height="6" rx="1"/><rect x="6" y="15" width="4" height="6" rx="1"/></g>';
- else if(["csv","tsv","xlsx"].includes(e))art='<rect x="3" y="3" width="18" height="18" rx="2" stroke="#71c9ad" stroke-width="1.5"/><path d="M3 9h18M3 15h18M9 9v12M15 9v12" stroke="#71c9ad" stroke-width="1.3"/><path d="M4 4h16v4H4Z" fill="#71c9ad"/>';
- else if(["js","ts","html","css","sh","c","h"].includes(e)){const col=e==="js"?"#e8d572":["html","sh"].includes(e)?"#ee9f78":"#83b8ed";art=`<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`}
- else art='<path d="M5 2h9l5 5v15H5Z" stroke="#b4bac5" stroke-width="1.5"/><path d="M14 2v6h5M8 12h8M8 16h8" stroke="#b4bac5" stroke-width="1.5" stroke-linejoin="round"/>';
- return `<span class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${art}</svg></span>`;
+function explorerFileIcon(n) {
+  const name = base(n.path).toLowerCase(), ext = name.includes(".") ? name.split(".").pop() : "";
+  let art;
+  if (ext === "py") {
+    art = '<path fill="#5aa9df" d="M12 2c-5 0-5 2-5 5h6v1H5c-4 0-4 8 0 8h2v-4c0-2 1-3 3-3h7V6c0-3-2-4-5-4Z"/><path fill="#ffda68" d="M12 22c5 0 5-2 5-5h-6v-1h8c4 0 4-8 0-8h-2v4c0 2-1 3-3 3H7v3c0 3 2 4 5 4Z"/><circle cx="10" cy="5" r="1" fill="#1e1e1e"/><circle cx="14" cy="19" r="1" fill="#1e1e1e"/>';
+  } else if (["md", "markdown", "mdx"].includes(ext)) {
+    art = '<rect x="2" y="4" width="20" height="16" rx="2" stroke="#8fcfff" stroke-width="1.5"/><path d="M5 16V8l3 4 3-4v8M17 8v8m-3-3 3 3 3-3" stroke="#8fcfff" stroke-width="1.8" stroke-linejoin="round"/>';
+  } else if (ext === "svg") {
+    art = '<path d="M4 18C4 4 20 4 20 18M4 7h16" stroke="#f6b767" stroke-width="1.7"/><path d="m12 7-3 5 3 5 3-5-3-5Z" fill="#f6b767"/><g fill="#272727" stroke="#f6b767" stroke-width="1.5"><rect x="2" y="16" width="4" height="4" rx=".5"/><rect x="18" y="16" width="4" height="4" rx=".5"/><rect x="10" y="5" width="4" height="4" rx=".5"/></g>';
+  } else if (["png", "jpg", "jpeg", "gif", "webp", "bmp", "ico", "avif"].includes(ext) || n.type === "image") {
+    art = '<rect x="2.5" y="3.5" width="19" height="17" rx="2" stroke="#87d5a2" stroke-width="1.6"/><circle cx="8" cy="9" r="2" fill="#f5d580"/><path d="m4 18 5-6 3 3 3-5 5 8H4Z" fill="#87d5a2"/>';
+  } else if (ext === "pdf") {
+    art = '<path d="M5 2h9l5 5v15H5Z" stroke="#ef8f91" stroke-width="1.5"/><path d="M14 2v6h5M7 17c5-1 6-9 4-7-2 2 1 8 5 7 3-1-4-3-9 0Z" stroke="#ef8f91" stroke-width="1.5" stroke-linejoin="round"/>';
+  } else if (ext === "ipynb") {
+    art = '<path d="M4 9c3-7 13-7 16 0M4 15c3 7 13 7 16 0" stroke="#edaa68" stroke-width="2.8" stroke-linecap="round"/><circle cx="6" cy="3" r="1.6" fill="#b7bbc4"/><circle cx="19" cy="21" r="1.6" fill="#b7bbc4"/><path d="m9 10-3 2 3 2m6-4 3 2-3 2" stroke="#edaa68" stroke-width="1.4"/>';
+  } else if (ext === "json") {
+    art = '<path d="M9 3H7c-2 0-1 5-2 7l-2 2 2 2c1 2 0 7 2 7h2m6-18h2c2 0 1 5 2 7l2 2-2 2c-1 2 0 7-2 7h-2" stroke="#e8ce77" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="9" r="1" fill="#e8ce77"/><circle cx="12" cy="15" r="1" fill="#e8ce77"/>';
+  } else if (["yaml", "yml", "toml", "ini", "cfg", "env"].includes(ext) || name === ".env") {
+    art = '<path d="M4 6h16M4 12h16M4 18h16" stroke="#bf9ce7" stroke-width="1.6"/><g fill="#bf9ce7" stroke="#262626" stroke-width="1.2"><rect x="7" y="3" width="4" height="6" rx="1"/><rect x="14" y="9" width="4" height="6" rx="1"/><rect x="6" y="15" width="4" height="6" rx="1"/></g>';
+  } else if (["csv", "tsv", "xls", "xlsx", "parquet"].includes(ext)) {
+    art = '<rect x="3" y="3" width="18" height="18" rx="2" stroke="#71c9ad" stroke-width="1.5"/><path d="M3 9h18M3 15h18M9 9v12M15 9v12" stroke="#71c9ad" stroke-width="1.3"/><path d="M4 4h16v4H4Z" fill="#71c9ad"/>';
+  } else if (["js", "jsx", "ts", "tsx", "html", "css", "sh", "ps1", "c", "cpp", "h", "rs", "go"].includes(ext) || n.type === "python") {
+    const color = ["js", "jsx"].includes(ext) ? "#e8d572" : ["html", "sh", "ps1"].includes(ext) ? "#ee9f78" : "#83b8ed";
+    art = `<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  } else {
+    art = '<path d="M5 2h9l5 5v15H5Z" stroke="#b4bac5" stroke-width="1.5"/><path d="M14 2v6h5M8 12h8M8 16h8" stroke="#b4bac5" stroke-width="1.5" stroke-linejoin="round"/>';
+  }
+  return `<span class="file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">${art}</svg></span>`;
 }
+
+function fileIcon(path){return explorerFileIcon({path})}
 const ICON={folder:'<svg viewBox="0 0 24 24"><path d="M3 5h7l2 3h9v12H3z"/></svg>',graph:'<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="9" r="3"/><circle cx="9" cy="19" r="3"/><path d="m9 7 6 1M7 9l1 7m4 1 4-5"/></svg>',
  search:'<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>',insp:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>'};
 
@@ -418,7 +509,7 @@ const LOG={started:new Date().toISOString(),steps:{}};
 function log(k,v){const s=LOG.steps[FLOW[step].id]||(LOG.steps[FLOW[step].id]={t0:Date.now(),events:[]});if(k)s.events.push([Date.now()-s.t0,k,v])}
 function go(n){const s=LOG.steps[FLOW[step].id];if(s&&!s.sec)s.sec=Math.round((Date.now()-s.t0)/1000);step=n;LOG.steps[FLOW[step].id]={t0:Date.now(),events:[]};render()}
 function bar(){$("where").innerHTML=`· <b>${FLOW[step].name}</b>`;$("prog").style.width=(100*step/(FLOW.length-1))+"%"}
-function render(){if(ro){ro.disconnect();ro=null}bar();const id=FLOW[step].id;if(id=="intro")intro();else if(id=="c1"||id=="c2")compare(id);else if(id=="survey")survey();else if(id=="end")end();else workspace(id)}
+function render(){stopStudyLayout();miniViews.forEach(v=>v.network.destroy());miniViews=[];if(net){net.destroy();net=null;nodes=null;edges=null}if(ro){ro.disconnect();ro=null}bar();const id=FLOW[step].id;if(id=="intro")intro();else if(id=="c1"||id=="c2")compare(id);else if(id=="survey")survey();else if(id=="end")end();else workspace(id)}
 
 const LANG={py:"python",yaml:"yaml",yml:"yaml",json:"json",html:"xml",log:"plaintext",c:"c",h:"c",sh:"bash"};
 function hl(code,lang){try{return window.hljs?hljs.highlight(code,{language:lang||"plaintext",ignoreIllegals:true}).value:esc(code)}catch(e){return esc(code)}}
@@ -564,29 +655,23 @@ addEventListener("beforeunload",e=>{if(step>0&&LOG.sent!="ok"){e.preventDefault(
 
 /* ---------------- workspace: same layout as the team viewer ---------------- */
 let W=null,net=null,nodes=null,edges=null,ro=null,POS=null;
+let miniViews=[];
 const UI={noExp:false,noInsp:false,bMin:false,closed:new Set()};
 /* practice: five steps, one at a time. After each action the card explains what just appeared. */
 const PSTEPS=[
  {k:"group",do:"왼쪽 ‘그룹’ 목록에서 <b>데이터 및 코드북</b>을 눌러 보세요.",
   why:"도구가 비슷한 파일끼리 묶은 것이 그룹입니다. 그래프에는 그룹이 사각형으로 표시되고, 오른쪽에는 그룹 설명과 안에 든 파일이 나옵니다. 점의 색이 같으면 같은 그룹입니다."},
  {k:"file",do:"그래프에서 점 하나를 눌러 보세요. 예를 들면 <b>01_eda.ipynb</b>입니다. 왼쪽 ‘폴더’ 목록에서 파일 이름을 눌러도 됩니다.",
-  why:"오른쪽에 파일 요약, 이 파일과 이어진 파일 목록, 파일 내용이 차례로 나옵니다. 점의 모양은 파일 종류를 뜻합니다.",legend:true},
+  why:"오른쪽에 파일 요약, 이 파일과 이어진 파일 목록, 파일 내용이 차례로 나옵니다. 점의 색은 그룹을, 크기는 연결 수를 보여 줍니다. 파일 종류는 왼쪽 파일 아이콘에서 구분할 수 있습니다.",legend:true},
  {k:"edge",do:"이번에는 선(연결)을 눌러 보세요. 그래프에서 누르기 어려우면 오른쪽 ‘연결’ 목록에서 하나를 눌러도 됩니다.",
-  why:"선은 두 파일이 어떻게 이어지는지 보여 줍니다. 오른쪽에 관계 설명과 근거 문장이 나옵니다. 실선은 파일 안에 상대 파일 이름이 직접 적힌 연결이고, 점선은 내용을 보고 추론한 연결입니다."},
+  why:"선은 두 파일이 어떻게 이어지는지 보여 줍니다. 오른쪽에 관계 설명과 근거 문장이 나옵니다. 진한 선은 파일 안에 상대 파일 이름이 직접 적힌 연결이고, 옅은 선은 내용을 보고 추론한 연결입니다."},
  {k:"cards",do:"그래프 위쪽의 <b>[그룹 카드]</b>를 눌러 보세요.",
   why:"그룹별로 묶어 본 화면입니다. 카드 사이의 숫자는 두 그룹 사이의 연결 수입니다. <b>[2D]</b>를 누르면 그래프로 돌아갑니다."},
  {k:"hide",do:"마지막으로 목적에 필요 없는 연결을 숨겨 봅니다. 지금 목적은 보고서 수치 확인이라서, 팀 회의록과 과제 명세를 잇는 연결은 필요 없습니다.<br>‘회의·피드백 노트’ 그룹의 <b>team_meeting.md</b>를 열고, 오른쪽 연결 목록에서 <b>project_spec.pdf</b>를 누른 다음 <b>[목적상 불필요]</b>를 눌러 주세요.",
   why:"숨긴 연결은 그래프에서 빠집니다. 과제 2에서 이렇게 목적에 맞지 않는 연결을 숨기게 됩니다. 잘못 숨겼다면 오른쪽 ‘세션 피드백’의 [되돌리기]로 돌릴 수 있습니다."}];
-const SW=(s)=>`<svg width="26" height="18" viewBox="0 0 26 18">${s}</svg>`;
-const SHAPES=`<div class="shapes">
- <span>${SW('<polygon points="13,2 20,9 13,16 6,9" fill="#b49af4"/>')}</span><span>마름모: 코드 (.py)</span>
- <span>${SW('<circle cx="13" cy="9" r="6" fill="#83b6c9"/>')}</span><span>동그라미: 문서, 데이터</span>
- <span>${SW('<rect x="7" y="3" width="12" height="12" fill="#8bbb9a"/>')}</span><span>네모: PDF</span>
- <span>${SW('<polygon points="13,2 20,15 6,15" fill="#c7ad77"/>')}</span><span>세모: 노트북 (.ipynb)</span>
- <span>${SW('<polygon points="13,1 15.5,7 22,7 17,11 19,17 13,13 7,17 9,11 4,7 10.5,7" fill="#ce92aa"/>')}</span><span>별: 그림</span></div>`;
 function workspace(id){
  const s=ST[id],d=FD[s.proj];
- W={id,s,d,sel:null,gsel:null,hidden:new Set(),conf:new Set(),fb:[],ghide:new Set(),opt:{inferred:true,labels:false,hidden:false},qi:0,ans:{},qt0:Date.now(),qopen:0,acc:{},todo:{},pstep:0,view:s.view||"tool",mode:"2d",seed:[],props:null,pi:0,stick:null,q:"",ct:null};
+ W={id,s,d,sel:null,gsel:null,hidden:new Set(),conf:new Set(),fb:[],ghide:new Set(),opt:{inferred:true,labels:false,hidden:false,moving:!window.matchMedia("(prefers-reduced-motion: reduce)").matches},qi:0,ans:{},qt0:Date.now(),qopen:0,acc:{},todo:{},pstep:0,view:s.view||"tool",mode:"2d",seed:[],props:null,pi:0,stick:null,q:"",ct:null};
  log("start");layoutWork();
 }
 const gcol=g=>{const n=W.d.groups[g]?W.d.groups[g][0]:"";return n.includes("관련 없음")?"#9aa0a6":PALETTE[g%PALETTE.length]};
@@ -606,7 +691,7 @@ function layoutWork(){
     <div class="view-mode" role="group" aria-label="그래프 보기"><button id="v2d" aria-pressed="true">2D</button><button id="vcard" aria-pressed="false">그룹 카드</button></div>
     <details class="graph-options" id="gopt"><summary>표시 설정</summary><div class="options-panel">
      <label><input type="checkbox" id="oInf" checked> 추론 연결</label><label><input type="checkbox" id="oLbl"> 관계 이름</label>
-     <label><input type="checkbox" id="oHid"> 숨긴 연결 <span class="hint" id="hidN"></span></label></div></details></div></div>`:""}
+     <label><input type="checkbox" id="oHid"> 숨긴 연결 <span class="hint" id="hidN"></span></label><label><input type="checkbox" id="oMove" ${W.opt.moving?"checked":""}> 배치 움직임</label></div></details></div></div>`:""}
    <div id="graphwrap">${folder?`<div id="viewer"><div class="empty-state"><div class="empty-symbol">⌘</div><h2 style="font-size:18px">파일을 골라 주세요</h2><p>왼쪽 파일 탐색기에서 파일을 누르면 이곳에 내용이 나옵니다.</p></div></div>`:
     `<div id="net"></div><div id="groupgraph" hidden><div id="groupScene"><svg id="groupLinks"></svg><div id="groupCards"></div></div></div>
     <div class="graph-caption"><strong>프로젝트의 연결 지도</strong><span id="graphStats"></span></div>
@@ -629,6 +714,7 @@ function layoutWork(){
   $("rHome").onclick=()=>{setMode("2d");if(!inReview())overview();fitView()};
   $("v2d").onclick=()=>setMode("2d");$("vcard").onclick=()=>setMode("cards");
   [["oInf","inferred"],["oLbl","labels"],["oHid","hidden"]].forEach(([id,k])=>$(id).onchange=()=>{W.opt[k]=$(id).checked;log("option",[k,W.opt[k]]);applyHidden()});
+  $("oMove").onchange=()=>{W.opt.moving=$("oMove").checked;log("option",["moving",W.opt.moving]);startStudyLayout(true,!W.opt.moving)};
   const vs=$("vsplit");
   vs.onmousedown=ev=>{ev.preventDefault();vs.classList.add("drag");const r=$("work").getBoundingClientRect();
    const mv=e=>{const w=Math.min(Math.max(r.right-e.clientX,300),r.width*.6);UI.dw=w+"px";$("work").style.setProperty("--dw",UI.dw)};
@@ -712,7 +798,7 @@ function side(){setTimeout(cardPad,0);
   const done=!!W.todo[ps.k],last=W.pstep==PSTEPS.length-1;
   $("btitle").textContent=`연습 ${W.pstep+1} / ${PSTEPS.length}`;$("bmini").textContent=done?"다음 단계로 넘어가 주세요":ps.do.replace(/<[^>]+>/g," ");
   $("sidebody").innerHTML=`<div class="sidebox"><div class="pstep ${done?"done":""}"><span class="n">${done?"✓":W.pstep+1}</span><div class="b">
-   <div class="do">${ps.do}</div>${done?`<div class="why">${ps.why}</div>${ps.legend?SHAPES:""}`:""}
+   <div class="do">${ps.do}</div>${done?`<div class="why">${ps.why}</div>`:""}
    <div class="act">${W.pstep>0?`<button class="sm ghost" id="pprev">← 이전 단계</button>`:""}${done?`<button class="primary" id="pnext">${last?"연습 문제 풀기":"다음 단계"}</button>`:""}
     <span class="pdots">${PSTEPS.map((x,k)=>`<i class="${k<W.pstep||(k==W.pstep&&done)?"ok":k==W.pstep?"now":""}"></i>`).join("")}</span></div></div></div></div>`;
   const nx=$("pnext");if(nx)nx.onclick=()=>{W.pstep++;if(W.pstep>=PSTEPS.length){W.qt0=Date.now();W.qopen=0}side()};
@@ -764,7 +850,7 @@ function tree(){
  const d=W.d,q=W.q,root={f:new Map(),files:[]},key=W.s.proj+":";
  d.files.forEach((p,i)=>{if(q&&!p.toLowerCase().includes(q))return;const parts=p.split("/");parts.pop();let b=root;for(const x of parts){if(!b.f.has(x))b.f.set(x,{f:new Map(),files:[]});b=b.f.get(x)}b.files.push(i)});
  const br=(b,pre)=>[...b.f.entries()].sort(([a],[c])=>a.localeCompare(c)).map(([n,ch])=>{const k=pre+n+"/";
-   return `<details data-k="${esc(k)}" ${q||!UI.closed.has(key+k)?"open":""}><summary>${esc(n)}</summary>${br(ch,k)}</details>`}).join("")
+   return `<details data-k="${esc(k)}" ${q||(W.sel?.k=="f"&&d.files[W.sel.i].startsWith(k))||!UI.closed.has(key+k)?"open":""}><summary>${esc(n)}</summary>${br(ch,k)}</details>`}).join("")
   +b.files.sort((x,y)=>base(d.files[x]).localeCompare(base(d.files[y]))).map(i=>`<button class="file ${W.sel&&W.sel.k=="f"&&W.sel.i==i?"selected":""}" data-i="${i}" title="${esc(d.files[i])}">${fileIcon(d.files[i])}<span>${esc(base(d.files[i]))}</span></button>`).join("");
  const sc=$("exs").scrollTop;
  $("fileTree").innerHTML=br(root,"")||`<p class="hint" style="padding:0 8px">일치하는 파일이 없습니다.</p>`;$("exs").scrollTop=sc;
@@ -787,31 +873,28 @@ function meta(){const n=W.d.edges.length-(W.hidden?W.hidden.size:0);$("meta").te
 
 /* graph: team-viewer node/edge style, fixed seed so every participant sees the same layout */
 function degree(){const dg={};W.d.edges.forEach((e,j)=>{if(W.hidden.has(j))return;dg[e.a]=(dg[e.a]||0)+1;dg[e.b]=(dg[e.b]||0)+1});return dg}
-function nodeView(i,hot,dg,soft){const c=gcol(groupOf(i)),dim=hot===false,cc=dim?mix(c,C.bg,soft?.5:.72):c,f=W.d.files[i];
- const lbl=W.d.files.length<=20||hot===true||(dg[i]||0)>=3||W.zoomLbl;
- return {shape:SHAPE[ext(f)]||"dot",size:6+Math.min(10,dg[i]||0),
-  color:{background:cc,border:hot?C.text:cc,highlight:{background:c,border:C.text},hover:{background:c,border:C.text}},borderWidth:hot?2:1,
-  font:lbl?{color:dim?(soft?"#8a8a8a":"#5c5c5c"):C.text,size:15,strokeWidth:4,strokeColor:C.bg}:{color:"rgba(0,0,0,0)",size:15,strokeWidth:0}}}
-function edgeView(j,hot,soft){const e=W.d.edges[j],cf=W.conf&&W.conf.has(j),col=hot?C.accent:hot===false?(soft?"#38363c":C.dim):cf?C.accent:(e.direct?C.direct:C.inferred);
- return {color:{color:col,highlight:C.accent,hover:C.accent},width:hot||cf?2.8:1.8,dashes:e.direct?false:[5,5],label:W.opt&&W.opt.labels?e.rel:"",
+function nodeView(i,hot,dg,soft){const c=gcol(groupOf(i)),dim=hot===false,cc=dim?mix(c,C.bg,soft?.5:.72):c;
+ return {shape:"dot",physics:false,size:4.5+Math.min(6,Math.sqrt(dg[i]||0)*1.7),borderWidth:0,borderWidthSelected:1.5,
+  color:{background:cc,border:cc,highlight:{background:c,border:css("--node-outline")},hover:{background:c,border:css("--node-outline")}},
+  font:{color:dim?mix(C.text,C.bg,soft?.35:.65):css("--node-label"),size:13,strokeWidth:3,strokeColor:C.bg}}}
+function edgeView(j,hot,soft){const e=W.d.edges[j],cf=W.conf&&W.conf.has(j),col=hot?C.accent:hot===false?mix(C.direct,C.bg,soft?.4:.65):cf?C.accent:(e.direct?C.direct:C.inferred);
+ return {smooth:false,color:{color:col,highlight:C.accent,hover:C.accent,opacity:e.direct?.7:.45},width:hot||cf?1.5:e.direct?.9:.55,dashes:false,label:W.opt&&W.opt.labels?e.rel:"",
   font:{size:10,color:C.muted,strokeWidth:3,strokeColor:C.bg,align:"middle"},
-  arrows:{to:{enabled:e.d==1,scaleFactor:.5},from:{enabled:e.d==-1,scaleFactor:.5}}}}
+  arrows:{to:{enabled:e.d==1,scaleFactor:.28},from:{enabled:e.d==-1,scaleFactor:.28}}}}
 function graph(){
  const d=W.d,dg=degree();
  nodes=new vis.DataSet(d.files.map((f,i)=>Object.assign({id:i,label:base(f),title:f+" · "+d.sum[i]},nodeView(i,undefined,dg),POS&&W.id=="t2"&&POS[i]?{x:POS[i].x,y:POS[i].y}:{})));
  edges=new vis.DataSet(d.edges.map((e,j)=>Object.assign({id:j,from:e.a,to:e.b,hidden:W.hidden.has(j)},edgeView(j))));
- d.groups.forEach(([n,m],g)=>m.forEach((a,x)=>m.slice(x+1).forEach(b=>edges.add({id:`g${a}_${b}`,from:a,to:b,hidden:true,length:90}))));
  if(net)net.destroy();
  net=new vis.Network($("net"),{nodes,edges},{layout:{randomSeed:7},
   interaction:{hover:true,tooltipDelay:150,selectConnectedEdges:false,hoverConnectedEdges:false},
-  /* the team viewer uses gravity -6000 / spring 170; the study panel is smaller, so the layout is pulled in to keep labels readable */
-  physics:{solver:"barnesHut",barnesHut:{gravitationalConstant:-2600,centralGravity:1.1,springLength:100,springConstant:.05,avoidOverlap:1},stabilization:{iterations:600}},
-  nodes:{scaling:{label:{drawThreshold:3}}},
-  edges:{smooth:{type:"continuous"},selectionWidth:1,hoverWidth:1}});
+  physics:{enabled:false},nodes:{chosen:true},edges:{smooth:false,selectionWidth:1,hoverWidth:1}});
  const EP=Object.getPrototypeOf(Object.values(net.body.edges)[0]||{});
  if(EP&&EP.isOverlappingWith&&!EP._wide){EP._wide=1;EP.isOverlappingWith=function(g){if(!this.connected)return false;
   return this.edgeType.getDistanceToEdge(this.from.x,this.from.y,this.to.x,this.to.y,g.left,g.top)<Math.max(10,9/(net?net.getScale():1))}}
- net.once("stabilizationIterationsDone",()=>{net.setOptions({physics:false});spread();W.pos=net.getPositions();fitView()});
+ net.on("dragStart",p=>{if(p.nodes.length){W.dragging=true;stopStudyLayout()}});
+ net.on("dragEnd",()=>{if(W.dragging){W.dragging=false;startStudyLayout(true,!W.opt.moving)}});
+ startStudyLayout(true);
  net.on("beforeDrawing",ctx=>{[[W.ghov,.45],[W.gsel,1]].forEach(([g,a])=>{if(g==null||g<0||W.ghide.has(g))return;
   const m=W.d.groups[g][1],P=net.getPositions(m),lw=i=>(W.lw&&W.lw[i]||100)/2;
   const x1=Math.min(...m.map(i=>P[i].x-lw(i)))-14,x2=Math.max(...m.map(i=>P[i].x+lw(i)))+14,y1=Math.min(...m.map(i=>P[i].y))-38,y2=Math.max(...m.map(i=>P[i].y))+34;
@@ -828,33 +911,46 @@ function graph(){
  net.on("click",p=>{if(p.nodes.length){openFile(p.nodes[0]);return}const j=nearest(p.pointer.canvas);if(j!=null)openEdge(j)});
  stats();floating();
 }
-/* the panel is wide and short: stretch the settled layout sideways, then push apart labels that still overlap */
-function spread(){
- const P=net.getPositions(),ids=Object.keys(P).map(Number),ctx=document.createElement("canvas").getContext("2d");ctx.font="15px Segoe UI";
- const q=ids.map(i=>({i,x:P[i].x*1.7,y:P[i].y*.9,w:ctx.measureText(base(W.d.files[i])).width+8}));
- for(let it=0;it<40;it++){let moved=false;
-  for(let a=0;a<q.length;a++)for(let b=a+1;b<q.length;b++){const A=q[a],B=q[b],ox=(A.w+B.w)/2-Math.abs(A.x-B.x),oy=30-Math.abs(A.y-B.y);
-   if(ox>0&&oy>0){moved=true;const d=Math.min(ox,oy)/2+1;if(oy<ox){const s=A.y<=B.y?-1:1;A.y+=s*d;B.y-=s*d}else{const s=A.x<=B.x?-1:1;A.x+=s*d;B.x-=s*d}}}
-  if(!moved)break}
- nodes.update(q.map(o=>({id:o.i,x:o.x,y:o.y})));W.lw=Object.fromEntries(q.map(o=>[o.i,o.w]));
+/*__VIEWER_2D_LAYOUT__*/
+let studyFrame=null;
+function stopStudyLayout(){if(studyFrame!==null)cancelAnimationFrame(studyFrame);studyFrame=null}
+function startStudyLayout(force=false,repairOnly=false){
+ if(!W||W.view==="folder"||W.mode!=="2d"||!net)return;
+ const files=W.d.files.map((_,id)=>({id})).filter(n=>!W.ghide.has(groupOf(n.id)));
+ const links=W.d.edges.map((e,id)=>({id,source:e.a,target:e.b,direct:e.direct})).filter(e=>!edges.get(e.id).hidden);
+ const key=JSON.stringify([files.map(n=>n.id),links.map(e=>e.id)]);
+ if(!force&&W.layoutKey===key)return;
+ stopStudyLayout();W.layoutKey=key;
+ const model=create2DLayout(files,links,W.layout?net.getPositions():POS&&W.id==="t2"?POS:{});
+ if(repairOnly)model.iteration=210;
+ W.layout=model;W.arranging=true;const owner=W,network=net;
+ const tick=()=>{studyFrame=null;if(W!==owner||net!==network||W.mode!=="2d"||W.dragging)return;
+  let done=false;for(let i=0;i<6&&!done;i++)done=step2DLayout(model);
+  if(W.opt.moving||done){nodes.update(model.points.map(p=>({id:p.id,x:p.x,y:p.y})));net.redraw()}
+  if(!done)studyFrame=requestAnimationFrame(tick);
+  else{W.arranging=false;W.pos=net.getPositions();
+   const ctx=document.createElement("canvas").getContext("2d");ctx.font="13px Segoe UI";
+   W.lw=Object.fromEntries(W.d.files.map((f,i)=>[i,ctx.measureText(base(f)).width+16]));
+   if(!W.fitted||W.pendingFit){W.pendingFit=false;W.fitted=true;fitView()}}
+ };studyFrame=requestAnimationFrame(tick)
 }
 /* fit including label widths (vis only fits the node shapes, so long names at the edge got cut off) */
-function fitView(){if(W&&W.mode=="cards"){fitCards();return}if(!net)return;
+function fitView(){if(W?.arranging)W.pendingFit=true;if(W&&W.mode=="cards"){fitCards();return}if(!net)return;
  const P=net.getPositions(),ids=Object.keys(P).map(Number).filter(i=>!W.ghide.has(groupOf(i)));if(!ids.length)return;
  const lw=i=>(W.lw&&W.lw[i]||120)/2;
  const x1=Math.min(...ids.map(i=>P[i].x-lw(i))),x2=Math.max(...ids.map(i=>P[i].x+lw(i))),y1=Math.min(...ids.map(i=>P[i].y-16)),y2=Math.max(...ids.map(i=>P[i].y+30));
- const el=$("net"),pad=28,top=64,bot=Math.max(0,($("bottom")?el.getBoundingClientRect().bottom-$("bottom").getBoundingClientRect().top+12:0))+pad,h=el.clientHeight,sc=Math.min(1.1,(el.clientWidth-2*pad)/(x2-x1),(h-top-bot)/(y2-y1));
+ const el=$("net"),pad=28,top=64,bot=Math.max(0,($("bottom")?el.getBoundingClientRect().bottom-$("bottom").getBoundingClientRect().top+12:0))+pad,h=el.clientHeight,sc=Math.max(.01,Math.min(1.1,Math.max(1,el.clientWidth-2*pad)/Math.max(1,x2-x1),Math.max(1,h-top-bot)/Math.max(1,y2-y1)));
  net.moveTo({scale:sc,position:{x:(x1+x2)/2,y:(y1+y2)/2-((top+(h-top-bot)/2)-h/2)/sc}})}
 function controls(){
  const z=f=>{if(W.mode=="cards"){zoomCards(f);return}net.moveTo({scale:net.getScale()*f,position:net.getViewPosition()})};
  $("zin").onclick=()=>z(1.25);$("zout").onclick=()=>z(.8);$("zfit").onclick=fitView;
 }
-function setMode(m){if(W.mode==m)return;W.mode=m;log("view",m);if(m=="cards"&&!W.todo.cards){W.todo.cards=true;if(W.id=="practice")setTimeout(side,0)}$("v2d").setAttribute("aria-pressed",m=="2d");$("vcard").setAttribute("aria-pressed",m=="cards");
+function setMode(m){if(W.mode==m)return;stopStudyLayout();W.mode=m;log("view",m);if(m=="cards"&&!W.todo.cards){W.todo.cards=true;if(W.id=="practice")setTimeout(side,0)}$("v2d").setAttribute("aria-pressed",m=="2d");$("vcard").setAttribute("aria-pressed",m=="cards");
  $("net").hidden=m!="2d";$("groupgraph").hidden=m!="cards";
- if(m=="cards"){renderCards();fitCards()}else{net.setSize("100%","100%");net.redraw();restyle()}}
+ if(m=="cards"){renderCards();fitCards()}else{net.setSize("100%","100%");net.redraw();restyle();startStudyLayout(true)}}
 function stats(){if(!$("graphStats"))return;$("graphStats").textContent=`파일 ${W.d.files.length}개 · 표시된 연결 ${W.d.edges.length-W.hidden.size}개`}
 function floating(){if($("hidN"))$("hidN").textContent=W.hidden.size?`(${W.hidden.size})`:""}
-function applyHidden(){restyle();stats();floating();meta();if(W.mode=="cards")renderCards()}
+function applyHidden(){restyle();stats();floating();meta();if(W.mode=="cards")renderCards();else startStudyLayout()}
 function neighbours(i){const hn=new Set([i]),he=new Set();W.d.edges.forEach((e,j)=>{if(W.hidden.has(j))return;if(e.a==i||e.b==i){he.add(j);hn.add(e.a);hn.add(e.b)}});return {hn,he}}
 function groupSet(g){const hn=new Set(W.d.groups[g][1]),he=new Set();W.d.edges.forEach((e,j)=>{if(!W.hidden.has(j)&&hn.has(e.a)&&hn.has(e.b))he.add(j)});return {hn,he}}
 function focus(i){document.querySelectorAll("#fileTree .file").forEach(b=>b.classList.toggle("hov",+b.dataset.i===i));const s=neighbours(i);restyle(s.hn,s.he)}
@@ -952,7 +1048,7 @@ function openFile(i){
    <h3>요약</h3><div>${esc(d.sum[i])}</div>
    <h3>연결 ${es.length}개</h3>${es.map(([e,j])=>{const o=e.a==i?e.b:e.a;return `<button class="edge-link" data-e="${j}"><span>${arrow(e,i)} ${esc(base(d.files[o]))} <span class="hint">· ${esc(e.rel)}${e.direct?"":" (추론)"}</span></span></button>`}).join("")||`<p class="hint">이어진 파일이 없습니다.</p>`}
    <h3>내용</h3>${contentHtml(c)}`;
-  mountPdf($("detail"),c);bind();$("iscroll").scrollTop=0;net.selectNodes([i])}
+  mountPdf($("detail"),c);bind();$("iscroll").scrollTop=0;net.selectNodes([i]);const button=$("fileTree").querySelector(`[data-i="${i}"]`);if(button)button.scrollIntoView({block:"nearest"})}
  refresh();
 }
 function edgeHtml(j){
@@ -1051,16 +1147,20 @@ function mini(el,hidden,mark){
  const d=W.d,dg={},pos=POS||{};d.edges.forEach((e,j)=>{if(hidden.has(j))return;dg[e.a]=(dg[e.a]||0)+1;dg[e.b]=(dg[e.b]||0)+1});
  const lone=i=>hidden.size&&!dg[i]&&d.edges.some(e=>e.a==i||e.b==i),dg0={},touch=new Set();
  d.edges.forEach((e,j)=>{dg0[e.a]=(dg0[e.a]||0)+1;dg0[e.b]=(dg0[e.b]||0)+1;if(hidden.has(j)||mark&&mark.has(j)){touch.add(e.a);touch.add(e.b)}});
- const n=new vis.DataSet(d.files.map((f,i)=>Object.assign({id:i,label:dg0[i]>=4||touch.has(i)?base(f):""},nodeView(i,lone(i)?false:undefined,dg),{font:{size:15,color:lone(i)?"#5c5c5c":C.text,strokeWidth:4,strokeColor:C.bg}},pos[i]?{x:pos[i].x,y:pos[i].y}:{})));
- const e=new vis.DataSet(d.edges.map((x,j)=>Object.assign({id:j,from:x.a,to:x.b},hidden.has(j)?{hidden:true}:mark&&mark.has(j)?{color:{color:"#ff5c6c"},width:4.5,dashes:[8,5],arrows:{to:{enabled:false},from:{enabled:false}}}:Object.assign(edgeView(j),{color:{color:"#57525e"}}))));
- const nw=new vis.Network(el,{nodes:n,edges:e},{physics:false,interaction:{dragNodes:false,zoomView:true,hover:false},edges:{smooth:{type:"continuous"}}});
+ const nodeStyles=()=>d.files.map((f,i)=>Object.assign({id:i,label:dg0[i]>=4||touch.has(i)?base(f):""},nodeView(i,lone(i)?false:undefined,dg)));
+ const edgeStyles=()=>d.edges.map((x,j)=>Object.assign({id:j,from:x.a,to:x.b},hidden.has(j)?{hidden:true}:mark&&mark.has(j)?{color:{color:C.bad},width:4.5,dashes:[8,5],arrows:{to:{enabled:false},from:{enabled:false}}}:Object.assign(edgeView(j),{color:{color:C.direct}})));
+ const n=new vis.DataSet(nodeStyles().map(o=>Object.assign(o,pos[o.id]?{x:pos[o.id].x,y:pos[o.id].y}:{})));
+ const e=new vis.DataSet(edgeStyles());
+ const nw=new vis.Network(el,{nodes:n,edges:e},{physics:false,interaction:{dragNodes:false,zoomView:true,hover:false},edges:{smooth:false}});
  nw.once("afterDrawing",()=>nw.fit({animation:false}));
+ miniViews.push({network:nw,refresh:()=>{n.update(nodeStyles());e.update(edgeStyles());nw.redraw()}});
 }
 function finish2(){
  const st=W.d.st[W.s.pid];POS=W.pos;
  LOG.steps.t2.review={seed:W.seed.slice(),items:W.props.map(p=>({e:p.e,src:p.src,accept:p.accept,gtOk:st[p.e]==0}))};
  go(step+1);
 }
+themeColors();updateThemeControl();$("toggleTheme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="light"?"dark":"light");
 LOG.steps.intro={t0:Date.now(),events:[]};render();
 </script>
 </body>

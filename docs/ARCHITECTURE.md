@@ -6,8 +6,8 @@
 flowchart LR
   A[프로젝트 폴더] --> I[파일 입력<br/>srcs/ingest·parsers] --> R1[그림 설명·요약<br/>srcs/enrich]
   R1 --> M1[① 인코딩<br/>models/encoder] --> R2[프로젝트 레코드<br/>srcs/record]
-  R2 --> M2[② 군집화 🧪<br/>models/clustering] --> M3[③ 구조 생성<br/>models/structure]
-  M3 --> M4[④ 선호도 반영 🧪<br/>models/preference] --> F[최종 그래프<br/>srcs/finalize] --> M5[⑤ 시각화<br/>models/visualization]
+  R2 --> M2[② 군집화<br/>models/clustering] --> M3[③ 구조 생성<br/>models/structure]
+  M3 --> M4[④ 선호도 반영<br/>models/preference] --> F[최종 그래프<br/>srcs/finalize] --> M5[⑤ 시각화<br/>models/visualization]
   P[(prefs.json)] --> M2
   FB[(feedback.jsonl)] --> M4
   FB --> F
@@ -104,7 +104,7 @@ flowchart LR
 사용자가 직접 건드린 연결은 최종 그래프 단계(`srcs/finalize.py`)가 처리하므로 여기서 다루지 않아도 됩니다.
 
 - **`baseline`** (대조군): 아무것도 바꾸지 않습니다.
-- **`drift`** (회의 4안, 학습 없음):
+- **`drift`** (학습 없음):
   - 커널 중심
     - 승인(`edge_confirm`, `edge_add`)한 연결은 끌어당깁니다.
     - '목적상 불필요'(`edge_irrelevant`)로 거절한 연결은 밀어냅니다.
@@ -117,7 +117,7 @@ flowchart LR
   - 목표값은 관계 유형별로 계산합니다. 원래 연결의 표시 점수를 `p`, 같은 유형의 승인·추가 수를 `A`, 목적상 불필요 수를 `R`이라 하면 목표값은 `(w × p + A) / (w + A + R)`입니다. `w`는 원래 점수의 가중치로 기본 2입니다. 파일 쌍마다 마지막 피드백만 세고, 사실 오류는 다른 연결의 선호 신호 계산에서 제외합니다.
   - 표시 점수는 0~1 범위로 제한하며 숨긴 연결은 0으로 셉니다. 후보 점수는 `100 × (1 − 평균 제곱 오차)`입니다. 후보의 표시 점수가 목표값에 가까울수록 높은 점수를 받습니다. 동점이거나 비교할 연결이 없으면 가장 약한 강도를 고릅니다. 이 점수는 사용자의 피드백에서 추정한 후보 선택 지표이며 실제 만족도는 별도로 평가합니다.
   - 선택된 강도, 모든 후보의 점수와 추가 숨김 수는 `correction.json`의 `selection`과 뷰어에서 확인할 수 있습니다.
-- **`align`** (회의 1안, 피드백으로 선호 정렬):
+- **`align`** (피드백으로 선호 정렬):
   - 학습 데이터: 승인한 연결(`edge_confirm`, `edge_add`)과 거절한 연결(`edge_wrong`, `edge_irrelevant`)의 모든 쌍
   - 모델: Bradley–Terry s(e) = w·φ(e), 손실 −log σ(s(승인) − s(거절)) + L2 (`align_l2`=1.0). 학습하는 것은 w뿐입니다.
   - 특징 φ(e): 두 파일 벡터의 원소곱(PCA 16차원), 두 파일의 코사인 유사도, 폴더 거리, 같은 그룹 여부. 사용자가 추가한 연결도 AI 연결과 같은 방식으로 표현되도록 파일 내용과 위치만 씁니다.
@@ -175,9 +175,9 @@ flowchart LR
 projectwiki/
   models/           모델 5단계, 단계마다 파일 하나
     encoder.py        1 인코딩 (bge-m3, 테스트용 TF-IDF, 텍스트 해시 캐시)
-    clustering.py     2 군집화 🧪 (인터페이스, baseline, pref, 등록표)
+    clustering.py     2 군집화 (인터페이스, baseline, pref, 등록표)
     structure.py      3 구조 생성 (근거 쌍 리랭킹, Claude 판정, 그래프 조립)
-    preference.py     4 선호도 반영 🧪 (인터페이스, baseline, drift, align, 등록표)
+    preference.py     4 선호도 반영 (인터페이스, baseline, drift, align, 등록표)
     visualization.py  5 시각화 (view.html, Obsidian 볼트)
   srcs/             모델 단계를 돕는 코드
     ingest.py · parsers.py      파일 입력

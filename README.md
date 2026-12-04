@@ -1,75 +1,86 @@
 # ProjectWiki
 
-로컬 프로젝트 폴더(논문·코드·노트·그림)를 위키처럼 정리하고 관리하는 도구입니다. KAIST AI618 Team 04 텀 프로젝트의 공통 베이스라인입니다.
+연구 프로젝트 폴더(논문·코드·노트·그림)를 파일 사이 관계와 그 근거를 담은 위키 그래프로 정리합니다. 사용자가 고친 내용은 유지되고, 고치지 않은 비슷한 연결에도 반영됩니다. KAIST AI618 Team 04 텀 프로젝트입니다.
 
 ![viewer](assets/viewer.png)
 
-- 파일마다 요약과 역할이 붙고, 파일끼리의 관계에는 양쪽 원문 근거가 달립니다.
-- 사용자가 고친 내용(승인·거절·추가·그룹 이동)은 파일이 바뀌어 다시 생성해도 유지되고, 이후 제안에도 반영됩니다.
-- `build --setup`으로 시작하면 브라우저 한 화면에서 끝까지 진행합니다: 목적·우선할 자료·묶는 방식 입력 → 그래프 확인과 교정 → 최종 승인(그래프·뷰어·Markdown 위키를 한 버전으로 고정).
-- 파이프라인은 11/05 팀 회의에서 정했습니다. 군집화와 선호도 반영은 **실험 구간(🧪)** 이라 각자 방법을 끼워 넣어 비교합니다.
+- 파일마다 요약·역할·중요도(상·중·하)가 붙고, 파일끼리의 연결에는 양쪽 원문 근거가 달립니다.
+- 위키의 용도(예: 발표 준비, 코드 인수인계)를 정하면 그 용도에 맞게 연결을 정리합니다.
+- 연결·그룹·중요도를 화면에서 고치고, 완성한 위키를 그래프·뷰어·Markdown으로 내보냅니다.
 
-## 파이프라인
+## 빠른 시작
 
-```mermaid
-flowchart LR
-  S[사전 선호 입력<br/>--setup] -.-> M2
-  A[프로젝트 폴더] --> I[파일 입력<br/>근거 조각] --> R1[그림 설명·요약<br/>Claude]
-  R1 --> M1[① 인코딩<br/>bge-m3] --> R2[프로젝트 레코드]
-  R2 --> M2[② 군집화 🧪] --> M3[③ 구조 생성<br/>reranker + Claude 판정]
-  M3 --> M4[④ 선호도 반영 🧪] --> F[최종 그래프<br/>직접 편집 재적용] --> M5[⑤ 시각화<br/>뷰어]
-  M5 -. 사용자 피드백 .-> M4
-  M5 --> W[최종 승인<br/>그래프·위키 고정]
-  classDef model fill:#dbe9f7,stroke:#4e79a7,color:#1f2328
-  class M1,M2,M3,M4,M5 model
+```bash
+git clone git@github.com:mumbumble/AI618_ProjectWiki.git && cd AI618_ProjectWiki
+bash scripts/setup.sh                      # 환경과 모델 설치
+projectwiki build ~/my_project --setup     # 브라우저에서 용도 입력 → 그래프 확인과 교정 → 최종 승인
 ```
 
-파란 상자가 모델 단계(①–⑤)이고, 단계마다 [`projectwiki/models/`](projectwiki/models)의 파일 하나가 맡습니다. `build --setup`으로 시작하면 사전 선호 입력부터 피드백 반영, 최종 승인까지 브라우저 한 화면에서 이어집니다.
+LLM 없이 돌리려면 `--no-llm`을 붙입니다. 예제 폴더는 `examples/sample_project`입니다.
 
-| 모델 단계 | 파일 | 하는 일 | 모델·방법 |
-|---|---|---|---|
-| 1 인코딩 | [`encoder.py`](projectwiki/models/encoder.py) | 근거 조각과 파일 요약을 벡터로 (캐시) | **bge-m3** |
-| 2 군집화 🧪 | [`clustering.py`](projectwiki/models/clustering.py) | 파일 → 그룹, 사용자 선호 반영 | `pref`: 중요 파일·쌍 1–5 평가·객관식 가이드 (회의안) / `baseline`: 선호 미반영 |
-| 3 구조 생성 | [`structure.py`](projectwiki/models/structure.py) | 후보 연결 → 근거 쌍 선택 → 관계·방향·직접/추론 판정, 인용 검증 | **bge-reranker-v2-m3**, **Claude Sonnet 5.5** |
-| 4 선호도 반영 🧪 | [`preference.py`](projectwiki/models/preference.py) | 사용자 피드백을 건드리지 않은 연결에 일반화 | `drift`: 커널 끌림/밀어냄 (회의 4안) / `align`: Bradley–Terry 선호 정렬 (회의 1안) / `best-of-n`: Drift 강도 3개 중 피드백에 가장 맞는 것 선택 / `baseline` |
-| 5 시각화 | [`visualization.py`](projectwiki/models/visualization.py) | 뷰어(2D·3D·그룹 카드, 근거 보기, 교정, 피드백), Obsidian 볼트 | vis-network, 3d-force-graph |
+## 사용법
 
-흰 상자는 모델 단계 사이의 데이터 준비이고 [`projectwiki/srcs/`](projectwiki/srcs)가 맡습니다.
+### 위키 만들기 (`--setup`)
 
-- **파일 입력**: `ingest.py`, `parsers.py`. PDF·Markdown·Python·Jupyter·텍스트·SVG를 근거 조각으로 나누고 import·링크를 뽑습니다.
-- **프로젝트 레코드**: `enrich.py`, `record.py`. Claude가 그림 설명과 파일 요약·역할을 쓰고(Sonnet·Haiku 5.5), 변경을 감지합니다.
-- **최종 그래프**: `finalize.py`. 교정 제안에 사용자의 직접 편집을 항상 우선해서 매번 다시 적용합니다.
-- **사전 선호 입력**: `setup_server.py`, `setup_form.html`, `initial_preferences.py`. 브라우저 폼(목적, 우선할 자료, 묶는 방식)의 답을 선호로 바꾸고, 만든 그래프를 같은 주소에서 보여 주며 피드백을 바로 반영합니다.
-- **글로 쓴 교정 요청**: `text_feedback.py`. 자연어 요청을 검증된 피드백 이벤트로 바꿉니다.
-- **피드백 결과·승인**: `feedback_changes.py`는 방금 본 그래프와 비교해 바뀐 점을 요약하고, `wiki_approval.py`는 최종 승인 때 그래프·뷰어·Markdown 위키를 `approved_wiki/`에 고정합니다.
+1. 위키 용도를 고르거나 직접 적습니다.
+2. 추천된 파일 쌍마다 함께 볼지, 어느 방향으로 이을지 답합니다. 이 답으로 첫 그래프를 만듭니다.
+3. 그래프를 고치고 `피드백 반영하기`를 누르면 비슷한 연결까지 같이 정리됩니다.
+4. `최종 승인`을 누르면 그래프·뷰어·Markdown 위키가 `approved_wiki/`에 저장됩니다.
 
-폴더마다 파일별 역할을 적은 `README.md`가 있습니다. 구현 상세는 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), 방법 추가 절차는 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.
+### 뷰어 (`view.html`)
 
-## TODO
+브라우저로 엽니다(인터넷 필요).
 
-- [x] 공통 베이스라인 (인코딩·구조 생성·시각화, 파일 입력·레코드·최종 그래프)
-- [x] 실험 구간 회의안: 군집화 `pref`, 교정 `drift`(4안)·`align`(1안), 대조군 `baseline`
-- [x] Claude 연결: 구독 계정(Claude Code CLI)과 API 키 둘 다
-- [x] 단계별 확인 리포트 (`projectwiki report`)
-- [x] 정량 평가 벤치마크: 프로젝트 20개의 정답 그래프와 평가 코드 ([benchmark/](benchmark/README.md))
-- [x] 사전 선호 입력 화면(`build --setup`), 교정 강도 자동 선택(`best-of-n`), 최종 승인과 Markdown 위키 내보내기
-- [x] 사용자 스터디 페이지 ([user_study/](user_study/README.md))
-- [x] 교정 정답: 그룹·연결·level 120쌍, 입력은 뷰어 조작(`corrections`), 출력은 교정 후 지도 ([benchmark/](benchmark/README.md))
-- [ ] 정렬도 측정: 사용자 관계도 ↔ AI 지도의 Gromov–Wasserstein 거리 (4안)
-- [ ] 뷰어 이미지 썸네일 (1안 ⑥)
+| 왼쪽: 파일 탐색기 | 가운데: 그래프 | 오른쪽: 내용과 근거 |
+|---|---|---|
+| 폴더 트리, 파일 검색, 그룹 목록(켜고 끄기, 추가·삭제, 파일 옮기기) | 2D / 3D / 그룹 카드, 연결 편집, 표시 설정, 라이트 모드 | 선택한 파일·연결의 요약과 원문 근거, 반영 대기 중인 피드백 |
 
-11/26 회의에서 정한 다음 할 일:
+- **표시:** 노드 색은 그룹, 크기는 연결 수입니다. 진한 선은 직접 근거, 옅은 선은 추론이고, 방향이 있는 관계는 화살표로 그립니다. 보라 선은 승인, 초록 선은 사용자가 추가한 연결, 빨간 점선은 숨긴 연결('표시 설정 → 숨긴 연결')입니다.
+- **연결:** 누르면 관계와 양쪽 원문 인용이 나옵니다. 승인하거나, 사유(관계가 틀림 / 이번 목적에는 필요 없음)를 골라 지우거나, 대상·방향·관계 이름을 바꿉니다. 두 노드를 차례로 눌러 새 연결을 추가합니다.
+- **파일:** 누르면 요약과 내용 미리보기가 나오고 중요도를 바꿀 수 있습니다. 그룹은 왼쪽 목록에서 옮기고 추가·삭제합니다.
+- **중요도:** 처음에는 표시된 연결의 PageRank 순위로 정하고, 사용자가 바꾸면 그 값으로 고정됩니다.
+- `--setup` 없이 연 뷰어에서는 `피드백 파일 저장`으로 받은 `feedback.jsonl`을 `projectwiki correct`로 반영합니다.
 
-- [ ] 교정은 텍스트 대신 조작으로 입력
-  - 그룹: 이동·추가·삭제
-  - 연결: 추가·삭제·변경 (삭제 이유는 '필요 없음'과 '목적에 안 맞음' 둘)
-  - level: 중요도 1·2·3
-- [ ] 사전 선호 입력: 비슷한 파일 쌍 몇 개를 보여 주고, 사용자가 원하는 묶음 방향을 고르게 하기
-- [ ] 화면은 3D보다 2D 중심: 2D 그래프와 그룹 카드를 한 화면에 합쳐 전환 없이 그룹이 보이게 하고, 확대할수록 그룹 → 파일 → 세부 연결 순으로 자세히
-- [ ] 리포트용 정량 수치 (주말 확정 목표). 보여 줄 것은 세 가지
-  - A. 기존 정리 방식·그래프 방법보다 낫다
-  - B. 사용자 의도(예: 실험 결과 정리, 이번 주 미팅 준비)에 맞게 만들어진다
-  - C. 교정이 잘 반영된다
+### 명령
+
+```bash
+projectwiki build <폴더> --setup                     # 브라우저에서 용도 입력부터 최종 승인까지
+projectwiki build <폴더> --purpose "다음 주 발표 준비" # 용도를 글로 주고 바로 빌드
+projectwiki build examples/sample_project -o runs/sample --open
+projectwiki correct runs/sample --feedback feedback.jsonl --open   # 저장한 피드백 반영
+projectwiki view runs/sample --open                  # 뷰어만 다시 만들기
+projectwiki report runs/sample --open                # 단계별 확인 리포트 stages.html
+projectwiki obsidian runs/sample vault/              # Obsidian 볼트로 내보내기
+projectwiki doctor                                   # 환경 점검
+```
+
+| 옵션 | 뜻 |
+|---|---|
+| `--setup` | 빌드 전에 브라우저에서 용도와 파일 쌍 선호를 받음. 교정 방법 기본값은 `best-of-n` |
+| `--purpose "..."` | 위키 용도 |
+| `--prefs prefs.json` | 군집화 선호 입력 ([예시](examples/prefs.example.json)) |
+| `--clusterer` / `--corrector` | 군집화 `pref`(기본)·`baseline`, 교정 `drift`(기본)·`best-of-n`·`align`·`baseline`. `패키지.모듈:클래스`도 가능(예: `projectwiki.models.preference_rlhf:KLAlignCorrector`) |
+| `--llm-backend cli\|api` | Claude 연결 방식 (기본 `cli`) |
+| `--llm-model` | 관계 판정·그림 설명 모델 (기본 `claude-sonnet-5-5`, 아끼려면 `claude-haiku-5-5`) |
+| `--no-llm` | LLM 단계(요약·그림 설명·관계 판정)를 끔 |
+| `--no-rerank` | 근거 쌍을 코사인으로만 고름 |
+| `--language English` | 요약·설명 언어 (기본 Korean) |
+| `--config cfg.json` | [`config.py`](projectwiki/config.py)의 다른 설정값 바꾸기 |
+
+### 출력 폴더
+
+`-o`가 없으면 `<폴더>/.projectwiki`에 만듭니다.
+
+```
+runs/sample/
+  view.html            뷰어                     final_graph.json   최종 그래프
+  approved_wiki/       최종 승인한 그래프·뷰어·Markdown 위키
+  feedback.jsonl       누적 피드백 (실행할 때마다 다시 적용)
+  graph.json           교정 전 그래프           correction.json    선호도 반영 결과
+  record/              파일·근거 조각·벡터       prefs.json         사전 선호 (--setup)
+  stages.html          단계별 확인 리포트        run_info.json      변경 감지·단계별 시간
+  cache/               임베딩·LLM 응답 캐시
+```
 
 ## 설치
 
@@ -78,12 +89,9 @@ flowchart LR
 - Python 3.11과 conda(Miniconda/Anaconda). conda가 없으면 스크립트가 `.venv`를 만듭니다.
 - NVIDIA GPU 권장. CPU나 Apple MPS에서도 돌지만 느립니다.
 - 디스크 약 10GB (PyTorch와 모델 4.5GB)
-- Claude를 쓰는 방법 하나: **Claude 구독 계정으로 로그인한 Claude Code CLI**(기본) 또는 **API 키**. 둘 다 없으면 `--no-llm`으로 Claude 단계를 빼고 돌립니다. 아래 [Claude 연결 방식](#claude-연결-방식) 참고
-
-### 한 번에 설치 (권장)
+- LLM: Claude Code CLI 로그인(기본) 또는 Anthropic API 키. 없으면 `--no-llm`
 
 ```bash
-git clone git@github.com:mumbumble/AI618_ProjectWiki.git && cd AI618_ProjectWiki
 bash scripts/setup.sh          # Linux / WSL / macOS   (GPU가 없으면 --cpu)
 ```
 
@@ -92,16 +100,10 @@ bash scripts/setup.sh          # Linux / WSL / macOS   (GPU가 없으면 --cpu)
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # GPU가 없으면 -Cpu
 ```
 
-스크립트는 다음을 순서대로 합니다.
+conda 환경, PyTorch 2.7.1, 의존성, 모델 두 개(bge-m3, bge-reranker-v2-m3)를 설치하고 `projectwiki doctor`로 점검합니다.
 
-1. conda env `projectwiki`(Python 3.11)를 만듭니다.
-2. 이 컴퓨터에 맞는 PyTorch 2.7.1을 설치합니다. NVIDIA GPU가 있으면 CUDA 12.6 버전입니다.
-3. `requirements-dev.txt`를 설치합니다 (버전 고정).
-4. 패키지를 설치합니다 (`pip install -e .`).
-5. 모델 두 개를 받습니다.
-6. 테스트와 `projectwiki doctor`를 실행합니다.
-
-### 직접 설치
+<details>
+<summary>직접 설치</summary>
 
 ```bash
 conda create -n projectwiki python=3.11 -y && conda activate projectwiki
@@ -111,195 +113,112 @@ pip install -r requirements-dev.txt
 pip install -e . --no-deps
 python scripts/download_models.py      # bge-m3, bge-reranker-v2-m3 (약 4.5GB)
 ```
+</details>
 
-### Claude 연결 방식
+### Claude 연결
 
-요약, 그림 설명, 그룹 이름, 관계 판정에 Claude를 씁니다. 둘 중 편한 쪽을 고르세요.
-
-| | A. 구독 계정 (기본, `--llm-backend cli`) | B. API 키 (`--llm-backend api`) |
+| | 구독 계정 (기본, `--llm-backend cli`) | API 키 (`--llm-backend api`) |
 |---|---|---|
-| 준비 | Claude Code CLI 설치 후 Pro/Max 계정으로 로그인 | Anthropic Console에서 API 키 발급 |
-| 비용 | 구독 사용 한도에서 차감, 추가 청구 없음* | 토큰당 과금 (Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per MTok) |
+| 준비 | Claude Code CLI 설치 후 `claude auth login` | `cp .env.example .env` 후 `ANTHROPIC_API_KEY` 입력 |
+| 비용 | 구독 사용 한도에서 차감* | 토큰당 과금 (Sonnet 5.5 $2/$10, Haiku 5.5 $0.10/$0.50 per MTok) |
 | 속도 | 호출당 약 5초, 동시 4개 | 더 빠름, 동시 8개 |
 | 추천 | 테스트, 작은 폴더 | 큰 폴더, 반복 실험 |
 
-\* claude.ai 설정에서 '추가 사용량(extra usage)'을 켜 두었다면 한도를 넘긴 만큼 과금될 수 있습니다. 로그에 찍히는 비용은 CLI가 알려주는 API 환산 금액이고 실제 청구액이 아닙니다.
+\* 추가 사용량(extra usage)을 켜 두면 한도를 넘긴 만큼 과금됩니다.
 
-**A. 구독 계정으로 쓰기**
+Claude Code 설치는 `curl -fsSL https://claude.ai/install.sh | bash`입니다(WSL이면 WSL 안에). 한도를 아끼려면 `--llm-model claude-haiku-5-5`를 씁니다.
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash      # Claude Code 설치 (또는 npm install -g @anthropic-ai/claude-code)
-claude auth login                                   # 브라우저에서 claude.ai 계정으로 로그인
-claude auth status                                  # "authMethod": "claude.ai" 이면 구독 사용
-projectwiki build examples/sample_project -o runs/sample      # 기본이 cli라 옵션 없이 실행
+## 작동 방식
+
+```mermaid
+flowchart LR
+  S[사전 선호 입력<br/>--setup] -.-> M2
+  A[프로젝트 폴더] --> I[파일 입력<br/>근거 조각] --> R1[그림 설명·요약<br/>LLM]
+  R1 --> M1[① 인코딩<br/>bge-m3] --> R2[프로젝트 레코드]
+  R2 --> M2[② 군집화] --> M3[③ 구조 생성<br/>reranker + LLM 판정]
+  M3 --> M4[④ 선호도 반영] --> F[최종 그래프<br/>직접 편집 재적용] --> M5[⑤ 시각화<br/>뷰어]
+  M5 -. 사용자 피드백 .-> M4
+  M5 --> W[최종 승인<br/>그래프·위키 고정]
+  classDef model fill:#dbe9f7,stroke:#4e79a7,color:#1f2328
+  class M1,M2,M3,M4,M5 model
 ```
 
-WSL에서 쓴다면 WSL 안에서 Claude Code를 설치하고 로그인해야 합니다. 구독 한도를 아끼려면 `--llm-model claude-haiku-5-5`로 관계 판정과 그림 설명까지 Haiku로 돌리세요.
+| 모델 단계 | 파일 | 하는 일 | 모델·방법 |
+|---|---|---|---|
+| 1 인코딩 | [`encoder.py`](projectwiki/models/encoder.py) | 근거 조각과 파일 요약을 벡터로 | bge-m3 |
+| 2 군집화 | [`clustering.py`](projectwiki/models/clustering.py) | 파일 → 그룹, 사용자 선호 반영 | `pref`(중요 파일·쌍 평가·가이드), `baseline` |
+| 3 구조 생성 | [`structure.py`](projectwiki/models/structure.py) | 후보 연결 → 근거 쌍 선택 → 관계·방향·직접/추론 판정, 인용 검증 | bge-reranker-v2-m3, LLM 판정(기본 Claude Sonnet 5.5) |
+| 4 선호도 반영 | [`preference.py`](projectwiki/models/preference.py), [`preference_rlhf.py`](projectwiki/models/preference_rlhf.py) | 사용자 피드백을 고치지 않은 연결에 일반화 | `drift`, `best-of-n`, `align`, `align-kl`, `best-of-n-rm`, `baseline` |
+| 5 시각화 | [`visualization.py`](projectwiki/models/visualization.py) | 뷰어(2D·3D·그룹 카드, 근거, 교정, 피드백), Obsidian 볼트 | vis-network, 3d-force-graph |
 
-**B. API 키로 쓰기**
+단계 사이의 데이터 준비(파일 → 근거 조각, 요약·그림 설명, 직접 편집 재적용)와 사전 선호 입력·최종 승인은 [`projectwiki/srcs/`](projectwiki/srcs)에 있습니다. 단계별 입출력은 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)에 있습니다.
 
-```bash
-cp .env.example .env            # ANTHROPIC_API_KEY=sk-ant-... 입력 (.env는 git에 올라가지 않음)
-projectwiki build examples/sample_project -o runs/sample --llm-backend api
-```
+선호도 반영 방법의 식과 강의 내용(MMD·drifting field, RLHF 보상 모델·KL 정규화)의 대응은 [docs/PREFERENCE_METHODS.md](docs/PREFERENCE_METHODS.md)에 있습니다.
 
-기본값을 API로 바꾸고 싶으면 `--config`에 `{"llm_backend": "api"}`를 넣으세요.
+## 평가
 
-**점검**: `projectwiki doctor`가 패키지, GPU, 모델 캐시, API 키, Claude Code CLI를 확인합니다.
+**벤치마크** ([benchmark/](benchmark/README.md)): 프로젝트 20개(실제 10, 모의 10)의 정답 그래프와 교정 정답 120쌍. 2026-12-01 결과(LLM 판정은 GPT, [RESULTS.md](benchmark/RESULTS.md)):
 
-```
-[ok] torch 2.7.1+cu126 (transformers 5.x needs >= 2.6)
-[ok] GPU: NVIDIA GeForce RTX 2070 SUPER (CUDA 12.6)
-[ok] model cached: BAAI/bge-m3
-[ok] model cached: BAAI/bge-reranker-v2-m3
-[!!] ANTHROPIC_API_KEY not set
-[ok] Claude Code CLI: /home/<user>/.local/bin/claude (--llm-backend cli)
-ready with --llm-backend cli (or --no-llm)
-```
+- 연결 F1은 LLM 단독과 같은 수준(77.8 vs 79.4, 차이의 95% 구간이 0 포함)이고, 관계까지 맞힌 F1은 가장 높습니다(65.4 vs 60.8).
+- 모든 연결에 원문 근거가 붙고, 명시적 연결(import·링크)을 하나도 놓치지 않습니다.
+- 피드백 16개에서 고치지 않은 연결의 F1이 코드 작업자 +5.8(drift), 문서 작업자 +2.6(Best-of-N) 오릅니다.
 
-## 실행
+**사용자 스터디** ([user_study_v3/](user_study_v3/README.md)): 선배 프로젝트를 이어받는 이야기로 세 정리 비교, 용도별 위키, 피드백 교정, 다시 만든 위키 넘겨주기를 진행하는 HTML 한 파일입니다.
 
-```bash
-# 예제 폴더로 전체 파이프라인 실행 후 뷰어 열기
-projectwiki build examples/sample_project -o runs/sample --prefs examples/prefs.example.json --open
+## 개발
 
-# 뷰어에서 교정하고 'feedback.jsonl 내보내기' → 선호도 반영·최종 그래프·뷰어만 다시 실행 (파일을 다시 읽지 않음)
-projectwiki correct runs/sample --feedback ~/Downloads/feedback.jsonl --open
-
-# 본인 프로젝트 폴더 (출력은 기본으로 <폴더>/.projectwiki)
-projectwiki build ~/my_project --purpose "다음 주 발표 준비"
-
-# 브라우저에서 사전 선호(목적·우선할 자료·묶는 방식)를 입력한 뒤 빌드하고, 같은 화면에서 교정·최종 승인
-projectwiki build ~/my_project --setup
-
-# 대조군
-projectwiki build ~/my_project -o runs/base --clusterer baseline --corrector baseline
-
-projectwiki report runs/sample --open        # 단계별 확인 리포트 stages.html (교정 방법 비교 포함, 아래 그림)
-projectwiki view runs/sample --open          # view.html만 다시 만들기
-projectwiki obsidian runs/sample vault/      # Obsidian 볼트로 내보내기
-```
-
-| 옵션 | 뜻 |
-|---|---|
-| `--purpose "..."` | 사용자 목적. 관계 판정에 들어감 |
-| `--prefs prefs.json` | 군집화 선호 입력 (중요 파일, 쌍 평가, 가이드). [예시](examples/prefs.example.json) |
-| `--setup` | 빌드 전에 브라우저 폼으로 사전 선호를 받음. 교정기는 기본으로 `best-of-n` |
-| `--clusterer` / `--corrector` | 군집화 `pref`(기본)·`baseline`, 교정 `drift`·`align`·`baseline`·`best-of-n`. 일반 빌드의 기본 교정기는 `drift`이고, 별도 설정 없이 `build --setup`으로 시작하면 `best-of-n`이 Drift 강도 3개를 비교합니다. `패키지.모듈:클래스`도 가능 |
-| `--llm-backend cli\|api` | Claude 연결 방식 (기본 `cli`) |
-| `--llm-model` | 관계 판정·그림 설명 모델 (기본 `claude-sonnet-5-5`, 아끼려면 `claude-haiku-5-5`) |
-| `--no-llm` | Claude 단계를 끔 (요약·그림 설명·그룹 이름·관계 판정) |
-| `--no-rerank` | 근거 쌍을 코사인으로만 고름 |
-| `--language English` | 요약·설명 언어 (기본 Korean) |
-| `--config cfg.json` | [`config.py`](projectwiki/config.py)의 다른 설정값 바꾸기 |
-
-`projectwiki report`가 만드는 `stages.html`은 회의에서 정한 흐름(파일 입력부터 시각화까지 8칸) 그대로, 칸마다 실제 출력과 판정을 보여줍니다.
-
-![stage report](assets/stage_report.png)
-
-### 뷰어 (`view.html`)
-
-브라우저로 바로 엽니다. 그래프 라이브러리를 CDN에서 받으므로 인터넷이 필요합니다. 화면은 세 칸입니다.
-
-| 왼쪽: 파일 탐색기 | 가운데: 그래프 뷰 | 오른쪽: 내용과 근거 |
-|---|---|---|
-| 폴더 트리, 파일 검색, 그룹 목록(그룹별로 켜고 끄기) | 2D / 3D / 그룹 카드 전환, 연결 추가, 표시 설정 | 선택한 파일·연결의 요약과 근거, 반영 대기 중인 피드백 |
-
-- **그래프 표시**
-  - 노드 색: 그룹, 노드 모양: 파일 형식, 노드 크기: 연결 수
-  - 실선: 직접 근거, 점선: 추론
-  - 보라 굵은 선: 승인, 초록 선: 사용자가 추가한 연결, 빨간 점선: 숨긴 연결('표시 설정 → 숨긴 연결'을 켜면 보임)
-  - 3D: 높이는 방향 있는 관계(구현·사용·생성 등)를 따라 다른 파일들이 기대는 파일일수록 위입니다.
-  - 그룹 카드: 그룹을 카드 하나로 묶어 그룹 사이 연결만 봅니다.
-- **노드 클릭**: 요약, 내용 미리보기, 연결 목록을 봅니다. 다른 그룹으로 옮기거나 그룹에서 뺄 수 있습니다.
-- **연결 클릭**: 관계, 양쪽 원문 인용, 교정 반영 이유를 봅니다. **맞는 연결 / 잘못된 연결 / 목적상 불필요**로 표시합니다.
-- **연결 추가**: 두 노드를 차례로 누르고 관계 이름을 적습니다 (예: "발표에 함께 쓸 자료").
-- **피드백**: 고친 내용은 오른쪽 '반영 대기 중인 피드백'에 쌓이고 `되돌리기`로 취소합니다.
-  - 일반 실행: `피드백 파일 저장`으로 받은 `feedback.jsonl`을 `projectwiki correct`에 넘깁니다.
-  - `--setup`으로 연 화면: `피드백 반영하기`로 바로 반영되고, `최종 승인`으로 그래프·뷰어·위키를 고정합니다.
-
-### 출력 폴더
-
-```
-runs/sample/
-  record/              프로젝트 레코드: 파일·근거 조각·벡터 (파일 입력 + ① 인코딩)
-  graph.json           ③ 구조 생성 결과 (교정 전)
-  feedback.jsonl       누적 피드백 (실행할 때마다 다시 적용)
-  correction.json      ④ 선호도 반영 결과     final_graph.json   최종 그래프
-  view.html            뷰어              stages.html        단계별 확인 리포트 (report)
-  run_info.json        변경 감지·단계별 시간  cache/        임베딩·Claude 응답 캐시
-  prefs.json           사전 선호 (--setup)   approved_wiki/     최종 승인한 그래프·뷰어·Markdown 위키
-```
-
-## 프로젝트 구조
+### 프로젝트 구조
 
 ```
 AI618_ProjectWiki/
 ├── projectwiki/
-│   ├── models/               모델 5단계 (단계마다 파일 하나)
-│   │   ├── encoder.py            1 인코딩: bge-m3
-│   │   ├── clustering.py         2 군집화 🧪: baseline · pref
-│   │   ├── structure.py          3 구조 생성: reranker · Claude 판정
-│   │   ├── preference.py         4 선호도 반영 🧪: baseline · drift · align
-│   │   └── visualization.py      5 시각화: view.html · Obsidian
-│   ├── srcs/                 모델 단계를 돕는 코드
-│   │   ├── ingest.py · parsers.py      파일 → 근거 조각
-│   │   ├── enrich.py · record.py       그림 설명·요약 → 프로젝트 레코드
-│   │   ├── candidates.py · naming.py   후보 연결, 그룹 이름
-│   │   ├── finalize.py · feedback.py   최종 그래프, 피드백 로그
-│   │   ├── setup_server.py · setup_form.html · initial_preferences.py   사전 선호 입력 (--setup)
-│   │   ├── text_feedback.py · feedback_changes.py   글로 쓴 교정 요청, 바뀐 점 요약
-│   │   ├── wiki_approval.py            최종 승인과 위키 고정
-│   │   ├── llm.py · claude_cli.py      Claude (API · 구독 CLI)
-│   │   ├── report.py · doctor.py       단계별 리포트, 환경 점검
-│   │   └── plugins.py · view_template.html
-│   ├── pipeline.py           전체 순서
-│   ├── cli.py                build / correct / view / report / obsidian / doctor
-│   ├── config.py             모든 설정값
-│   └── schema.py             단계 사이 데이터 형식
-├── benchmark/                정량 평가: 정답 그래프와 교정 정답(gt/), 평가 코드(eval/), 정답 지도, 설명 문서
-├── user_study/               사용자 스터디 페이지와 만드는 스크립트
+│   ├── models/               모델 5단계: encoder · clustering · structure · preference(+ preference_rlhf) · visualization
+│   ├── srcs/                 단계 사이 데이터 준비, 사전 선호 입력, 피드백, 승인, LLM 연결, 리포트, 뷰어 템플릿
+│   ├── pipeline.py · cli.py · config.py · schema.py
+├── benchmark/                정답(gt/), 평가 코드(eval/), 설명(README.md), 결과(RESULTS.md)
+├── user_study_v3/            사용자 스터디 (user_study/, user_study_v2/는 앞 버전)
+├── docs/                     ARCHITECTURE.md, PREFERENCE_METHODS.md
 ├── examples/                 예제 프로젝트 폴더, prefs·feedback 예시
-├── scripts/                  setup.sh · setup.ps1 · download_models.py · make_sample_assets.py
-├── tests/                    pytest (GPU·API 키 없이 실행)
-├── docs/ARCHITECTURE.md      구현 상세
-├── assets/                   README 그림
-└── requirements.txt · requirements-dev.txt · pyproject.toml
+├── scripts/                  설치·모델 다운로드 스크립트
+└── tests/                    pytest
 ```
 
-## 테스트
+폴더별 `README.md`에 파일 역할이, [CONTRIBUTING.md](CONTRIBUTING.md)에 새 방법을 넣는 절차가 있습니다.
+
+### 테스트
 
 ```bash
 pytest -q
 ```
 
-TF-IDF 인코더와 가짜 Claude 클라이언트를 쓰므로 GPU와 API 키가 없어도 됩니다. push하면 GitHub Actions에서도 돕니다.
+GPU와 API 키 없이 돕니다(TF-IDF 인코더, 가짜 LLM 클라이언트). 뷰어 테스트는 Node.js 18 이상이 필요합니다.
 
-## 현재 상태
+### 하지 않은 것
 
-2026-11-26 main 기준으로 테스트 26개(`tests/`, `benchmark/eval/`)가 통과합니다. 아래 표는 11/05에 실제 폴더로 확인한 결과입니다.
+- 그래프 정렬도(Gromov–Wasserstein)와 노드 매칭(최적 수송): 노드가 파일 ID로 고정이라 그래프를 맞출 필요가 없고, 파일 쌍 단위 P/R/F1로 평가합니다.
+- 2D 그래프와 그룹 카드를 한 화면에 합치기: 2D 배치 개선으로 대신했습니다.
+- 뷰어 이미지 썸네일: 그림은 LLM이 쓴 설명으로 보여 줍니다.
 
-### 2026-11-05 확인
+<details>
+<summary>실제 폴더 실행 기록 (2026-11-05)</summary>
 
 | 확인 항목 | 결과 |
 |---|---|
-| 테스트 (가짜 Claude·가짜 CLI 포함) | 통과 |
 | 예제 폴더, `--llm-backend cli` (Sonnet 판정 + Haiku 요약) | 파일 14개 요약·그림 설명, 연결 33개 모두 관계·라벨·검증된 인용. 52회 호출, 3분 20초 |
-| AI618 프로젝트 폴더 (파일 133개), `--llm-backend cli --llm-model claude-haiku-5-5` | 근거 조각 1008개, 이미지 45개 설명, 그룹 14개(선호 입력 반영), 후보 437개 판정(16개 탈락). 579회 호출, 21분 30초 |
+| AI618 프로젝트 폴더 (파일 133개), `--llm-model claude-haiku-5-5` | 근거 조각 1008개, 이미지 45개 설명, 그룹 14개, 후보 437개 판정(16개 탈락). 579회 호출, 21분 30초, API 환산 $19.6 |
 | 같은 폴더에 예시 피드백 9개 | `drift` 숨김 35·강화 37, `align` 숨김 8·강화 5, 직접 편집 9/9 유지 |
-| 증분 갱신 (폴더 복사본에서 파일 1개 수정, 1개 추가) | 변경 2건 감지, 새로 인코딩한 조각 2개, 직접 편집 9/9 유지 |
-| 당시 없던 것 | 정렬도 측정(Gromov–Wasserstein), 뷰어 이미지 썸네일, 위키 페이지 생성(이후 최종 승인 때 내보내기로 추가) |
+| 증분 갱신 (파일 1개 수정, 1개 추가) | 변경 2건 감지, 새로 인코딩한 조각 2개, 직접 편집 9/9 유지 |
 
-`projectwiki report <출력폴더>`로 같은 확인을 직접 할 수 있습니다. 구독(CLI) 방식은 호출마다 CLI 기본 프롬프트가 붙어서 사용량이 API보다 큽니다. AI618 폴더 실행의 API 환산 금액은 $19.6이었고, 구독 한도에서 차감됐습니다.
+</details>
 
 ## 문제 해결
 
 | 증상 | 해결 |
 |---|---|
-| `AutoModel requires PyTorch >= 2.6` | torch가 오래됨. 위 PyTorch 설치 명령을 다시 실행 |
-| `ANTHROPIC_API_KEY is not set` | `--llm-backend api`일 때만 필요. `.env`에 키를 넣거나 기본값 `cli`를 쓰거나 `--no-llm` |
+| `AutoModel requires PyTorch >= 2.6` | torch가 오래됨. 설치 절의 PyTorch 명령을 다시 실행 |
+| `ANTHROPIC_API_KEY is not set` | `--llm-backend api`일 때만 필요. `.env`에 키를 넣거나 기본값 `cli`, 또는 `--no-llm` |
 | `claude CLI not found` | Claude Code를 설치하고 `claude auth login`. WSL이면 WSL 안에 설치 |
-| `claude CLI returned no structured output` 경고가 많음 | 로그인 만료(`claude auth status` 확인) 또는 구독 한도 도달. 한도가 풀린 뒤 같은 명령을 다시 실행하면 성공한 응답은 캐시에서 재사용 |
+| `claude CLI returned no structured output` 경고가 많음 | 로그인 만료(`claude auth status`) 또는 구독 한도 도달. 같은 명령을 다시 실행하면 성공한 응답은 캐시에서 재사용 |
 | 실행 시작이 느림 | 모델을 받은 뒤 `.env`에 `HF_HUB_OFFLINE=1` 추가 |
 | `CUDA out of memory` | `--config`로 `batch_size`를 8이나 4로 낮춤 |
 | 뷰어가 빈 화면 | 인터넷 연결(CDN) 확인, 브라우저 개발자 도구 콘솔 확인 |
@@ -309,7 +228,7 @@ TF-IDF 인코더와 가짜 Claude 클라이언트를 쓰므로 GPU와 API 키가
 
 - 교정 방법은 import·링크를 숨기지 못하고 점수만 바꿉니다. 이런 연결은 사용자만 지울 수 있습니다.
 - `drift` 커널은 끝점 하나만 같아도 비슷하다고 봅니다. 예제에서 'meeting – base.yaml'을 거절하자 맞는 연결인 'base.yaml → train.py'도 숨겨졌습니다.
-- `align`은 피드백 몇 개로 학습하므로 피드백이 한쪽에 몰리면 그쪽으로 일반화합니다. AI618 예시에서 승인이 모두 문서 쌍이었더니 코드 쪽 언급·유사 연결의 점수가 내려갔습니다.
+- `align`은 피드백 몇 개로 학습해서, 피드백이 한쪽에 몰리면 그쪽으로 과하게 일반화합니다. `align-kl`은 KL 항으로 이를 줄입니다.
 - 파일명 언급은 문자열 일치로 찾습니다. 같은 이름의 파일이 여러 개면 상대 경로가 적혀 있어야 연결됩니다.
 - 동영상·오디오는 경로만 씁니다.
 - 관계 판정은 `max_judge_edges`(기본 2000)개까지입니다. 큰 폴더는 먼저 `--no-llm`으로 연결 수를 확인하세요.
