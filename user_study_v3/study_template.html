@@ -63,7 +63,7 @@
 .chg .cc{flex:none;font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;background:#3b3220;color:#ffc77a} .chg .cc.up{background:#22352a;color:#8fdcaa}
 .chg .cb{padding:0 12px 10px;font-size:13px;color:var(--sub);display:flex;flex-direction:column;gap:5px} .chg .cb .why{color:var(--text);line-height:1.55}
 .chg .dis{display:flex;gap:6px;align-items:center;padding:0 12px 9px;font-size:12px;color:var(--muted)}
-.todo.guide{border:1.5px solid #8a70d6;background:linear-gradient(180deg,#352c4c,#2a2538);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.todo.guide{border:1.5px solid #8a70d6;background:#2f2942}
 .todo.guide .th{font-size:12.5px;color:#d9c9ff}
 .todo.guide .tcur{font-size:14px;font-weight:500;color:#f2f2f2;line-height:1.6;min-height:146px;word-break:keep-all}
 .todo.guide .tcur b{color:#fff;font-weight:700}
@@ -78,10 +78,9 @@
 .rev3>div.ours{border-color:#6b5aa0}
 .rev3 img,.rev3 .noimg{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#1c1c1e;border:1px solid var(--line)}
 .rev3 b{font-size:14px;color:#fff} .rev3 span{font-size:13px;line-height:1.55;color:var(--sub)}
-.page{background:radial-gradient(900px 420px at 50% -120px,#2c2542 0%,rgba(30,30,30,0) 70%),var(--bg)}
+.page{background:var(--bg)}
 .page>.paper{background:#232326;border:1px solid var(--line);border-radius:16px;padding:30px 36px 28px;box-shadow:0 18px 50px rgba(0,0,0,.35);align-self:flex-start}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--accent);margin:0 0 6px}
-.pcnote{margin:0 0 14px;padding:10px 14px;border:1px solid #3d3552;background:#29253a;border-radius:8px;font-size:13.5px;color:var(--sub);line-height:1.6} .pcnote b{color:#fff}
 .narrow{position:fixed;left:50%;bottom:34px;transform:translateX(-50%);z-index:50;padding:8px 14px;border-radius:8px;background:var(--warnsoft);border:1px solid #6b5230;color:var(--warn);font-size:13px} .narrow[hidden]{display:none}
 .seerow{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 2px} .seerow #seeChg{margin:0}
 .whybox .say{min-height:6.4em} .whybox .say.muted{color:var(--muted)!important}
@@ -97,12 +96,11 @@
 .sv .scale label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#1e1e1e}
 .sv .scale-ends{margin-top:2px}
 .sv textarea{margin-top:8px;border-radius:8px;min-height:70px;background:#1f1f22;padding:10px 12px;line-height:1.55}
-.svfoot{position:sticky;bottom:0;margin:18px -36px -28px;padding:14px 36px;background:#26252b;border-top:1px solid var(--line);border-radius:0 0 16px 16px;display:flex;align-items:center;gap:12px}
+.svfoot{position:static;margin:22px -36px -28px;padding:14px 36px;background:#26252b;border-top:1px solid var(--line);border-radius:0 0 16px 16px;display:flex;align-items:center;gap:12px}
 .svfoot .err{margin:0;flex:1;text-align:right} .svfoot #send{min-width:140px}
 .svcount{font-size:12.5px;color:var(--muted)} .svcount.ok{color:var(--ok)}
 .page:has(.introp){padding-top:20px;padding-bottom:20px} .page>.paper.introp{padding:24px 32px 20px} .introp .q{padding:11px 0} .introp .q b{margin-bottom:6px} .introp .opts{display:flex!important;flex-wrap:wrap;gap:4px 22px} .introp .lead2{margin-bottom:12px}
 .introp{max-width:660px} .lead2{font-size:15px;color:var(--sub);line-height:1.7;margin:0 0 18px} .lead2 b{color:var(--text)}
-.introp .terms{margin-bottom:6px}
 .pnav{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)} .pnav #pnext2{margin-left:auto} .pnav #pprev+#pnext2{margin-left:0}
 .pdots2{display:flex;gap:6px;margin-right:auto} .pdots2 i{width:8px;height:8px;border-radius:50%;background:var(--line2)} .pdots2 i.on{background:var(--accent)}
 .tin{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 12px;font-size:14px}
@@ -152,6 +150,8 @@ details.setupd{margin-top:10px} details.setupd>summary{cursor:pointer;font-size:
 .qpane .pickm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .qpane .pickm label{justify-content:center;padding:9px 0;font-size:14.5px;font-weight:600}
 .gdesc{margin-top:10px;max-width:min(560px,100%);padding:9px 13px;background:rgba(36,34,42,.94);border:1px solid #4f4566;border-radius:9px;display:flex;flex-direction:column;gap:3px;pointer-events:auto}
 .gdesc[hidden]{display:none}
+.gd2{display:grid;grid-template-columns:70px 1fr;gap:5px 8px;margin:6px 0 0;font-size:13px;line-height:1.5} .gd2 dt{color:#cbb8ff;font-weight:600} .gd2 dd{margin:0;color:var(--text)}
+.graph-controls button#zfit,.graph-controls button#zfaint,.graph-controls button#z3d{font-size:13px;border-left:1px solid var(--line)}
 .gdesc div{display:grid;grid-template-columns:78px 1fr;gap:8px;font-size:13.5px;color:#e6e6e6;line-height:1.55}
 .gdesc b{color:#cbb8ff;font-weight:600}
 .todo{border:1px solid #5b4b7c;background:#2a2635;border-radius:10px;padding:12px 14px}
@@ -186,15 +186,11 @@ button.linkish{border:0;background:none;padding:4px 0 0;color:var(--accent);font
 .fixpanel .row{margin:0 0 8px}
 .fixdef{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)} .fixdef b{color:var(--sub);font-weight:600;margin-right:6px}
 .taskpane .pickm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px} .taskpane .pickm label{justify-content:center;padding:7px 0}
-.plan{display:flex;flex-direction:column;gap:8px;margin:6px 0 8px}
-.plan>div{display:flex;gap:12px;align-items:flex-start;padding:8px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
-.plan b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--accsoft);color:#d4bfff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
-.plan span{font-size:13.5px;color:var(--sub);line-height:1.6} .plan em{display:block;font-style:normal;font-weight:600;color:var(--text)}
 .tourhl{position:fixed;z-index:80;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.6);outline:2px solid var(--accent);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
 .tourblk{position:fixed;z-index:80}
 .tourhl.full{inset:0;outline:none;border-radius:0;box-shadow:none;background:rgba(0,0,0,.6)}
-.tourbub{position:fixed;z-index:81;width:min(410px,calc(100vw - 24px));background:var(--panel);border:1px solid #6b5aa0;border-radius:12px;padding:16px 18px;box-shadow:0 18px 50px #000b}
-.tourbub.center{left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;padding:26px 30px}
+.tourbub{position:fixed;z-index:81;width:min(470px,calc(100vw - 24px));background:var(--panel);border:1px solid #6b5aa0;border-radius:12px;padding:16px 18px;box-shadow:0 18px 50px #000b}
+.tourbub.center{left:50%;top:50%;transform:translate(-50%,-50%);width:min(720px,calc(100vw - 32px));max-height:calc((100vh - 40px)/var(--uiz,1));overflow:auto;padding:26px 30px}
 .tourbub .tk{font-size:12.5px;color:#cbb8ff;font-weight:700;letter-spacing:.3px}
 .tourbub h3{margin:4px 0 8px;font-size:18px;font-weight:700;color:#fff} .tourbub.center h3{font-size:24px;margin-bottom:14px}
 .tourbub .tt{font-size:15px;line-height:1.75;color:#e6e6e6} .tourbub .tt b{color:#fff;font-weight:700} .tourbub .tt p{margin:0 0 12px}
@@ -304,17 +300,43 @@ details.rep{margin:10px 0} details.rep>summary{cursor:pointer;font-weight:600;fo
 .cmp2>div.on{border-color:#ffa940}
 .cmp2 b{display:block;margin-bottom:6px;font-size:14px} .cmp2 span{display:block;font-size:13px;color:var(--sub);line-height:1.55;margin-top:4px}
 .page:has(.introp){align-items:center}
-.page>.paper.introp{width:min(700px,100%);max-width:700px;height:min(680px,calc(100vh - 80px));display:flex;flex-direction:column}
+.page>.paper.introp{width:min(1080px,100%);max-width:1080px;height:min(720px,calc((100vh - 60px)/var(--uiz,1)));display:flex;flex-direction:column}
+.introp h2{margin-bottom:14px} .introp h3{margin:0 0 10px;font-size:15px;color:#cbb8ff;font-weight:700}
+.i2c{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.cons p{margin:0 0 14px;font-size:15px;line-height:1.8;color:#d6d6d6;word-break:keep-all} .cons p b{color:#fff;font-weight:700} .cons .clead{font-size:16px;color:#fff;font-weight:600;margin-bottom:10px}
+.cons .cbox{margin-top:6px;padding:14px 16px;border-radius:10px;background:#24222b;border:1px solid var(--line)} .cons .cbox p{margin:0 0 6px;font-size:14.5px;line-height:1.7} .cons .cbox p:last-child{margin:0} .cons h4{margin:0 0 6px;font-size:13.5px;color:#cbb8ff;font-weight:700}
+.i2c>section+section{border-left:1px solid var(--line);padding-left:32px}
+.introp .agree{display:flex;gap:10px;align-items:center;margin-top:16px;padding:12px 14px;border:1px solid #4a4060;border-radius:9px;background:#26232f;font-size:14.5px}
+.flow7{list-style:none;margin:18px 0 26px;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.flow7::before{content:"";position:absolute;left:7%;right:7%;top:15px;height:2px;background:var(--line2)}
+.flow7 li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 4px}
+.flow7 b{width:32px;height:32px;border-radius:50%;background:#3a3150;border:2px solid #8768ca;color:#e6dcff;display:flex;align-items:center;justify-content:center;font-size:13.5px}
+.flow7 em{font-style:normal;font-weight:700;color:var(--text);font-size:14.5px;margin-top:2px;word-break:keep-all} .flow7 span{font-size:13px;color:var(--sub);line-height:1.45;word-break:keep-all}
+.scr2{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:28px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:#24222b}
+.scr2 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px} .scr2 li{font-size:14.5px;line-height:1.6;color:var(--sub)} .scr2 li b{display:inline-block;min-width:64px;color:#cbb8ff;font-weight:700}
+.introp .ptip{margin-top:14px}
+.scr{width:100%;height:auto;display:block} .scr .sf{fill:#1d1c21;stroke:#4a4a4a} .scr .sb{fill:#2a2930} .scr .sp{fill:#26252b;stroke:#3a3940} .scr .sg{fill:#3a3150;stroke:#8768ca}
+.scr .sn line{stroke:#a49dc2;stroke-width:2} .scr .sn circle{fill:#b49af4} .scr text{font:600 10px "Segoe UI","Malgun Gothic",sans-serif;text-anchor:middle} .scr .st{fill:#e6dcff} .scr .sl{fill:#a3a3a3}
+@media (max-width:980px){.i2c{grid-template-columns:1fr;gap:18px} .i2c>section+section{border-left:0;padding-left:0} .flow7{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px} .flow7::before{display:none} .scr2{grid-template-columns:1fr}}
+@media (max-height:820px){.cons p{font-size:14px;line-height:1.65;margin-bottom:9px} .flow7{margin:12px 0 18px} .scr2{padding:12px 16px} .scr2 li{font-size:14px} .cons .cbox{padding:10px 14px} .cons .cbox p{font-size:13.5px} .introp .agree{margin-top:10px;padding:9px 12px} .introp h2{margin-bottom:8px} .introp .q{padding:7px 0}}
 .introp .ibody{flex:1;min-height:0;overflow:auto;padding-right:6px}
 .introp .pnav{flex:none}
-.introp #pnext2{min-width:124px} .introp .plan em{display:inline;margin-right:8px} .introp .plan>div{padding:9px 14px}
+.introp #pnext2{min-width:124px}
 .introp .nmhint{font-size:12.5px;color:var(--muted);margin-top:6px}
 .tourbub.center{width:min(820px,calc(100vw - 32px))}
 .tourbub.center.wide{width:min(1140px,calc(100vw - 32px))}
 .tourbub.center.xwide{width:min(1280px,calc(100vw - 24px))}
 .tourbub.center .tt{font-size:16.5px} .tourbub .tt p.big{font-size:18px;line-height:1.7} .tourbub.center h3{font-size:26px}
 .tourbub .tf .tap{font-size:12.5px;color:var(--muted)}
+header,.taskpane,.inspector,.page>.paper,.tourbub,.brief .card{zoom:var(--uiz,1)}
 .tourblk.tapnext{cursor:pointer}
+.tourbub:not(.center) h3{font-size:19px} .tourbub:not(.center) .tt{font-size:15.5px}
+.tourbub.center.same{height:min(720px,calc((100vh - 40px)/var(--uiz,1)));display:flex;flex-direction:column} .tourbub.center.same .tt{flex:1;display:flex;flex-direction:column;justify-content:center}
+.tourbub.same .lead3 p{font-size:16.5px;line-height:1.75}
+.tourbub.same .k3 img{max-height:clamp(120px,24vh,220px);width:100%;object-fit:contain}
+.tourbub.same .msg{margin-bottom:22px} .tourbub.same .msg .av{width:46px;height:46px;font-size:14px} .tourbub.same .msg p{font-size:17px}
+.tourbub.same .fold1{padding:24px 28px;margin-top:10px} .tourbub.same .fold1 .fchip{font-size:16px;padding:7px 13px}
+.tourbub.same .fold1 .flow{margin:16px 0 4px} .tourbub.same .fold1 .flow span{font-size:15px!important;padding:6px 12px!important} .tourbub.same .fold1 .dchips{gap:8px;margin-top:16px} .tourbub.same .fold1 .dchips span{font-size:14px;padding:5px 11px} .tourbub .tf .tap{font-size:13px;color:var(--muted)}
 #ttabs.locked button:not([aria-pressed=true]){opacity:.4}
 .sh2{font-size:13px;font-weight:700;color:#cbb8ff;margin-bottom:8px}
 .t1in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:18px;margin-top:4px}
@@ -329,7 +351,7 @@ details.rep{margin:10px 0} details.rep>summary{cursor:pointer;font-weight:600;fo
 .i2>div{border:1px solid var(--line);background:#26252b;border-radius:12px;padding:14px 16px}
 .i2 svg{height:190px} .i2 b{font-size:17px;color:#fff;display:block} .i2 .sit{display:block;font-size:14.5px;color:#ddd;line-height:1.6;margin:6px 0 10px}
 .rev3 span{font-size:14.5px}
-.tourbub.center.xwide{min-height:min(640px,calc(100vh - 40px));display:flex;flex-direction:column} .tourbub.center.xwide .tt{flex:1}
+.tourbub.center.xwide{min-height:min(640px,calc((100vh - 40px)/var(--uiz,1)));display:flex;flex-direction:column} .tourbub.center.xwide .tt{flex:1}
 .t1in{align-items:stretch} .t1in>.fbox{display:flex;flex-direction:column}
 .gbox .k3{flex:1} .gbox .k3>div{justify-content:flex-start}
 .ik.prac{background:#f2c46b;color:#3a2a08}
@@ -457,9 +479,61 @@ ol.story5 li b{font-size:14px;color:#fff} ol.story5 li b::before{content:counter
 .gtools{display:flex;gap:4px;flex-wrap:wrap;padding:2px 8px 6px} .gtools button{font-size:12px;padding:3px 8px}
 .pickhint{margin:2px 10px 8px;font-size:12.5px;color:var(--accent)!important}
 .gadd{display:flex;gap:4px;flex-wrap:wrap;padding:0 8px 8px} .gadd input{flex:1;min-width:0;padding:4px 8px;background:#1e1e1e;color:var(--text);border:1px solid var(--line);border-radius:6px}
+#secG.flash{animation:gflash 1.4s ease-out} @keyframes gflash{0%,40%{background:#3a2f55}100%{background:transparent}}
 #legend.picking .item:not(:disabled){outline:1px dashed #8768ca;outline-offset:-2px} #legend .item:disabled{opacity:.45}
 .fixsec{margin:10px 0 4px;padding:9px 11px;border:1px solid #4a4060;border-radius:9px;background:#24222b} .fixsec h3{margin:0 0 7px!important;font-size:13px}
 .fixsec .row{display:flex;gap:6px;align-items:center;flex-wrap:wrap} .fixsec button{padding:5px 12px;font-size:13px;border-radius:6px;background:#2c2b31;border:1px solid var(--line2);color:var(--text);cursor:pointer}
+.fxd{margin:10px 0 2px;display:grid;gap:22px}
+.fxd .fxhd{display:flex;justify-content:space-between;align-items:baseline;gap:12px} .fxd .fxtip{font-size:13px;font-weight:500;color:var(--muted)}
+.fxd .fxgh{font-size:14px;font-weight:700;color:#cbb8ff;margin:0 0 10px}
+.fxd .fxg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px} .fxd .fxg4 span:first-child{grid-column:span 3}
+.fxd .fxrw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fxt{border:1px solid var(--line);border-radius:12px;background:#24222b;padding:12px 14px 14px;display:flex;flex-direction:column;gap:10px;cursor:pointer;outline:none;transition:border-color .2s,background .2s,transform .2s}
+.fxt:hover,.fxt.on{border-color:#8768ca;background:#2a2635;transform:translateY(-2px)}
+.fxt svg{width:100%;height:clamp(64px,10vh,104px);display:block;background:var(--bg);border-radius:8px}
+.fxt .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fxt .lbl{font-size:12.5px;color:var(--muted)}
+.fxt .chip{position:relative;font-size:13px;padding:4px 10px;border-radius:6px;border:1px solid var(--line2);background:#2c2b31;color:var(--text);white-space:nowrap}
+.fxt .chip span{position:relative;z-index:1}
+.fxt .chip.p::after{content:"";position:absolute;inset:-1px;border-radius:6px;background:var(--accent);opacity:0}
+.fxt p{margin:0!important;font-size:13.5px!important;line-height:1.6;color:var(--sub)}
+.fxt .ln{stroke:#a49dc2;stroke-width:2.4;fill:none} .fxt .fa{stroke:#7d778c;stroke-width:1.3;stroke-dasharray:4 4;fill:none} .fxt .ah{fill:#a49dc2}
+.fxt .rip,.fxt .rip2{fill:none;stroke:#fff;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.fxt .hide{opacity:.16} .fxt .grow{transform-box:fill-box;transform-origin:center;transform:scale(2.1)} .fxt .draw{stroke-dasharray:100;stroke-dashoffset:0}
+.fxt .mv{transform:translate(100px,0)} .fxt .mv circle{fill:#83b6c9}
+.fxt .ghost{stroke:#9a94b0;stroke-width:1.4;stroke-dasharray:3 3;fill:none;transition:opacity .2s} .fxt .xm{fill:#e58a7c;font:700 15px sans-serif;stroke:none;stroke-dasharray:none}
+.fxt:is(:hover,.on) .ghost{opacity:0}
+.fxt .chip.p{border-color:var(--accent);color:#e6dcff}
+/* still until the tile is hovered or clicked; then one slow loop of click → button → result */
+.fxt:is(:hover,.on) .chip.p::after{animation:fxPress 5s infinite}
+.fxt:is(:hover,.on) .chip.p span{animation:fxPressT 5s infinite}
+.fxt:is(:hover,.on) .rip{animation:fxRip 5s infinite} .fxt:is(:hover,.on) .rip2{animation:fxRip2 5s infinite}
+.fxt:is(:hover,.on) .show{animation:fxShow 5s infinite} .fxt:is(:hover,.on) .hide{animation:fxHide 5s infinite}
+.fxt:is(:hover,.on) .grow{animation:fxGrow 5s infinite}
+.fxt:is(:hover,.on) .mv{animation:fxMove 5s infinite} .fxt:is(:hover,.on) .mv circle{animation:fxCol 5s infinite}
+.fxt:is(:hover,.on) .draw{animation:fxDraw 5s infinite} .fxt:is(:hover,.on) .blink{animation:fxBlink 5s infinite}
+@keyframes fxRip{0%,4%{opacity:0;transform:scale(.3)}8%{opacity:.9;transform:scale(.4)}18%,100%{opacity:0;transform:scale(2.2)}}
+@keyframes fxRip2{0%,33%{opacity:0;transform:scale(.3)}36%{opacity:.9;transform:scale(.4)}46%,100%{opacity:0;transform:scale(2.2)}}
+@keyframes fxPress{0%,18%{opacity:0}21%,29%{opacity:1}33%,100%{opacity:0}}
+@keyframes fxPressT{0%,18%{color:inherit}21%,29%{color:#1e1e1e}33%,100%{color:inherit}}
+@keyframes fxShow{0%,34%{opacity:0}42%,88%{opacity:1}95%,100%{opacity:0}}
+@keyframes fxHide{0%,34%{opacity:1}42%,88%{opacity:0}95%,100%{opacity:1}}
+@keyframes fxGrow{0%,34%{transform:scale(1)}44%,88%{transform:scale(2.1)}95%,100%{transform:scale(1)}}
+@keyframes fxMove{0%,48%{transform:translate(0,0)}60%,88%{transform:translate(100px,0)}95%,100%{transform:translate(0,0)}}
+@keyframes fxCol{0%,52%{fill:#b49af4}60%,88%{fill:#83b6c9}95%,100%{fill:#b49af4}}
+@keyframes fxDraw{0%,48%{stroke-dashoffset:100}60%,88%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:100}}
+@keyframes fxBlink{0%,34%{opacity:0}40%{opacity:1}48%{opacity:.25}56%{opacity:1}64%{opacity:.25}72%,88%{opacity:1}95%,100%{opacity:0}}
+@media (max-width:900px){.fxd .fxrw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:820px){.tourbub.center.xwide{padding:18px 26px} .tourbub.center.xwide h3{font-size:21px;margin-bottom:8px} .fxd{gap:14px;margin-top:4px} .fxd .fxgh{margin-bottom:7px} .fxd .fxrw{gap:12px} .fxt{padding:9px 12px 10px;gap:7px} .fxt svg{height:48px} .fxt p{font-size:13px!important;line-height:1.5} .tourbub.center.xwide .msg{margin-bottom:8px} .tourbub.center.xwide .tt p{margin-bottom:8px} .tourbub.same .k3 img{max-height:150px;width:100%;object-fit:contain} .tourbub.same .tt p{margin-bottom:8px}}
+.keep{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
+.kp{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#24222b;color:var(--text);cursor:pointer}
+.kp:hover{border-color:#8768ca;background:#2a2635}
+.kp .ok{width:20px;height:20px;border-radius:50%;background:#2f5b3d;color:#bff0c9;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center} .kp.off .ok{background:#5b4a2f;color:#ffd99a}
+.kp .kt b{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere} .kp .ka{font-size:12px;color:var(--muted)}
+.kp .ks{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;white-space:nowrap} .kp .now{color:#bff0c9;font-weight:600} .kp .raw{color:var(--muted)}
+.cwhere{margin:2px 0 8px!important;font-size:13.5px;line-height:1.6;color:var(--text)} .cwhere b{display:inline-block;margin-right:8px;padding:1px 7px;border-radius:5px;background:#3a3150;color:#d9cbff;font-size:12px;font-weight:700}
+.tut{margin:0 0 8px!important;font-size:13px;line-height:1.55;color:var(--sub)} .tut b{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:5px;background:#3a3150;color:#d9cbff;font-size:11.5px;font-weight:700}
+.kcmp{margin:2px 0 14px;padding:10px 12px;border:1px dashed var(--line2);border-radius:9px} .kcmp p{margin:0 0 8px!important;font-size:13px;color:var(--sub);line-height:1.55}
 .fixsec button:disabled{opacity:.6;cursor:default} .fixsec .lvrow button.on{background:#493b65;border-color:#8062ba;color:#fff}
 .pendbox{flex:none;border-top:1px solid var(--line);padding:8px 16px 9px;background:#232129;font-size:13px}
 .pendbox .ph{font-weight:700;color:#e1d3ff;margin-bottom:4px} .pendbox .ph span{color:var(--muted);font-weight:400}
@@ -535,14 +609,14 @@ table.anst{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13
 .gbadge{color:#fff}
 #themeBtn{margin-right:14px;padding:3px 10px;font-size:12.5px}
 .layseg{margin-left:auto;margin-right:10px;display:inline-flex;align-items:center;gap:0;font-size:12.5px;color:var(--muted)}
-.layseg>span{margin-right:7px}
+.layseg>span{margin-right:7px} body.nograph .layseg{visibility:hidden}
 .layseg button{padding:3px 10px;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:0;margin:0}
 .layseg button:first-of-type{border-radius:7px 0 0 7px}.layseg button:last-of-type{border-radius:0 7px 7px 0;border-left:0}
 .layseg button[aria-pressed=true]{background:var(--chip);color:var(--text);font-weight:600}
 .ovc.zoom .ovim img.thumb{transform:none}
 .ovbig{position:absolute;inset:46px 14px 12px;z-index:9;pointer-events:none;display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:#1d1c21;border:1px solid #8768ca;border-radius:12px;box-shadow:0 18px 50px #000d}
 .ovbig b{font-size:15px;color:#e1d3ff} .ovbig img{flex:1;min-height:0;width:100%;object-fit:contain}
-.tourbub.center.tall{min-height:min(470px,calc(100vh - 40px));display:flex;flex-direction:column} .tourbub.center.tall .tt{flex:1}
+.tourbub.center.tall{min-height:min(470px,calc((100vh - 40px)/var(--uiz,1)));display:flex;flex-direction:column} .tourbub.center.tall .tt{flex:1}
 .tourbub.center.tall .tt{display:flex;flex-direction:column;justify-content:center} .tall ol.story5 li{padding:16px 14px 18px;gap:8px} .tall ol.story5 li b{font-size:16px} .tall ol.story5 li span{font-size:14px}
 .ov3 .ovg{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px 12px}
 .ovc0{grid-column:1/3} .ovc1{grid-column:3/5} .ovc2{grid-column:2/4}
@@ -570,7 +644,10 @@ details.more>summary::before{content:"+ "} details.more[open]>summary::before{co
 details.more>summary{cursor:pointer;font-size:12.5px;color:var(--accent);padding:6px 2px}
 
 @media (max-width:1600px),(max-height:900px){
- .taskpane{width:272px;zoom:.93} .inspector{width:var(--dw,370px);zoom:.93}
+ .taskpane{width:272px} .inspector{width:var(--dw,370px)}
+ }
+@media (max-width:1366px){ .taskpane{width:258px} .inspector{width:var(--dw,340px)} }
+@media (max-width:1600px),(max-height:900px){
  .todo.guide{padding:11px 13px} .todo.guide .th{margin-bottom:6px;font-size:12.5px}
  .todo.guide .tcur{min-height:0} .todo.guide .gm{font-size:14px;line-height:1.55} .todo.guide .ga{font-size:13px;line-height:1.5;margin-top:7px;padding-top:7px}
  #sidebody .sidebox{padding:10px 12px 12px} .side-sec>summary{padding-top:6px;padding-bottom:6px}
@@ -586,14 +663,14 @@ details.more>summary{cursor:pointer;font-size:12.5px;color:var(--accent);padding
 <style id="lightfix">
 [data-theme="light"] #graphwrap{background:#faf9fc}
 :root[data-theme="light"]{color-scheme:light}
-[data-theme="light"] .page{background:radial-gradient(900px 420px at 50% -120px,#e6def5 0%,rgba(241,241,241,0) 70%),var(--bg)}
+[data-theme="light"] .page{background:var(--bg)}
 [data-theme="light"] button.primary{background:#7658b9;color:#fff;border-color:#6a4daa} [data-theme="light"] button.primary:hover{background:#6a4daa}
 [data-theme="light"] .gbadge{color:#fff}
 [data-theme="light"] button.primary:disabled{background:#c9bfdc;color:#fff;border-color:#c9bfdc}
 </style>
 </head>
 <body>
-<header><span class="brand" aria-hidden="true">◈</span><h1>연구 폴더 정리 스터디</h1><span id="where"></span><button class="ghost sm" id="hback" hidden>이전 단계</button><span id="hand"></span><span class="layseg" id="layseg" title="그래프 배치"><span>배치</span><button data-l="boxes" onclick="setLayout('boxes')">그룹 상자</button><button data-l="viewer" onclick="setLayout('viewer')">연결 따라</button></span><button class="ghost sm" id="themeBtn" onclick="toggleTheme()"></button><div id="prog"></div></header>
+<header><h1>연구 폴더 정리 스터디</h1><span id="where"></span><button class="ghost sm" id="hback" hidden>이전 단계</button><span id="hand"></span><span class="layseg" id="layseg" title="그래프 배치"><span>그래프 배치</span><button data-l="boxes" onclick="setLayout('boxes')">그룹 상자</button><button data-l="viewer" onclick="setLayout('viewer')">연결 따라</button></span><button class="ghost sm" id="themeBtn" onclick="toggleTheme()"></button><div id="prog"></div></header>
 <div id="app"></div>
 <script>
 /* ---------- light mode. The page is written in dark colours; in light mode each colour is mapped where it is drawn:
@@ -732,7 +809,7 @@ const S=()=>LOG.steps[FLOW[step].id]||(LOG.steps[FLOW[step].id]={t0:Date.now(),e
 function log(k,v){S().events.push([Date.now()-S().t0,k,v])}
 function go(n){const s=LOG.steps[FLOW[step].id];if(s)s.sec=(s.sec||0)+Math.round((Date.now()-(s.t1||s.t0))/1000);step=n;const id=FLOW[step].id,x=LOG.steps[id];
  if(x){x.t1=Date.now();x.revisits=(x.revisits||0)+1}else LOG.steps[id]={t0:Date.now(),events:[]};persist();render()}
-function bar(){$("where").innerHTML=`· <b>${FLOW[step].name}</b>`;const hb=$("hback");if(hb){hb.hidden=FLOW[step].id!="survey";hb.onclick=()=>{log("back");go(step-1)}}$("prog").style.width=(100*step/(FLOW.length-1))+"%"}
+function bar(){$("where").innerHTML=`· <b>${FLOW[step].name}</b>`;const hb=$("hback");if(hb){hb.hidden=FLOW[step].id!="survey";hb.onclick=()=>{log("back");go(step-1)}}$("prog").style.width=(100*step/(FLOW.length-1))+"%";document.body.classList.toggle("nograph",!["practice","s1","s2","s3","s4","s5"].includes(FLOW[step].id))}
 let TIMER=null;
 function render(){
  clearInterval(TIMER);TIMER=null;TOUR=null;tourClear();if(V&&V.pulseT)clearInterval(V.pulseT);if(ro){ro.disconnect();ro=null}
@@ -741,6 +818,7 @@ function render(){
  ({intro,practice,s1,s2,s3,s4,s5,survey,end})[FLOW[step].id]();
 }
 function resume(saved){
+ document.body.classList.add("nograph");
  const id=FLOW[saved.step].id,keep=["s1","s2","s3","s4","s5"].includes(id)&&saved.LOG.steps&&saved.LOG.steps[id];
  $("app").innerHTML=`<div class="page"><div class="paper"><div class="eyebrow">이어서 하기</div><h2>하던 스터디가 있습니다</h2>
   <p class="lead2"><b>${esc(FLOW[saved.step].name)}</b>에서 멈추셨습니다. ${keep?"이어서 하면 멈춘 곳 근처에서 다시 시작하고 이미 답한 내용은 그대로 남아 있습니다.":"이어서 하면 이 단계를 처음부터 다시 하고 앞 단계에서 답한 내용은 그대로 남아 있습니다."}</p>
@@ -749,6 +827,9 @@ function resume(saved){
   if(!keep)LOG.steps[id]={t0:Date.now(),events:[]};persist();render()};
  $("fresh").onclick=()=>{forget();step=0;LOG.steps={};render()};
 }
+/* text and panes scale down on laptop screens: 1 at 1600×900 and above, never below .78 */
+function uiScale(){const f=Math.max(.78,Math.min(1,innerWidth/1600,innerHeight/900));document.documentElement.style.setProperty("--uiz",f.toFixed(3))}
+uiScale();addEventListener("resize",uiScale);
 addEventListener("resize",()=>{const n=$("narrow");if(n)n.hidden=innerWidth>=1100});
 addEventListener("beforeunload",e=>{if(step>0&&LOG.sent!="ok"){e.preventDefault();e.returnValue=""}});
 $("themeBtn").textContent=LIGHT?"다크 모드":"라이트 모드";setTimeout(layBtns,0);
@@ -778,46 +859,48 @@ function bindR7(root,ans,cb){root.querySelectorAll(".r7 .b").forEach(b=>b.queryS
 /* ---------- start page ---------- */
 const PROFILE=[
  {k:"level",t:"radio",q:"과정",o:["학부","석사","박사","기타"]},
- {k:"organize",t:"check",q:"연구 파일은 평소 어떻게 정리하시나요? (모두 선택)",o:["폴더 구조","파일 이름 규칙","노트 앱 (노션·옵시디언 등)","따로 정리하지 않음"]},
+ {k:"organize",t:"check",q:"연구 파일은 평소 어떻게 정리하시나요? (해당하는 것 모두)",o:["폴더 구조","파일 이름 규칙","노트 앱 (노션·옵시디언 등)","따로 정리하지 않음"]},
  {k:"graphtool",t:"radio",q:"Obsidian처럼 문서 사이의 연결을 그래프로 보여 주는 도구를 써 보셨나요?",o:["자주 쓴다","가끔 쓴다","써 본 적만 있다","써 본 적 없다"]}];
 function consentHtml(){
- return `<ul class="terms">
-  <li><b>무엇을 하나요</b><span>${esc(STUDY.who)}에서 진행하는 사용자 스터디입니다. 연구 폴더를 그래프로 정리하는 방식을 비교하고 그래프를 고쳐 봅니다. 30분 정도 걸리며 실력을 평가하는 시험이 아닙니다.</span></li>
-  <li><b>받는 정보</b><span>닉네임, 간단한 배경 질문 3개의 답, 평가와 소감, 화면 조작 기록(어떤 파일과 연결을 눌렀는지, 어떤 피드백을 주었는지, 걸린 시간)입니다. 실명, 이메일, 화면 녹화는 받지 않습니다.</span></li>
-  <li><b>보관과 이용</b><span>연구진의 구글 계정에 저장되며 연구진만 봅니다. 분석과 보고서에는 닉네임 대신 참가자 번호를 씁니다.</span></li>
-  <li><b>삭제</b><span>모든 기록은 ${esc(STUDY.delete_by)}까지 지웁니다. 그 전이라도 스터디를 안내한 연구진에게 닉네임을 알려 주시면 바로 지웁니다.</span></li>
-  <li><b>참여와 중단</b><span>참여는 자유이며 언제든 그만두셔도 됩니다. 마지막에 [제출하기]를 누르기 전에는 아무것도 전송되지 않습니다. 진행 상황은 이어서 할 수 있도록 이 브라우저에만 잠시 저장되고 제출하면 지워집니다.</span></li></ul>`}
-/* the start is three short pages (what it is, consent, who you are), each fits a laptop screen without scrolling */
+ return `<div class="cons"><p class="clead">${esc(STUDY.who)}에서 진행하는 사용자 스터디입니다.</p>
+  <p>이 연구에서는 문서, 코드, 이미지로 이루어진 연구 폴더를 이해하기 쉬운 그래프로 정리하고, 사용 목적에 맞게 그래프를 조정하는 기능을 평가합니다.</p>
+  <p>스터디에서는 같은 폴더를 정리한 여러 그래프를 비교하고 직접 수정해 본 뒤 의견을 남겨 주시면 됩니다. 예상 소요 시간은 <b>30분 이내</b>입니다.</p>
+  <div class="cbox"><h4>기록 보관</h4><p>참여 기록은 마지막에 <b>[제출하기]를 누를 때 전송</b>되며, 그 전까지는 이 브라우저에만 저장됩니다.</p><p>전송된 기록은 학기 종료 시까지 연구진의 구글 계정에 보관된 후 폐기됩니다.</p></div></div>`}
+/* what each step asks of the participant, said a little more fully than the step names */
+const PLAN=[["연습","화면 쓰는 법 익히기"],["합류","세 가지 정리 비교하기"],["발표 준비","발표용으로 바꿔 보기"],["인수인계 부탁","후배용 그래프 만들기"],
+ ["인수인계 점검","문제 다섯 개 고치기"],["넘겨주기","고친 것 확인하기"],["마지막 질문","소감 남기고 제출"]];
+const SCREEN_SVG=`<svg viewBox="0 0 300 168" class="scr" aria-hidden="true"><rect x="1" y="1" width="298" height="166" rx="10" class="sf"/><rect x="1" y="1" width="298" height="18" rx="10" class="sb"/>
+ <rect x="8" y="26" width="64" height="134" rx="6" class="sp"/><rect x="14" y="32" width="52" height="34" rx="4" class="sg"/>
+ <rect x="78" y="26" width="140" height="134" rx="6" class="sp"/><g class="sn"><line x1="110" y1="70" x2="160" y2="56"/><line x1="160" y1="56" x2="190" y2="104"/><line x1="110" y1="70" x2="128" y2="126"/><circle cx="110" cy="70" r="7"/><circle cx="160" cy="56" r="5"/><circle cx="190" cy="104" r="6"/><circle cx="128" cy="126" r="5"/></g>
+ <rect x="224" y="26" width="68" height="134" rx="6" class="sp"/><rect x="230" y="138" width="56" height="16" rx="4" class="sg"/>
+ <text x="40" y="53" class="st">할 일</text><text x="148" y="150" class="sl">그래프</text><text x="258" y="60" class="sl">내용·버튼</text><text x="258" y="149" class="st">다음</text></svg>`;
+/* the start is two pages: what the study is + who you are + consent, then how it goes. Each fits a laptop screen */
 function intro(){
  setTimeout(loadThumbs,800); /* the three pictures of scene 1 are drawn while the participant reads */
  const A=LOG.introDraft||(LOG.introDraft={});let pg=0;
  const pages=[
-  ()=>`<h2>연구 폴더 정리 스터디</h2><p class="lead2">연구 폴더를 그래프로 정리하는 몇 가지 방식을 써 보고 의견을 주시는 스터디입니다. 이 화면 안에서 진행하며 30분 정도 걸립니다.</p>
-   <div class="pcnote">PC나 노트북에서 브라우저 창을 최대로 키우고 진행해 주세요. 휴대폰이나 작은 창에서는 화면이 잘립니다.</div>
-   ${innerWidth<1100?`<div class="warnbox">지금 창이 좁습니다. 창을 최대로 키우거나 PC에서 열어 주세요.</div>`:""}
-   <div class="plan">
-    <div><b>0</b><span><em>연습</em>연습 폴더에서 화면 쓰는 법을 익힙니다.</span></div>
-    <div><b>1</b><span><em>합류</em>선배 폴더를 세 가지로 정리한 그래프를 비교합니다.</span></div>
-    <div><b>2</b><span><em>발표 준비</em>위키 용도를 정하고 바뀐 그래프를 봅니다.</span></div>
-    <div><b>3</b><span><em>인수인계 부탁</em>늘어난 폴더로 인수인계용 위키를 만듭니다.</span></div>
-    <div><b>4</b><span><em>인수인계 점검</em>후배에게 필요한 것이 보이는지 확인하고 고칩니다.</span></div>
-    <div><b>5</b><span><em>넘겨주기</em>다시 만든 위키를 후배 입장에서 써 봅니다.</span></div></div>
-   <p class="hint">진행하는 동안 할 일은 왼쪽 위 안내 상자에 나옵니다.</p>`,
-  ()=>`<h2>연구 참여 안내</h2><p class="lead2">시작하기 전에 읽어 주세요.</p>${consentHtml()}`,
-  ()=>`<h2>참가자 정보</h2><p class="lead2">배경 질문 세 개입니다.</p>
-   <div class="q"><b>이름 또는 닉네임 <span class="hint">(선택)</span></b><input id="nm" class="tin" autocomplete="nickname" value="${esc(A.name||"")}"><div class="nmhint">비워 두면 참가자 번호 ${LOG.pid}로 기록됩니다.</div></div>
-   ${PROFILE.map((x,i)=>qHtml(x,i+1)).join("")}
-   <label class="check" style="margin-top:14px"><input type="checkbox" id="c1">앞 장의 안내를 읽었고 스터디 참여와 정보 수집·이용에 동의합니다.</label><div class="err" id="err"></div>`];
+  ()=>`<h2>연구 폴더 정리 스터디</h2>
+   ${innerWidth<1100?`<div class="warnbox">지금 창이 좁습니다. PC나 노트북에서 브라우저 창을 최대로 키워 주세요.</div>`:""}
+   <div class="i2c"><section><h3>연구 참여 안내</h3>${consentHtml()}</section>
+   <section><h3>참가자 정보</h3>
+    <div class="q"><b>이름 또는 닉네임 <span class="hint">(선택)</span></b><input id="nm" class="tin" autocomplete="nickname" value="${esc(A.name||"")}"><div class="nmhint">비워 두면 참가자 번호 ${LOG.pid}로 기록됩니다.</div></div>
+    ${PROFILE.map((x,i)=>qHtml(x,i+1)).join("")}</section></div>
+   <label class="check agree"><input type="checkbox" id="c1" ${A.ok?"checked":""}>위 안내를 읽었으며, 스터디 참여와 정보 수집에 동의합니다.</label><div class="err" id="err"></div>`,
+  ()=>`<h2>진행 순서</h2><p class="lead2">일곱 단계로 진행합니다. 단계마다 할 일은 화면에서 다시 안내합니다.</p>
+   <ol class="flow7">${PLAN.map(([k,t],i)=>`<li><b>${i<6?i:"✓"}</b><em>${esc(k)}</em><span>${esc(t)}</span></li>`).join("")}</ol>
+   <div class="scr2">${SCREEN_SVG}<ul><li><b>왼쪽 위</b>지금 할 일이 나옵니다.</li><li><b>가운데</b>그래프입니다. 파일(점)과 연결(선)을 누를 수 있습니다.</li><li><b>오른쪽</b>누른 것의 내용과 고치는 버튼이 나옵니다. 다음 단계 버튼은 오른쪽 아래에 있습니다.</li></ul></div>
+   <p class="hint ptip">PC에서 브라우저 창을 최대로 키우고 진행해 주세요. 중간에 창을 닫아도 같은 브라우저로 다시 열면 이어서 할 수 있습니다.</p>`];
+ const fill=()=>{if(pg||!A.prof)return;Object.entries(A.prof).forEach(([k,v])=>[].concat(v).forEach(x=>{const el=[...document.querySelectorAll(`input[name=${k}]`)].find(e=>e.value==String(x));if(el)el.checked=true}))};
  const show=()=>{
   $("app").innerHTML=`<div class="page"><div class="paper introp"><div class="ibody">${pages[pg]()}</div>
-   <div class="pnav"><span class="pdots2">${pages.map((x,i)=>`<i class="${i==pg?"on":""}"></i>`).join("")}</span>${pg?`<button class="ghost" id="pprev">이전</button>`:""}<button class="primary" id="pnext2">${pg<2?"다음":"시작하기"}</button></div></div></div>`;
-  $("app").oninput=$("app").onchange=()=>{if($("err"))$("err").textContent="";if($("nm"))A.name=$("nm").value};
+   <div class="pnav"><span class="pdots2">${pages.map((x,i)=>`<i class="${i==pg?"on":""}"></i>`).join("")}</span>${pg?`<button class="ghost" id="pprev">이전</button>`:""}<button class="primary" id="pnext2">${pg<pages.length-1?"다음":"시작하기"}</button></div></div></div>`;
+  fill();$("app").oninput=$("app").onchange=()=>{if($("err"))$("err").textContent="";if($("nm"))A.name=$("nm").value;if($("c1"))A.ok=$("c1").checked};
   if($("pprev"))$("pprev").onclick=()=>{pg--;show()};
-  $("pnext2").onclick=()=>{if(pg<2){pg++;show();return}
-   const nm=$("nm").value.trim()||LOG.pid;
-   const r=qRead(PROFILE,1);if(r.err)return $("err").textContent=r.err;
-   if(!$("c1").checked)return $("err").textContent="동의에 체크해야 시작할 수 있습니다.";
-   LOG.who={name:nm};delete LOG.introDraft;LOG.profile=r.A;LOG.consent={at:new Date().toISOString(),delete_by:STUDY.delete_by};go(1)}};
+  $("pnext2").onclick=()=>{
+   if(pg==0){const r=qRead(PROFILE,1);if(r.err)return $("err").textContent=r.err;
+    if(!$("c1").checked)return $("err").textContent="동의 항목에 체크해 주세요.";
+    A.prof=r.A;A.name=$("nm").value;A.ok=true;pg=1;show();$("app").querySelector(".ibody").scrollTop=0;return}
+   LOG.who={name:(A.name||"").trim()||LOG.pid};LOG.profile=A.prof;LOG.consent={at:new Date().toISOString(),delete_by:STUDY.delete_by};delete LOG.introDraft;go(1)}};
  show();
 }
 
@@ -856,7 +939,7 @@ function workspace(o){
  const z=f=>net&&net.moveTo({scale:net.getScale()*f,position:net.getViewPosition()});
  $("zin").onclick=()=>z(1.25);$("zout").onclick=()=>z(.8);$("zfit").onclick=()=>fitView();if($("z3d"))$("z3d").onclick=show3d;
  const vs=$("vsplit");vs.onmousedown=ev=>{ev.preventDefault();vs.classList.add("drag");const r=$("work").getBoundingClientRect();
-  const mv=e=>$("work").style.setProperty("--dw",Math.min(Math.max(r.right-e.clientX,300),r.width*.6)+"px");
+  const zi=parseFloat(getComputedStyle(document.querySelector(".inspector")).zoom)||1,mv=e=>$("work").style.setProperty("--dw",Math.min(Math.max(r.right-e.clientX,300),r.width*.6)/zi+"px");
   const up=()=>{vs.classList.remove("drag");removeEventListener("mousemove",mv);removeEventListener("mouseup",up)};addEventListener("mousemove",mv);addEventListener("mouseup",up)};
  ro=new ResizeObserver(()=>{if(net){net.setSize("100%","100%");net.redraw()}});ro.observe($("graphwrap"));
  o.bindTools&&o.bindTools();
@@ -882,7 +965,7 @@ function nodeStyle(n,dg){
  const lv=V.lvl&&n.level?{top:17,middle:11,bottom:7}[n.level]:null,pl=V.pulse&&V.pulse.has(n.id);
  return {shape:SHAPE[ext(n.path)]||"dot",size:(lv!=null?lv+(pr?3:0):(pr?14:8)+Math.min(9,dg[n.id]||0))+(st?3:0),
   color:{background:cc,border:pl?"#ff8f6b":st||pk?"#ffffff":nw?"#7fd6ff":pr?"#ffffff":hot?C.text:cc,highlight:{background:c,border:C.text},hover:{background:c,border:C.text}},borderWidth:pl?(V.pulseOn?6:3):st||pk?3:nw?4:pr?3:hot?(V.hov?1.2:1.6):1,
-  font:{color:dim?mix(C.text,C.bg,V.hov?.08:.16):C.text,size:st?19:pr?17:15,strokeWidth:4,strokeColor:C.bg,bold:pr||st,background:dim?"rgba(30,30,30,0.55)":"rgba(30,30,30,0.82)"}};
+  font:{color:dim?mix(C.text,C.bg,V.hov?.08:.16):C.text,size:st?19:pr?17:(!VL&&V.lbl)||15,strokeWidth:4,strokeColor:C.bg,bold:pr||st,background:dim?"rgba(30,30,30,0.55)":"rgba(30,30,30,0.82)"}};
 }
 function edgeStyle(e){
  /* strength tiers only mean something for ProjectWiki scores; the comparison graphs draw every link the same */
@@ -894,7 +977,8 @@ function edgeStyle(e){
  else if(d=="auto"){col="#ffa940";w=4.8;dash=false}else if(d=="direct"){col="#c4a8ff";w=4.8;dash=false}
  let hide=!shown(e),label="";
  const low=!!(V.lowered&&V.lowered.has(e.id)&&shown(e));
- const fh=V.hideFaint&&!V.showFaint&&t===0&&!low&&d!="direct"&&!(d=="auto"&&!(V.diffDir&&V.diffDir[e.id]=="down"))&&!V.pulse.has(e.id)&&!(s&&s.he.has(e.id)&&!V.find);
+ /* faint = weak score, or lowered for this purpose: kept off the canvas until its file is picked or [흐린 선 보기] is on */
+ const fh=V.hideFaint&&!V.showFaint&&(t===0||low)&&d!="direct"&&d!="auto"&&!V.pulse.has(e.id)&&!(s&&s.he.has(e.id)&&!V.find);
  if(low&&(!d||d=="down")){col="#7d778c";w=1.2;dash=[4,4]}
  /* a link that went down is drawn dashed so "changed" never reads as "made stronger" */
  const dd=V.diffDir&&V.diffDir[e.id];
@@ -1102,14 +1186,21 @@ const LWC=(()=>{let c=null;return i=>{if(!c){c=document.createElement("canvas").
    (the positions on screen) each group starts from its files' current places and the boxes keep their rough order, so
    a change moves only what changed. */
 function boxLayout(g,from){from=from||{};if(!g.groups.length)return viewerLayout(g,from);
- const drawn=drawnLink(g),SX=1.15,SY=.75,gapY=V.roomy?44:40,nc=document.createElement("canvas").getContext("2d");nc.font="600 15px Segoe UI, Malgun Gothic, sans-serif";
+ /* packed for the graph area on screen (#graphwrap): while scene 1 draws its pictures off screen, #net is 1400 x 1000 */
+ const el=$("graphwrap")||$("net"),cap=document.querySelector(".graph-caption"),AW=Math.max(400,el.clientWidth-48),AH=Math.max(240,el.clientHeight-(cap?cap.offsetTop+cap.offsetHeight+34:104)-60),GX=46,GY=40;
+ /* on a laptop the graph area is narrow next to the two side columns, so groups are drawn less wide: two-file groups
+    stand one above the other and the rest are stretched less sideways (labels are wide, the room is short of width) */
+ /* labels are drawn 10% larger in a narrow area; the layout above leaves room for that */
+ V.lbl=el.clientWidth<1000?16.5:15;
+ const tight=AW/AH<2.4,T=window.__BOX||{},drawn=drawnLink(g),SX=T.sx??(tight?.85:1.15),SY=T.sy??(tight?1:.75),gapY=V.roomy?44:40,nc=document.createElement("canvas").getContext("2d");nc.font="600 15px Segoe UI, Malgun Gothic, sans-serif";
  const sets=g.groups.map(gr=>({gr,m:gr.members.filter(x=>V.node[x])})).filter(s=>s.m.length);
  const loose=g.nodes.filter(n=>!sets.some(s=>s.m.includes(n.id))).map(n=>n.id);if(loose.length)sets.push({gr:null,m:loose});
- const lw={};g.nodes.forEach(n=>lw[n.id]=LWC(n.id));
+ const lw={};g.nodes.forEach(n=>lw[n.id]=LWC(n.id)*V.lbl/15);
  sets.forEach(s=>{const m=s.m,inS=new Set(m),P={};
   const had=m.filter(x=>from[x]),c0=had.length?{x:had.reduce((a,x)=>a+from[x].x,0)/had.length,y:had.reduce((a,x)=>a+from[x].y,0)/had.length}:null;
   s.c0=c0;
   if(m.length==1)P[m[0]]={x:0,y:0};
+  else if(m.length==2&&tight&&!T.flat){const [a,b]=had.length==2&&from[m[0]].y>from[m[1]].y?[m[1],m[0]]:m;P[a]={x:0,y:-gapY/2-1};P[b]={x:0,y:gapY/2+1}}
   else{const L=g.edges.filter(e=>drawn(e)&&inS.has(e.source)&&inS.has(e.target)).map(e=>({id:e.id,source:e.source,target:e.target,direct:e.direct!==false}));
    m.forEach((a,i)=>{const b=m[(i+1)%m.length];if(m.length>2||i==0)L.push({id:"grp:"+a+"|"+b,source:a,target:b,direct:false})});
    const seed={};if(c0)had.forEach(x=>seed[x]={x:(from[x].x-c0.x)/SX,y:(from[x].y-c0.y)/SY});
@@ -1130,7 +1221,6 @@ function boxLayout(g,from){from=from||{};if(!g.groups.length)return viewerLayout
     group is the one most linked to those already placed; every group is tried as the first one and the packing that
     shows the graph largest, then with the shortest links between groups, is kept. Files with no group go last. */
  const boxed=sets.filter(s=>s.gr),tail=sets.filter(s=>!s.gr),kept=boxed.every(s=>s.c0),cut=g.edges.filter(drawn);
- const el=$("net"),cap=document.querySelector(".graph-caption"),AW=Math.max(400,el.clientWidth-48),AH=Math.max(240,el.clientHeight-(cap?cap.offsetTop+cap.offsetHeight+34:104)-60),GX=46,GY=40;
  const W=new Map();boxed.forEach(a=>boxed.forEach(b=>{if(a!==b)W.set(a.gr.id+"|"+b.gr.id,cut.filter(e=>a.m.includes(e.source)&&b.m.includes(e.target)||b.m.includes(e.source)&&a.m.includes(e.target)).length)}));
  const greedy=first=>{const order=[first],left=boxed.filter(s=>s!==first).sort((a,b)=>b.m.length-a.m.length);
   while(left.length){let bi=0,bv=-1;left.forEach((s,i)=>{const v=order.reduce((a,o)=>a+W.get(o.gr.id+"|"+s.gr.id),0)*10+s.m.length;if(v>bv){bv=v;bi=i}});order.push(left.splice(bi,1)[0])}return order};
@@ -1261,7 +1351,7 @@ function pack(P){
  const B=gs.map(g=>{const m=g.members.filter(x=>P[x]);let x1=Math.min(...m.map(i=>P[i].x-lw(i))),x2=Math.max(...m.map(i=>P[i].x+lw(i)));const y1=Math.min(...m.map(i=>P[i].y)),y2=Math.max(...m.map(i=>P[i].y));
   const need=cv.measureText(g.name).width+4-(x2-x1);if(need>0)x2+=need; /* the box is at least as wide as its name */
   return {g,m,x1,y1,w:x2-x1,h:y2-y1+20,cx:(x1+x2)/2,cy:(y1+y2)/2}});
- const el=$("net"),avail=el.clientHeight-130,
+ const el=$("graphwrap")||$("net"),avail=el.clientHeight-130,
   aspect=Math.min(3.6,Math.max(1.4,el.clientWidth/Math.max(200,avail))),area=B.reduce((a,b)=>a+(b.w+gap)*(b.h+gap+30),0),rowW=Math.max(...B.map(b=>b.w),Math.sqrt(area*aspect));
  B.sort((a,b)=>a.cy-b.cy);const rows=[];let cur=[],w=0;
  B.forEach(b=>{if(cur.length&&w+b.w>rowW){rows.push(cur);cur=[];w=0}cur.push(b);w+=b.w+gap});if(cur.length)rows.push(cur);
@@ -1278,8 +1368,8 @@ function tween(to,ms,then,c0,c1){if(!to){then&&then();return}const me=net,from=n
 function fitView(anim){if(!net)return;const f=fitFor(net.getPositions());if(f)net.moveTo(Object.assign(f,{animation:anim?{duration:500,easingFunction:"easeInOutQuad"}:false}))}
 /* the view (scale and centre) that shows all of P */
 function fitFor(P){const ids=Object.keys(P);if(!ids.length)return null;const lw=i=>(V.lw&&V.lw[i]||120)/2;
- const x1=Math.min(...ids.map(i=>P[i].x-lw(i)))-34,x2=Math.max(...ids.map(i=>P[i].x+lw(i)))+34,y1=Math.min(...ids.map(i=>P[i].y-40)),y2=Math.max(...ids.map(i=>P[i].y+34));
- const el=$("net"),cap=document.querySelector(".graph-caption"),pad=24,top=cap?cap.offsetTop+cap.offsetHeight+34:104,bot=36+pad,h=el.clientHeight;
+ const x1=Math.min(...ids.map(i=>P[i].x-lw(i)))-24,x2=Math.max(...ids.map(i=>P[i].x+lw(i)))+24,y1=Math.min(...ids.map(i=>P[i].y-40)),y2=Math.max(...ids.map(i=>P[i].y+34));
+ const el=$("net"),cap=document.querySelector(".graph-caption"),pad=16,top=cap?cap.offsetTop+cap.offsetHeight+34:104,bot=36+pad,h=el.clientHeight;
  const sc=Math.min(1.1,(el.clientWidth-2*pad)/(x2-x1),Math.max(80,h-top-bot)/(y2-y1));
  return {scale:sc,position:{x:(x1+x2)/2,y:(y1+y2)/2-((top+(h-top-bot)/2)-h/2)/sc}}}
 function revealNode(id){if(!net)return;const p=net.getPosition(id),c=net.canvasToDOM(p),el=$("net");if(c.x>40&&c.x<el.clientWidth-40&&c.y>60&&c.y<el.clientHeight*.55)return;
@@ -1370,7 +1460,7 @@ const gtoolsHtml=()=>"",edgeToolsHtml=()=>"";
 function bindEdTools(){} function closeEditor(){} function fillEditor(){}
 function edgeFixHtml(e){const dir=DIRECTED.has(e.relation),cf=e.status=="confirmed";
  return `<div class="fixsec"><h3>이 연결 고치기</h3><div class="fxrow"><button id="fxConfirm" ${cf?"disabled":""}>${cf?"중요한 연결로 표시됨":"중요한 연결로 표시"}</button>${dir?`<button id="fxFlip">방향 바꾸기</button>`:""}</div>
-  <div class="fxrow hide"><span>숨기기</span><button id="fxWrong">관계가 틀림</button><button id="fxIrr">이번 용도엔 필요 없음</button></div></div>`}
+  <div class="fxrow hide"><span>숨기기</span><button id="fxWrong">관계가 틀림</button>${V.o.noIrr?"":`<button id="fxIrr">이번 용도엔 필요 없음</button>`}</div></div>`}
 function bindEdgeFix(e){const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
  on("fxConfirm",()=>push({type:"edge_confirm",source:e.source,target:e.target,relation:e.relation,note:e.label}));
  on("fxFlip",()=>push({type:"edge_add",source:e.target,target:e.source,relation:e.relation,flip:true}));
@@ -1380,11 +1470,11 @@ function nodeFixHtml(n){return `<div class="fixsec"><h3>이 파일 고치기</h3
   <div class="fxrow"><button id="fxMove">그룹 옮기기</button><button id="fxLink">다른 파일과 잇기</button></div></div>`}
 function bindNodeFix(n){$("detail").querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{if(b.dataset.lv!=n.level)push({type:"node_level",node:n.id,level:b.dataset.lv})});
  const m=$("fxMove");if(m)m.onclick=()=>pickMove(n.id);
- const l=$("fxLink");if(l)l.onclick=()=>{V.addFrom=n.id;edGuide(`${base(n.id)}와 이을 파일을 그래프에서 누르세요`,"Esc를 누르면 취소합니다.");log("pick",["link",n.id])}}
+ const l=$("fxLink");if(l)l.onclick=()=>{V.addFrom=n.id;edGuide(`${base(n.id)}와 이을 파일을 그래프에서 누르세요`,"취소는 Esc");log("pick",["link",n.id])}}
 function edGuide(a,b){const g=$("edgeGuide");if(!g)return;g.hidden=!a;if(a)g.innerHTML=`<b>${esc(a)}</b><span>${esc(b||"")}</span>`}
 function pickAdd(id){const a=V.addFrom;V.addFrom=undefined;edGuide("");if(!a||a==id)return;push({type:"edge_add",source:a,target:id,relation:"user"})}
-function pickMove(p){if(!V.node[p])return;V.pick="group";V.moveFile=p;edGuide(`${base(p)}을(를) 옮길 그룹을 왼쪽 그룹 목록에서 누르세요`,"왼쪽 그룹 목록에서 골라도 됩니다. Esc를 누르면 취소합니다.");
- const sg=$("secG");if(sg)sg.open=true;legend();restyle();log("pick",["group",p]);V.o.onPick&&V.o.onPick()}
+function pickMove(p){if(!V.node[p])return;V.pick="group";V.moveFile=p;edGuide(`${base(p)} → 어느 그룹으로 옮길까요?`,"그래프의 그룹 상자나 왼쪽 그룹 목록을 누르세요. 취소는 Esc");
+ const sg=$("secG");if(sg){sg.open=true;sg.scrollIntoView({block:"nearest",behavior:"smooth"});sg.classList.remove("flash");void sg.offsetWidth;sg.classList.add("flash")}legend();restyle();log("pick",["group",p]);V.o.onPick&&V.o.onPick()}
 function doMove(gid){const n=V.node[V.moveFile];V.pick="";V.moveFile=null;edGuide("");legend();if(!n||(n.group||"")==(gid||"")){restyle();return}
  push(gid?{type:"node_move",node:n.id,group:gid}:{type:"node_ungroup",node:n.id})}
 function setPick(x){if(!V)return;V.pick=x||"";if(!x){V.moveFile=null;edGuide("")}legend();restyle()}
@@ -1468,29 +1558,34 @@ function showChanged(rep){if(!V||!net)return;const ks=[...rep.direct,...rep.auto
  const P=net.getPositions([...hn]),xs=Object.values(P).map(q=>q.x),ys=Object.values(P).map(q=>q.y),el=$("net");
  const w=Math.max(...xs)-Math.min(...xs)+320,h=Math.max(...ys)-Math.min(...ys)+240,sc=Math.min(el.clientWidth/w,(el.clientHeight-150)/h,Math.max(net.getScale(),.75)); /* never zoom in further than a comfortable reading size */
  net.moveTo({position:{x:(Math.max(...xs)+Math.min(...xs))/2,y:(Math.max(...ys)+Math.min(...ys))/2-50/sc},scale:sc,animation:{duration:700,easingFunction:"easeInOutQuad"}});
- clearInterval(V.flashT);let n=0;V.flashT=setInterval(()=>{if(!V){return}V.flashOn=!V.flashOn;restyle();if(++n>=10){clearInterval(V.flashT);V.flashOn=false;V.diff={};V.diffDir={};if(!V.sel&&!V.find)V.stick=null;restyle()}},380)}
+ /* the flash belongs to this scene and to this highlight: a scene change stops it, and a highlight picked since is left alone */
+ clearInterval(V.flashT);let n=0;const v0=V,s0=V.stick,id=setInterval(()=>{if(V!==v0||v0.flashT!==id){clearInterval(id);return}V.flashOn=!V.flashOn;restyle();if(++n>=6){clearInterval(id);V.flashT=null;V.flashOn=false;V.diff=V.baseDiff?{...V.baseDiff}:{};V.diffDir={};if(!V.sel&&!V.find&&V.stick===s0)V.stick=null;restyle()}},380);V.flashT=id}
 function stateText(s){return s?`${REL[s.relation]||s.relation} · ${s.visible?TIER[tier(s.score)]:"숨김"}`:"연결 없음"}
 /* the pipeline names its feedback types one way; participants see the button names */
-const ACT={"맞는 연결 (승인)":"맞는 연결","잘못된 연결 (사실 오류)":"삭제 · 관계가 잘못됨","관련은 있지만 목적상 불필요":"삭제 · 현재 목적에 불필요","빠진 연결 추가":"연결 추가"};
+const ACT={"맞는 연결 (승인)":"중요한 연결로 표시","잘못된 연결 (사실 오류)":"숨김 · 관계가 틀림","관련은 있지만 목적상 불필요":"숨김 · 이번 용도엔 필요 없음","빠진 연결 추가":"연결 추가","방향 수정":"방향 바꾸기"};
 const stem=f=>base(f).replace(/\.[^.]+$/,"");
-function chipOf(a,b){const t=s=>!s?"없음":s.visible?TIER[tier(s.score)]:"숨김";return `${t(a)} → ${t(b)}`}
+function chipOf(a,b){const t=s=>!s?"없음":s.visible?TIER[tier(s.score)]:"숨김";if(a&&b&&t(a)==t(b))return `${t(b)} 그대로`;return `${t(a)} → ${t(b)}`}
 function repRows(rows,kind,dis){return rows.length?`<div class="chgs">${rows.map(r=>{const k=r.files.length>1?ekey(...r.files):"",e=k&&V.E[k],ar=e&&DIRECTED.has(e.relation)?"→":"↔";
  const nm=r.group_name!==undefined?r.group_name:r.files.length>1?`${stem(r.files[0])} ${ar} ${stem(r.files[1])}`:stem(r.files[0]);
  const down=r.after&&(!r.after.visible||(r.before&&r.after.score<r.before.score));
- return `<div class="chg ${kind}"><details><summary><span class="cn">${esc(nm)}</span><span class="cc ${down?"down":"up"}">${r.group_name!==undefined?esc(r.action):r.from_level!==undefined?"중요도":r.from_group!==undefined?"그룹 이동":r.action=="방향 수정"?"방향 반전":esc(chipOf(r.before,r.after))}</span></summary>
+ return `<div class="chg ${kind}"><details><summary><span class="cn">${esc(nm)}</span><span class="cc ${down?"down":"up"}">${r.group_name!==undefined?esc(r.action):r.from_level!==undefined?`중요도 ${LVN[r.from_level]||"-"} → ${LVN[r.to_level]}`:r.from_group!==undefined?"그룹 옮김":r.action=="방향 수정"?"방향 바꿈":esc(chipOf(r.before,r.after))}</span></summary>
   <div class="cb">${!r.files.length?"":r.files.length>1?`<div class="path">${esc(r.files[0])}<br>${ar} ${esc(r.files[1])}</div>`:`<div class="path">${esc(r.files[0])}</div>`}
    ${r.action?`<div><span class="badge">${esc(ACT[r.action]||r.action)}</span></div>`:""}
    <div class="st">${r.from_level!==undefined?`${LVN[r.from_level]||"-"} → ${LVN[r.to_level]}`:r.from_group!==undefined?`${esc(r.from_group)} → ${esc(r.to_group)}`:`${esc(changeText(r.before,r.after))}`}</div>
    ${r.reason?`<div class="why">${esc(r.reason)}</div>`:""}${k?`<button class="linkish" data-e="${esc(k)}">이 연결 자세히 보기</button>`:""}</div></details>
-  ${dis&&k?`<label class="dis"><input type="checkbox" data-dis="${esc(k)}" ${V.dis&&V.dis.has(k)?"checked":""}>동의하지 않음</label>`:""}</div>`}).reduce((a,h,i)=>a+(i==6?`<details class="more"><summary>나머지 ${rows.length-6}개 더 보기</summary>`:"")+h+(i>=6&&i==rows.length-1?"</details>":""),"")}</div>`:`<p class="hint">이번에 달라진 연결이 없습니다.</p>`}
+  ${dis&&k?`<label class="dis"><input type="checkbox" data-dis="${esc(k)}" ${V.dis&&V.dis.has(k)?"checked":""}>동의하지 않음</label>`:""}</div>`}).reduce((a,h,i)=>a+(i==6?`<details class="more"><summary>나머지 ${rows.length-6}개 더 보기</summary>`:"")+h+(i>=6&&i==rows.length-1?"</details>":""),"")}</div>`:`<p class="hint">달라진 연결이 없습니다.</p>`}
+/* a feedback that left the link as it looked (already thick, now marked) gets one plain sentence instead of a bare "굵게 → 굵게" */
+function noop(rep,ev){const r=rep.direct[0];if(!ev||ev.flip||rep.direct.length!=1||rep.automatic.length||!r.before||!r.after)return "";const t=s=>s.visible?tier(s.score):-1;
+ if(t(r.before)!=t(r.after)||r.before.relation!=r.after.relation)return "";
+ return ev.type=="edge_add"?"두 파일은 이미 이어져 있었습니다. 새로 잇는 대신 중요한 연결로 표시해 두었습니다.":"이미 굵게 보이던 연결이라 그래프 모양은 그대로입니다. 중요한 연결로 표시만 해 두었습니다."}
 function showReport(rep,ev,opt={}){
  qAway();const dis=!!V.o.disagree,L=[].concat(rep.learned||[]).filter(Boolean).map(l=>typeof l=="string"?{text:l,key:""}:l);
- $("detail").innerHTML=back()+kindHead("fb")+`<h2>${esc(opt.title||"피드백을 반영했습니다")}</h2>${opt.lead?`<p>${opt.lead}</p>`:""}
-  <div class="chsum"><div class="cs direct"><b>${rep.direct.length}</b><span>${esc(opt.dlabel||"직접 요청한 변경")}</span></div><div class="cs auto"><b>${rep.automatic.length}</b><span>같이 조정된 연결</span></div></div>
+ $("detail").innerHTML=back()+kindHead("fb")+`<h2>${esc(opt.title||"반영했습니다")}</h2>${opt.lead?`<p>${opt.lead}</p>`:""}
+  ${!opt.lead&&noop(rep,ev)?`<p>${noop(rep,ev)}</p>`:""}<div class="chsum"><div class="cs direct"><b>${rep.direct.length}</b><span>${esc(opt.dlabel||"내가 고친 것")}</span></div><div class="cs auto"><b>${rep.automatic.length}</b><span>같이 바뀐 연결</span></div></div>
   <div class="seerow"><button class="sm" id="seeChg">그래프에서 다시 보기</button><button class="sm ghost" id="seeAll">전체 그래프 보기</button>${ev?`<button class="sm ghost" id="undoFb">되돌리기</button>`:""}</div>
   ${L.map(l=>`<div class="learned"><div class="lk">이렇게 이해했습니다</div><p>${esc(l.text)}</p>${dis?`<label class="dis"><input type="checkbox" data-dis="learned:${esc(l.key)}" ${V.dis&&V.dis.has("learned:"+l.key)?"checked":""}>이렇게 이해한 것에 동의하지 않음</label>`:""}</div>`).join("")}
-  <div class="rh auto">같이 조정된 연결 <span>눌러서 이유 보기${dis?" · 납득되지 않으면 [동의하지 않음]":""}</span></div>${opt.fold&&rep.automatic.length>opt.fold+2?repRows(rep.automatic.slice(0,opt.fold),"auto",dis)+`<details class="more"><summary>나머지 ${rep.automatic.length-opt.fold}개 더 보기</summary>${repRows(rep.automatic.slice(opt.fold),"auto",dis)}</details>`:repRows(rep.automatic,"auto",dis)}
-  <div class="rh direct">${esc(opt.dlabel||"직접 요청한 변경")}</div>${repRows(rep.direct,"direct",false)}
+  <div class="rh direct">${esc(opt.dlabel||"내가 고친 것")}</div>${opt.directHtml??repRows(rep.direct,"direct",false)}
+  <div class="rh auto">같이 바뀐 연결 ${rep.automatic.length?`<span>누르면 이유가 나옵니다${dis?" · 납득되지 않으면 [동의하지 않음]":""}</span>`:""}</div>${opt.fold&&rep.automatic.length>opt.fold+2?repRows(rep.automatic.slice(0,opt.fold),"auto",dis)+`<details class="more"><summary>나머지 ${rep.automatic.length-opt.fold}개 더 보기</summary>${repRows(rep.automatic.slice(opt.fold),"auto",dis)}</details>`:repRows(rep.automatic,"auto",dis)}
   ${rep.note?`<div class="repnote">${esc(rep.note)}</div>`:""}`;
  bindDetail();$("iscroll").scrollTop=0;$("seeChg").onclick=()=>{log("see_changes");showChanged(rep)};if($("undoFb"))$("undoFb").onclick=undoLast;$("seeAll").onclick=()=>{log("see_all");fitView(true)};
  $("detail").querySelectorAll("[data-dis]").forEach(x=>x.onchange=()=>{V.dis=V.dis||new Set();if(x.checked)V.dis.add(x.dataset.dis);else V.dis.delete(x.dataset.dis);log("disagree",[x.dataset.dis,x.checked]);if(V.o.disagree){S().disagree=[...V.dis];persist()}});
@@ -1506,12 +1601,13 @@ function tourShow(){
  tourClear();const t=TOUR;if(!t)return;const s=t.steps[t.i];
  if(!s){TOUR=null;log("tour_done");t.done&&t.done();return}
  const els=s.el?[...document.querySelectorAll(s.el)]:[],el=els[0],hl=document.createElement("div"),bub=document.createElement("div");
- hl.className="tourhl"+(el?"":" full");bub.className="tourbub"+(el?"":" center")+(s.wide||s.xwide?" wide":"")+(s.xwide?" xwide":"")+(s.tall?" tall":"");
+ hl.className="tourhl"+(el?"":" full");bub.className="tourbub"+(el?"":" center")+(s.wide||s.xwide?" wide":"")+(s.xwide?" xwide":"")+(s.tall?" tall":"")+(s.cls?" "+s.cls:"");
  bub.innerHTML=`${s.k?`<div class="tk">${s.k}</div>`:`<div class="tk">화면 안내 ${t.i} / ${t.steps.length-1}</div>`}${s.title?`<h3>${s.title}</h3>`:""}<div class="tt">${s.text}</div>
-  <div class="tf">${s.wait?`<span class="do">${s.waitText||"직접 해 보면 다음으로 넘어갑니다."}</span>`:`<span class="tap">${el?"아무 곳이나 눌러도 넘어갑니다":""}</span><button class="primary" id="tnext">${s.btn||"다음"}</button>`}</div>`;
+  <div class="tf">${s.wait?`<span class="do">${s.waitText||"직접 해 보면 다음으로 넘어갑니다."}</span>`:`<span class="tap">${s.foot||""}</span><button class="primary" id="tnext">${s.btn||"다음"}</button>`}</div>`;
  /* four transparent blockers around the ringed element: only the ringed part (and the bubble) can be clicked */
  const blk=[0,1,2,3,4].map(()=>{const b=document.createElement("div");b.className="tourblk";return b});
  document.body.append(hl,...blk,bub);
+ /* a tip pinned to part of the screen moves on with a click anywhere; centred cards wait for their button */
  if(el&&!s.wait)blk.forEach(b=>{b.classList.add("tapnext");b.onclick=tourNext});
  const place=()=>{const W=innerWidth,H=innerHeight;
   if(!el){Object.assign(blk[0].style,{left:0,top:0,width:W+"px",height:H+"px"});return}
@@ -1520,13 +1616,13 @@ function tourShow(){
   Object.assign(hl.style,{left:r.left-p+"px",top:r.top-p+"px",width:r.width+2*p+"px",height:r.height+2*p+"px"});
   const L=r.left-p,T=r.top-p,R=r.right+p,B=r.bottom+p;
   [[0,0,W,T],[0,B,W,H-B],[0,T,L,B-T],[R,T,W-R,B-T],s.wait?[0,0,0,0]:[L,T,R-L,B-T]].forEach(([x,y,w,h],i)=>Object.assign(blk[i].style,{left:x+"px",top:y+"px",width:Math.max(0,w)+"px",height:Math.max(0,h)+"px"}));
-  const bw=bub.offsetWidth,bh=bub.offsetHeight;let x,y;
+  const zb=parseFloat(getComputedStyle(bub).zoom)||1,bb=bub.getBoundingClientRect(),bw=bb.width,bh=bb.height;let x,y;
   if(s.side=="right"){x=r.right+18;y=r.top+20}else if(s.side=="left"){x=r.left-bw-18;y=r.top+20}
   else if(s.side=="inside"){x=r.left+(r.width-bw)/2;y=r.top+70}
   else if(r.bottom+bh+24<=H){x=r.left+(r.width-bw)/2;y=r.bottom+16}else{x=r.left+(r.width-bw)/2;y=r.top-bh-16}
   if(s.side=="inside"&&els.length>1){x=r.left+40;y=r.top+70}
   if(s.side=="bottom"){x=(W-bw)/2;y=H-bh-40}
-  Object.assign(bub.style,{left:Math.max(12,Math.min(W-bw-12,x))+"px",top:Math.max(12,Math.min(H-bh-12,y))+"px"})};
+  Object.assign(bub.style,{left:Math.max(12,Math.min(W-bw-12,x))/zb+"px",top:Math.max(12,Math.min(H-bh-12,y))/zb+"px"})};
  place();t.place=place;const b=$("tnext");if(b)b.onclick=tourNext;log("tour",t.i);
 }
 function tourNext(){if(!TOUR)return;TOUR.i++;tourShow()}
@@ -1583,13 +1679,13 @@ function flowStrip(){const id=FLOW[step]&&FLOW[step].id,i=SCENES.findIndex(x=>x[
  return `<div class="pstrip st5"><div class="pk"><b>프로젝트 진행</b><span>폴더 파일 ${D.states[NFILES[id]].length}개</span></div>
   <div class="pseg">${SCENES.map((x,j)=>`<i class="${j<i?"ok":j==i?"now":""}" title="${x[1]}"></i>`).join("")}</div>
   <div class="pnow"><b>${i+1} / ${SCENES.length}</b>${SCENES[i][1]}${SCENES[i+1]?`<span>다음: ${SCENES[i+1][1]}</span>`:""}</div></div>`}
-const msgHtml=t=>`<div class="msg"><span class="av">선배</span><div><span class="who">선배</span><p>${t}</p></div></div>`;
+const msgHtml=t=>`<div class="msg"><span class="av">선배</span><div><p>${t}</p></div></div>`;
 function capIntent(l){$("gcap").innerHTML=`<span class="ik">용도</span>${esc(l)}`}
 const LEG_BASE=()=>`<span><i style="border-color:${C.hi}"></i>핵심 연결</span><span><i style="border-color:${C.mid};border-top-width:2px"></i>약한 연결</span><span>큰 점: 중요한 파일</span>`;
-const LEG_MADE=()=>`<span>바뀐 연결은 잠깐 색으로 보입니다</span><span><i style="border-color:#7d778c;border-top-style:dashed"></i>이번에 흐려진 연결</span>`;
-const LEG_CMP=()=>`<span><i style="border-color:${C.up}"></i>용도 없음보다 굵어진 연결</span><span><i style="border-color:#7d778c;border-top-style:dashed"></i>흐려진 연결</span>`;
+const LEG_MADE=()=>`<span><i style="border-color:#ffa940"></i>방금 바뀐 연결</span><span><i style="border-color:${C.up}"></i>용도 없음보다 굵어진 연결</span><span><i style="border-color:#7d778c;border-top-style:dashed"></i>흐려진 연결은 파일을 누르면 보입니다</span>`;
+const LEG_CMP=()=>`<span><i style="border-color:${C.up}"></i>용도 없음보다 굵어진 연결</span><span><i style="border-color:#7d778c;border-top-style:dashed"></i>흐려진 연결은 파일을 누르면 보입니다</span>`;
 const lowerOf=d=>new Set(Object.keys(d).filter(k=>d[k]=="down"));
-const LEG_FIX=()=>`<span>고치면 바뀐 연결이 잠깐 색으로 보입니다</span><span>흐려진 연결은 숨김</span>`;
+const LEG_FIX=()=>`<span>고치면 바뀐 연결이 잠깐 색으로 보입니다</span><span>흐린 연결은 숨김 · 파일을 누르면 보입니다</span>`;
 function diffOf(a,b){const A={};a.edges.forEach(e=>A[e.id]=e);const d={};b.edges.forEach(e=>{const o=A[e.id];if(!o)return;const t=tier(+e.score)-tier(+o.score);if(t>0)d[e.id]="up";else if(t<0)d[e.id]="down"});return d}
 
 /* ---------- pictures for the opening cards ---------- */
@@ -1647,36 +1743,34 @@ const thumbImg=m=>`<img class="thumb th-${m}" alt="" src="${THUMBS[m]||""}">`;
 
 /* ---------- practice: concepts, the screen, one feedback ---------- */
 const PSTEPS=[
- {k:"file",do:["아무 점(파일)이나 하나 눌러 보세요.",""],why:"점은 파일입니다. 오른쪽에서 요약과 내용을 볼 수 있습니다."},
- {k:"edge",do:["선(연결)을 하나 눌러 보세요.",""],why:"선은 두 파일의 관계입니다. 관계 이름과 근거 문장이 나옵니다."},
- {k:"group",do:["왼쪽 그룹 목록에서 그룹 하나를 눌러 보세요.",""],why:"같은 색 점은 하는 일이 비슷한 파일을 묶은 그룹입니다."},
+ {k:"file",do:["아무 점(파일)이나 하나 눌러 보세요.",""],why:"점 하나가 파일 하나입니다. 오른쪽에 요약, 이어진 파일, 내용이 차례로 나옵니다. 이어진 파일 옆의 (추론)은 파일에 적힌 근거 없이 내용으로 짐작해 이은 연결이라는 뜻입니다."},
+ {k:"edge",do:["선(연결)을 하나 눌러 보세요.",""],why:"선은 두 파일의 관계입니다. ‘직접 근거’가 붙은 선은 파일 안에 그렇게 적힌 문장이 있고, ‘추론’이 붙은 선은 내용을 보고 짐작해 이은 것입니다."},
+ {k:"group",do:["왼쪽 그룹 목록에서 그룹 하나를 눌러 보세요.",""],why:"같은 색 점은 하는 일이 비슷한 파일끼리 묶은 그룹입니다. 같은 그룹을 한 번 더 누르면 원래대로 돌아옵니다."},
  {k:"fix",t:1}];
 function practice(){
  const P=D.projects[D.practice],s=S();
- workspace({proj:D.practice,canFix:true,crumb:"화면 익히기",onOpen:k=>pdone(k=="file"?"file":k=="edge"?"edge":k=="group"?"group":""),
+ workspace({proj:D.practice,canFix:true,noIrr:true,crumb:"화면 익히기",onOpen:k=>pdone(k=="file"?"file":k=="edge"?"edge":k=="group"?"group":""),
   onEvent:ev=>{if(ev.type=="edge_confirm"&&ekey(ev.source,ev.target)==V.pt)pdone("fix")}});
  setGraph(clone(P.graphs.ours));V.pdone=new Set();
  const E=V.g.edges.filter(shown),A=E.find(e=>tier(+e.score)<2&&e.direct)||E[0];V.pt=A.id;
  V.pulseT=setInterval(()=>{V.pulseOn=!V.pulseOn;if(V.pulse.size)restyle()},600);
  draw();home();pcard();$("gcap").innerHTML=`<span class="ik prac">연습</span>연습용 폴더`;
+ /* one card on what the picture means, then a tip on each of the three panes (the guide box first) */
  if(!s.toured)tour([
-  {el:null,wide:true,tall:true,k:"시작하기 전에",title:"폴더를 그래프로 봅니다",btn:"다음",text:`<p class="big">이 스터디에서는 폴더 속 파일 사이의 관계를 그래프로 그린 화면을 씁니다.</p>${conceptHtml()}`},
-  {el:null,wide:true,tall:true,k:"시작하기 전에",title:"선배의 프로젝트를 따라갑니다",btn:"다음",text:`<p class="big">연구실에 새로 들어와 선배의 프로젝트를 같이 하게 됐다고 생각해 주세요. 선배의 부탁을 하나씩 처리하는 동안 폴더에 파일이 늘어납니다.</p>
-   <ol class="story5">${[["합류","선배 폴더를 세 가지로 정리한 그래프를 비교합니다."],["발표 준비","위키 용도를 정하고 바뀐 그래프를 봅니다."],["인수인계 부탁","늘어난 폴더로 인수인계용 위키를 만듭니다."],["인수인계 점검","후배에게 필요한 것이 보이는지 확인하고 고칩니다."],["넘겨주기","다시 만든 위키를 후배 입장에서 써 봅니다."]].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join("")}</ol>
-   <p class="hint">폴더에 얽힌 사정은 선배 메시지로 알려 드립니다.</p>`},
-  {el:null,k:"연습",title:"먼저 화면을 익힙니다",btn:"화면 둘러보기",text:`<p class="big">연습 폴더에서 점, 선, 그룹을 눌러 보고 선 하나를 고쳐 봅니다.</p><p class="hint">연습 폴더: ${esc(P.intro.who)}</p>`},
-  {el:".taskpane",side:"right",k:"화면 안내",title:"왼쪽: 안내",text:"맨 위에 할 일이 나오고 그 아래에 그룹 목록과 파일 목록이 있습니다. ‹ 단추로 이 칸을 접을 수 있습니다."},
-  {el:"#graphwrap",side:"inside",k:"화면 안내",title:"가운데: 그래프",text:"휠로 확대하고 끌어서 옮깁니다. [전체 보기]를 누르면 처음 크기로 돌아옵니다."},
-  {el:".inspector",side:"left",k:"화면 안내",title:"오른쪽: 내용과 버튼",text:"누른 파일이나 연결의 내용과 고치는 버튼이 여기에 나옵니다. 질문도 이 칸에 나옵니다. 다음 단계로 가는 버튼은 늘 오른쪽 아래에 있습니다.",btn:"시작하기"}
+  {el:null,wide:true,tall:true,k:"연습",title:"폴더를 그래프로 봅니다",btn:"화면 둘러보기",text:`<p class="big">이 스터디에서는 폴더 속 파일 사이의 관계를 그래프로 그린 화면을 씁니다.</p>${conceptHtml()}
+   <p class="hint">먼저 연습 폴더(${esc(P.intro.who)})에서 화면 쓰는 법을 익힙니다.</p>`},
+  {el:".tut,#guide",side:"right",k:"화면 안내 1/3",title:"왼쪽 위: 안내 상자",text:"지금 할 일이 여기에 하나씩 나옵니다. 해내면 체크되고 다음 할 일로 넘어가며, ‹ ›로 지난 안내를 다시 볼 수 있습니다. 어디를 눌러야 할지 모르겠으면 이 상자를 확인하면 됩니다. 아래쪽에는 그룹 목록과 파일 목록이 있습니다."},
+  {el:"#graphwrap",side:"inside",k:"화면 안내 2/3",title:"가운데: 그래프",text:"점은 파일, 선은 파일 사이의 관계입니다. 휠로 확대하고 끌어서 옮깁니다. [전체 보기]를 누르면 처음 크기로 돌아옵니다."},
+  {el:".inspector",side:"left",k:"화면 안내 3/3",title:"오른쪽: 내용과 버튼",text:"누른 파일이나 선의 내용과 고치는 버튼이 여기에 나옵니다. 질문도 이 칸에 나옵니다. 다음 단계로 가는 버튼은 늘 오른쪽 아래에 있습니다.",btn:"연습 시작"}
  ],()=>{s.toured=true});
 }
 function pdone(k){if(!k||!PSTEPS.some(x=>x.k==k)||V.pdone.has(k))return;V.pdone.add(k);
- V.lastWhy=k=="fix"?"선이 굵어지고 오른쪽에 바뀐 내용이 나왔습니다. 본 과제에서는 비슷한 연결이 같이 바뀌기도 합니다.":PSTEPS.find(x=>x.k==k).why;log("pstep",k);pcard()}
+ V.lastWhy=k=="fix"?"선이 굵어졌고, 무엇이 바뀌었는지 오른쪽에 나왔습니다. 본 과제에서는 하나를 고치면 비슷한 연결이 같이 바뀌기도 합니다.":PSTEPS.find(x=>x.k==k).why;log("pstep",k);pcard()}
 function pcard(){
  const cur=PSTEPS.find(x=>!V.pdone.has(x.k));V.pulse.clear();if(cur&&cur.k=="fix")V.pulse.add(V.pt);restyle();const e=V.E[V.pt],nm=e?`${stem(e.source)} → ${stem(e.target)}`:"";
  const items=PSTEPS.map(x=>x.k=="fix"?[`깜빡이는 선(${esc(nm)})이 꼭 필요한 연결이라고 해 봅시다. 그 선을 누르세요.`,V.sel&&V.sel.k=="e"&&V.sel.id==V.pt?"오른쪽 [이 연결 고치기]에서 [중요한 연결로 표시]를 누르세요.":"",V.pdone.has("fix"),V.sel&&V.sel.k=="e"&&V.sel.id==V.pt?"#fxConfirm":null]:[...x.do,V.pdone.has(x.k)]);
- card("화면 익히기","",`<div class="sidebox">${todo([...items,["연습은 여기까지입니다.","오른쪽 아래 [합류하기]를 누르세요.",false,"#pnext"]])}</div>
-  <div class="sidebox whybox"><div class="sh">방금 본 것</div><p class="say ${V.lastWhy?"":"muted"}">${esc(V.lastWhy||"점이나 선을 누르면 여기에 짧은 설명이 나옵니다.")}</p></div>
+ card("화면 익히기","",`<div class="sidebox"><p class="tut"><b>튜토리얼</b>연습 폴더에서 화면 쓰는 법을 익힙니다. 아래 안내를 차례로 네 가지 해 보면 본 스터디로 넘어갑니다.</p>${todo([...items,["연습은 여기까지입니다.","오른쪽 아래 [합류하기]를 누르세요.",false,"#pnext"]])}</div>
+  <div class="sidebox whybox"><div class="sh">방금 본 것</div><p class="say ${V.lastWhy?"":"muted"}">${esc(V.lastWhy||"점이나 선을 누르면 여기에 짧은 설명이 붙습니다.")}</p></div>
   <div class="pinfoot"><button class="primary wide" id="pnext">합류하기</button></div>`,
   r=>{r.querySelector("#pnext").onclick=()=>{LOG.steps.practice.done=[...V.pdone];go(step+1)}});
 }
@@ -1695,13 +1789,17 @@ function findClose(ans,method){const F=V.find,f=F.f,r={id:f.id,method:method||"o
  log("find",[f.id,ans||"skip"]);V.find=null;V.fstart=null;const sf=$("secF");if(sf)sf.hidden=false;restyle();return r}
 /* the look-ups of a scene in the guide box: the answered ones (with their answers), the current question, or the
    result of the one just answered (fb: one line on how the answer showed) */
-function findGuide(list,recs,where,fb){
+function findGuide(list,recs,where,fb,lastBtn){
  const items=list.map((f,j)=>{const r=recs[j],tag=`<span class="fk">찾기 ${j+1} / ${list.length}${where?` · ${where(j)}`:""}</span>`;
-  if(fb!=null&&j==recs.length-1)return [`${tag}<b class="${r.ok?"okc":"noc"}">${r.ok?"맞았습니다.":r.skip?`정답은 ${esc(base(f.ok[0]))}입니다.`:`틀렸습니다. 정답은 ${esc(base(f.ok[0]))}입니다.`}</b> ${esc(fb)}`,
-   `[${j==list.length-1?"다음으로":"다음 문제"}]를 누르세요.`,false,"#fbnext"];
+  if(fb!=null&&j==recs.length-1)return [`${tag}<b class="${r.ok?"okc":"noc"}">${r.ok?"맞았습니다.":`정답은 ${esc(base(f.ok[0]))}입니다.`}</b> ${esc(fb)}`,
+   `[${j==list.length-1?lastBtn||"다음으로":"다음 문제"}]를 누르세요.`,false,"#fbnext"];
   if(r)return [`${tag}${esc(f.q)} 정답은 ${esc(base(f.ok[0]))}였습니다.`,"",true];
-  return [`${tag}${esc(f.q)}`,`답이라고 생각하는 파일을 누르고 [이 파일로]를 누르세요.`,false,null]});
- return `<div class="sidebox">${todo(items)}</div>${fb==null?`<div class="sidebox tight"><button class="sm ghost" id="toStart">${esc(base(list[recs.length].start))} 다시 보기</button></div>`:""}`}
+  return [`${tag}${esc(f.q)}`,`답이라고 생각하는 파일을 고른 뒤 [이 파일로]를 누르세요.`,false,null]});
+ const last=fb!=null&&list[recs.length-1];
+ return `<div class="sidebox">${todo(items)}</div>${fb==null?`<div class="sidebox tight"><button class="sm ghost" id="toStart">${esc(base(list[recs.length].start))} 다시 보기</button></div>`:`<div class="sidebox tight"><button class="sm ghost" id="seeAns" data-a="${esc(last.start)}" data-b="${esc(last.ok[0])}">${esc(base(last.start))}와 정답 파일 보기</button></div>`}`}
+/* after an answer: the start file and the right answer, with the link between them if this organisation has one */
+document.addEventListener("click",e=>{const b=e.target.closest("#seeAns");if(!b||!V)return;const a=b.dataset.a,c=b.dataset.b;if(!V.node[a]||!V.node[c])return;log("see_answer",c);
+ const k=ekey(a,c),e2=V.E[k]&&shown(V.E[k])?k:null;if(e2)openEdge(e2);else openFile(c);stick({hn:new Set([a,c]),he:new Set(e2?[e2]:[])});focusOn([a,c])});
 function findFoot(sel){return `<div class="pinfoot"><div class="findsel">${sel?`고른 파일: <b>${esc(base(sel))}</b>`:`<span class="hint">아직 고른 파일이 없습니다</span>`}</div>
  <div class="actions"><button class="ghost" id="fskip">잘 모르겠음</button><button class="primary" id="fgo" style="margin-left:auto" ${sel?"":"disabled"}>이 파일로</button></div></div>`}
 function findHome(){const F=V.find;if(!F)return null;return `<div class="empty-state"><h2>${esc(base(F.f.start))}</h2><p>${esc(F.f.q)}</p><button class="sm" id="toStart">${esc(base(F.f.start))} 다시 보기</button></div>`}
@@ -1721,32 +1819,32 @@ const T1DESC={
 function s1(){
  const P=D.projects[D.main],order=LOG.order.t1,s=S();
  ["dwell","visits","pick"].forEach(k=>s[k]=s[k]||{});s.finds=s.finds||[];order.forEach(m=>{s.dwell[m]=s.dwell[m]||0;s.visits[m]=s.visits[m]||0});
- workspace({proj:D.main,files:D.states.s1,crumb:"세 정리 비교",three:true,home:()=>V.find?findHome():null,
+ workspace({proj:D.main,files:D.states.s1,crumb:"세 정리 비교",home:()=>V.find?findHome():null,
   onOpen:k=>{if(V.phase=="find"){if(k=="edge")V.find.edges++;s1card()}},
   tools:`<div class="tabsbox"><span class="fchip" title="${esc(P.intro.who)}">${esc(P.name)}</span><div class="ttabs big" id="ttabs"><button data-m="all">한눈에</button>${order.map((m,i)=>`<button data-m="${m}">정리 ${LBL[i]}</button>`).join("")}</div></div>`,
   bindTools:()=>document.querySelectorAll("#ttabs button").forEach(b=>b.onclick=()=>{
    if(V.phase=="find"&&b.dataset.m!=V.tab){const g=$("guide");if(g){g.classList.remove("fresh");void g.offsetWidth;g.classList.add("fresh")}log("tab_locked",b.dataset.m);return}
-   if(b.dataset.m=="all")overview(true);else tab(b.dataset.m)})});
+   if(b.dataset.m=="all"){overview(true);s1card()}else tab(b.dataset.m)})});
  V.roomy=true;loadThumbs();V.cache={};V.phase=s.phase=="rate"?"rate":s.finds.length?"find":"visit";const v0=s.visits[order[0]];tab(V.phase=="find"?order[Math.min(s.finds.length,2)]:order[0]);if(V.phase=="visit")s.visits[order[0]]=v0;
  if(V.phase=="visit"){overview(true);s1card();setTimeout(()=>prerender([...order]),300)}
  TIMER=setInterval(()=>{if(document.hidden||TOUR||!V||!V.tab||V.ov)return;s.dwell[V.tab]++},1000);
  if(V.phase=="find")s1find();
  if(!s.toured)tour([
-  {el:null,xwide:true,k:"합류",title:"선배의 폴더를 받았습니다",btn:"다음",text:`${msgHtml("폴더 공유했어. 내가 하던 LeafProto 프로젝트야. 시간 될 때 한번 훑어봐.")}
-   <div class="lead3"><p>선배가 연구실 공유 폴더를 넘겨줬습니다. 잎 사진 몇 장으로 식물 병을 가려내는 모델을 만드는 프로젝트이고 지금은 방법 설계와 첫 실험 결과까지 들어 있습니다.</p>
+  {el:null,xwide:true,cls:"same",k:"합류",title:"선배의 폴더를 받았습니다",btn:"다음",text:`${msgHtml("폴더 공유했어. 내가 하던 LeafProto 프로젝트야. 시간 될 때 한번 훑어봐.")}
+   <div class="lead3"><p>연구실에 새로 들어와 이 선배의 프로젝트를 같이 하게 됐다고 생각해 주세요. 앞으로 선배의 부탁을 처리하는 동안 폴더에 파일이 조금씩 늘어납니다.</p><p>선배가 연구실 공유 폴더를 넘겨줬습니다. 잎 사진 몇 장으로 식물 병을 가려내는 모델을 만드는 프로젝트이고 지금은 방법 설계와 첫 실험 결과까지 들어 있습니다.</p>
 </div>
-   <div class="fbox fold1"><span class="fchip">${esc(P.name)}</span><p>${esc(P.intro.who)}</p>${flowHtml(P)}<div class="dchips">${P.intro.dirs.map(([d])=>`<span>${esc(d)}</span>`).join("")}</div></div>`},
-  {el:null,xwide:true,k:"합류",title:"같은 폴더를 세 가지로 정리했습니다",btn:"다음",text:`<p class="big">파일 ${D.states.s1.length}개를 세 가지 방식으로 그린 그래프입니다. 파일은 같고 선을 잇는 기준과 묶는 기준이 다릅니다.</p>
+   <div class="fbox fold1"><span class="fchip">${esc(P.name)}</span>${flowHtml(P)}<div class="dchips">${P.intro.dirs.map(([d])=>`<span>${esc(d)}</span>`).join("")}</div></div>`},
+  {el:null,xwide:true,cls:"same",k:"합류",title:"같은 폴더를 세 가지로 정리했습니다",btn:"다음",text:`<p class="big">파일 ${D.states.s1.length}개를 세 가지 방식으로 그린 그래프입니다. 파일은 같고 선을 잇는 기준과 묶는 기준이 다릅니다.</p>
    <div class="fan"><span class="fchip">${esc(P.name)}</span><svg class="fanl" viewBox="0 0 600 34" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0 V12 M300 12 H100 V34 M300 12 V34 M300 12 H500 V34" stroke="#6b6680" stroke-width="2" fill="none"/></svg>
    <div class="k3">${order.map((m,i)=>`<div><b>정리 ${LBL[i]}</b>${thumbImg(m)}<span>${esc(T1DESC[m][0])}</span></div>`).join("")}</div></div>
    <p>세 정리를 둘러본 뒤 정리마다 한 문제씩 파일을 찾고 질문에 답합니다.</p>
    <p class="hint">어느 정리가 어느 도구인지는 질문에 답한 뒤에 알려 드립니다.</p>`},
-  {el:"#ttabs",side:"bottom",k:"합류",title:"한눈에 보기와 정리 A, B, C",text:"[한눈에]는 세 정리를 나란히 보여 줍니다. 정리 A, B, C를 누르면 크게 열립니다.",btn:"시작하기"}
+  {el:"#ttabs",k:"합류",title:"한눈에 보기와 정리 A, B, C",text:"[한눈에]는 세 정리를 나란히 보여 줍니다. 정리 A, B, C를 누르면 크게 열립니다.",btn:"시작하기"}
  ],()=>{s.toured=true;paintThumbs()});
  setTimeout(paintThumbs,50);
 }
 /* the overview: the three pictures side by side over the graph area */
-function overview(on){V.ov=on;let o=$("ov3");
+function overview(on){V.ov=on;let o=$("ov3");const sg=$("secG");if(sg)sg.hidden=!!on;
  if(on&&V.thumbStale&&!V.pre){V.thumbStale=false;V.shots={};V.cache={};setTimeout(()=>prerender([...LOG.order.t1]),100)}
  if(!on){if(o)o.remove();document.querySelectorAll("#ttabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==V.tab));return}
  if(!o){o=document.createElement("div");o.id="ov3";o.className="ov3";$("graphwrap").appendChild(o)}log("tab","all");
@@ -1766,7 +1864,7 @@ function tab(m){
  const c=V.cache[m];if(c){V.lw=c.lw;draw({pos:c.pos,fixed:true});setTimeout(after,60)}else{V.lw=null;draw({then:()=>{setTimeout(()=>t1shot(m),350);setTimeout(after,420)}})}
  document.querySelectorAll("#ttabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==m));
  const d=T1DESC[m];$("gcap").textContent=`정리 ${LBL[LOG.order.t1.indexOf(m)]}`;
- $("gdesc").innerHTML=`<div><b>선</b><span>${d[0]}</span></div><div><b>점 색</b><span>${d[1]}</span></div><div><b>선을 누르면</b><span>${d[2]}이 나옵니다.</span></div>${m=="ours"?`<div><b>점 크기</b><span>다른 파일이 많이 기대는 파일일수록 큽니다.</span></div>`:""}`;$("gdesc").hidden=false;
+ $("gdesc").hidden=true;
  $("gleg").innerHTML=`<span><i style="border-color:${C.hi}"></i>연결</span><span><i style="border-color:${C.mid};border-top-style:dashed"></i>추론한 연결</span><span>→ 관계 방향</span>`;
  const b3=$("z3d");if(b3)b3.hidden=m!="ours";if(!keep)home();s1card();
 }
@@ -1783,11 +1881,13 @@ function s1find(){const s=S(),o=LOG.order.t1,i=s.finds.length;if(i>=D.finds.leng
 function howLine(m,f){const g=D.projects[D.main].graphs[m],e=g.edges.find(e=>ekey(e.source,e.target)==ekey(f.start,f.ok[0])&&VIS.has(e.status)),a=base(f.start),b=base(f.ok[0]);
  if(!e)return `이 정리에는 ${a}와 ${b}를 바로 잇는 선이 없었습니다.`;
  return m=="similar"?`이 정리에서는 ${a}와 ${b}가 내용이 비슷하다는 선으로 이어져 있었습니다.`:`이 정리에서는 ${a}와 ${b}가 ‘${REL[e.relation]||e.relation}’ 선으로 바로 이어져 있었습니다.`}
+/* what the open organisation draws, in the left column (in the graph it took the room the graph needs on a laptop) */
+function descBox(m){if(!m||V.ov)return "";const d=T1DESC[m];return `<div class="sidebox"><div class="sh">정리 ${LBL[LOG.order.t1.indexOf(m)]}는 이렇게 그렸습니다</div><dl class="gd2"><dt>선</dt><dd>${d[0]}</dd><dt>점 색</dt><dd>${d[1]}</dd><dt>선을 누르면</dt><dd>${d[2]}이 나옵니다.</dd>${m=="ours"?`<dt>점 크기</dt><dd>다른 파일이 많이 기대는 파일일수록 큽니다.</dd>`:""}</dl></div>`}
 function s1card(){
  const s=S(),o=LOG.order.t1;persist();const tt=$("ttabs");if(tt)tt.classList.toggle("locked",V.phase=="find");
  if(V.phase=="visit"){qclose();
   const seen=o.filter(x=>s.visits[x]).length,all3=seen==o.length;
-  card("세 정리 둘러보기","",`<div class="sidebox">${todo([[`세 정리를 하나씩 열어 보며 서로 어떻게 다른지 비교해 보세요.`,all3?"다 비교하셨으면 [찾아보기]를 누르세요.":"",false,null]])}</div>
+  card("세 정리 둘러보기","",`<div class="sidebox">${todo([[`세 정리를 하나씩 열어 보며 서로 어떻게 다른지 비교해 보세요.`,all3?"다 비교하셨으면 [찾아보기]를 누르세요.":"",false,null]])}</div>${descBox(V.tab)}
    <div class="pinfoot"><p class="hint" id="t1warn"></p><button class="${all3?"primary ":""}wide" id="vnext">찾아보기</button></div>`,
    r=>{r.querySelector("#vnext").onclick=()=>{const miss=o.filter(x=>!s.visits[x]);
     if(miss.length){$("t1warn").textContent=miss.length==o.length?"세 정리를 열어 본 뒤에 넘어갈 수 있습니다.":`정리 ${miss.map(x=>LBL[o.indexOf(x)]).join(", ")}도 열어 본 뒤에 넘어갈 수 있습니다.`;log("visit_block",miss.join(","));return}
@@ -1796,7 +1896,7 @@ function s1card(){
      <p>질문은 왼쪽 안내 상자에 나옵니다. 질문에 나온 파일과 이어진 파일이 밝게 보이고, 선을 누르면 두 파일의 관계가 나옵니다.</p>
      <p class="hint">찾는 동안에는 그 정리만 볼 수 있습니다. 모르겠으면 [잘 모르겠음]을 누르세요.</p></div>${findAnim()}</div>`,"시작하기",()=>{V.tab=null;s1find()})}});return}
  if(V.phase=="find"){const i=s.finds.length,f=D.finds[i],sel=findSel();
-  card(`찾아보기 (${i+1}/${D.finds.length})`,"",findGuide(D.finds,s.finds,j=>`정리 ${LBL[j]}`)+findFoot(sel),
+  card(`찾아보기 (${i+1}/${D.finds.length})`,"",findGuide(D.finds,s.finds,j=>`정리 ${LBL[j]}`)+descBox(V.tab)+findFoot(sel),
    r=>{r.querySelector("#fskip").onclick=()=>s1answer(null);r.querySelector("#fgo").onclick=()=>sel&&s1answer(sel)});return}
  if(V.phase=="fb"){const i=s.finds.length,rec=s.finds[i-1],f=D.finds[i-1],last=i>=D.finds.length;
   card(`찾아보기 (${i}/${D.finds.length})`,"",findGuide(D.finds,s.finds,j=>`정리 ${LBL[j]}`,howLine(rec.method,f))+`<div class="pinfoot"><button class="primary wide" id="fbnext">${last?"다음으로":"다음 문제"}</button></div>`,
@@ -1805,7 +1905,7 @@ function s1card(){
  card("세 정리 비교","",`<div class="sidebox">${todo([["오른쪽 질문에 답하세요. 아래에서 정리를 다시 열어 볼 수 있습니다.","다 답하셨으면 [제출]을 누르세요.",false,"#tQ"]])}</div>
   <div class="sidebox"><div class="sh">정리 다시 보기</div><div class="bigtabs">${o.map((m,i)=>`<button data-m="${m}" class="${m==V.tab?"on":""}">정리 ${LBL[i]}</button>`).join("")}</div></div>`,
   r=>{r.querySelectorAll(".bigtabs button").forEach(b=>b.onclick=()=>{tab(b.dataset.m);s1card()})});
- const opts=[...o.map((m,i)=>[m,`정리 ${LBL[i]}`]),["same","비슷하다"]];
+ const opts=[...o.map((m,i)=>[m,`정리 ${LBL[i]}`]),["same","셋 다 비슷함"]];
  qsheet("s1rate",`<div class="qintro">문항마다 하나씩 골라 주세요.</div>
   ${T1R.map(([k,q],n)=>`<div class="qblk"><div class="qh">${n+1}. ${esc(q)}</div><div class="pickm four">${opts.map(([v,l])=>`<label><input type="radio" name="p_${k}" value="${v}" ${s.pick[k]==v?"checked":""}>${l}</label>`).join("")}</div></div>`).join("")}
   <div class="qblk"><div class="qh">4. 처음 받은 폴더를 파악할 때 하나만 쓸 수 있다면?</div><div class="pickm three">${o.map((m,i)=>`<label><input type="radio" name="best" value="${m}" ${a.best==m?"checked":""}>정리 ${LBL[i]}</label>`).join("")}</div></div>
@@ -1825,7 +1925,7 @@ function s1answer(ans){const s=S(),o=LOG.order.t1,i=s.finds.length,f=D.finds[i];
 
 /* ---------- the PR 9 setup: a purpose, then three file pairs (projectwiki/srcs/setup_form.html) ----------
    The answers are given with a note from the senior; the participant clicks each one in. */
-const PAIRC=[["edge_confirm","함께 보고 싶어요"],["edge_irrelevant","이번 목적에는 필요 없어요"],["skip","판단하기 어려워요"]],PAIRN=Object.fromEntries(PAIRC);
+const PAIRC=[["edge_confirm","함께 보고 싶어요"],["edge_irrelevant","이번 용도에는 필요 없어요"],["skip","판단하기 어려워요"]],PAIRN=Object.fromEntries(PAIRC);
 function setupSheet(it,store,done,self){
  const A=store.ans||(store.ans=it.pairs.map(()=>({c:""})));const all=()=>A.every(a=>a.c);
  const nm=p=>{const n=V.node[p]||{};return `<span class="pn" data-pf="${esc(p)}" title="${esc(n.summary||p)}">${esc(base(p))}</span>`};
@@ -1834,7 +1934,7 @@ function setupSheet(it,store,done,self){
    <div class="sfield"><div class="sfv"><span>용도</span><b>${esc(it.chip)}</b></div><div class="sfv area">${esc(it.purpose)}</div></div>
    <div class="sfh"><span class="sn">2</span><b>어떤 자료를 함께 볼까요?</b><span class="stag mine">직접 답하기</span></div>
    <p class="hint">${self?"선배 메모가 없습니다. 위 용도를 생각해서 답하세요. 정해진 답은 없습니다.":"선배 메모를 보고 답하세요."} ProjectWiki는 이 세 쌍의 답을 비슷한 연결에도 적용합니다.</p>
-    ${it.pairs.map((p,i)=>{const a=A[i];return `<div class="pairq ${a.c?"done":""}"><div class="pq">${i+1}. ${esc(p.q)}</div><div class="pnames">${nm(p.files[0])}<em>—</em>${nm(p.files[1])}</div>
+    ${it.pairs.map((p,i)=>{const a=A[i];return `<div class="pairq ${a.c?"done":""}"><div class="pq">${i+1}. ${esc(p.q)}</div><div class="pnames">${nm(p.files[0])}<em>↔</em>${nm(p.files[1])}</div>
      ${self?`<div class="psum">${p.files.map(f=>`<div><b>${esc(base(f))}</b>${esc(((V.node[f]||{}).summary||"").slice(0,90))}</div>`).join("")}</div>`:`<div class="memo"><b>선배 메모</b>${esc(p.memo)}</div>`}
      <div class="pchoice">${PAIRC.map(([v,l])=>`<label class="${a.c==v?"on":""}"><input type="radio" name="pc${i}" value="${v}" ${a.c==v?"checked":""}>${l}</label>`).join("")}</div></div>`}).join("")}</div>`,
    `<div class="actions"><span class="hint">${A.filter(a=>a.c).length} / ${A.length}</span><button class="primary" id="sGo" style="margin-left:auto" ${all()?"":"disabled"}>그래프 만들기</button></div>`,
@@ -1866,18 +1966,19 @@ const handG=()=>withEvents(D.check.graph,(LOG.steps.s3||{}).pairEv);
 function intentReport(base0,g,evs,it,st){const A={};base0.edges.forEach(e=>A[e.id]=e);const mine=new Set((evs||[]).map(e=>ekey(e.source,e.target))),why=it[st].why||{};
  const row=(e,o,reason,action)=>({files:[e.source,e.target],before:st0(o),after:st0(e),reason,action});
  const st0=e=>e?{visible:VIS.has(e.status),status:e.status,relation:e.relation,score:+(+e.score).toFixed(4)}:null;
- const direct=(evs||[]).map(ev=>{const e=g.edges.find(x=>x.id==ekey(ev.source,ev.target));return e?row(e,A[e.id],"",ev.type=="edge_confirm"?"함께 보고 싶어요":"이번 목적에는 필요 없어요"):null}).filter(Boolean);
+ const direct=(evs||[]).map(ev=>{const e=g.edges.find(x=>x.id==ekey(ev.source,ev.target));return e?row(e,A[e.id],"",ev.type=="edge_confirm"?"함께 보고 싶어요":"이번 용도에는 필요 없어요"):null}).filter(Boolean);
  const up=[],down=[];g.edges.forEach(e=>{if(mine.has(e.id))return;const o=A[e.id];if(!o)return;const t=tier(+e.score)-tier(+o.score);
-  if(t>0)up.push(row(e,o,why[e.id]||`${it.chip}에 필요해서 굵게 했습니다.`));
-  else if(t<0)down.push(row(e,o,`${it.chip}에는 덜 필요해서 흐리게 했습니다.`))});
- return {direct,automatic:[...up,...down],up:up.length,down:down.length}}
+  if(t>0)up.push(row(e,o,why[e.id]||`‘${it.chip}’ 용도에 필요한 연결이라 굵게 했습니다.`));
+  else if(t<0)down.push(row(e,o,`‘${it.chip}’ 용도에는 덜 필요해서 흐리게 했습니다.`))});
+ const gn=x=>{const m={};x.nodes.forEach(n=>{const gr=x.groups.find(q=>q.id==n.group);m[n.id]=gr?gr.name:""});return m},ga=gn(base0),gb=gn(g);
+ return {direct,automatic:[...up,...down],up:up.length,down:down.length,regroup:Object.keys(gb).some(k=>k in ga&&ga[k]!=gb[k])}}
 function marksOf(rep){const d={},dir={};rep.direct.forEach(r=>{const k=ekey(...r.files);d[k]="direct";dir[k]=r.after&&r.after.visible?"up":"down"});
  rep.automatic.forEach(r=>{const k=ekey(...r.files);d[k]="auto";dir[k]=!r.after.visible||r.after.score<r.before.score?"down":"up"});return {d,dir}}
-function intentMade(base0,g,evs,it,st,key){const rep=intentReport(base0,g,evs,it,st),mk=marksOf(rep);V.lvl=true;V.hideFaint=true;V.diffDir=mk.dir;V.lowered=lowerOf(diffOf(base0,g));
+function intentMade(base0,g,evs,it,st,key){const rep=intentReport(base0,g,evs,it,st),mk=marksOf(rep);V.lvl=true;V.hideFaint=true;V.baseDiff=diffOf(base0,g);V.diffDir=mk.dir;V.lowered=lowerOf(diffOf(base0,g));
  morph(clone(g),{key,diff:{},prio:new Set(),then:()=>{V.madeRep=rep;showMade(rep,it);showChanged(rep);V.o.onMade&&V.o.onMade()}});
  $("gleg").innerHTML=LEG_MADE();capIntent(it.label)}
 function showMade(rep,it){showReport(rep,null,{title:"용도에 맞춰 그래프를 다시 그렸습니다",dlabel:"내가 답한 파일 쌍",fold:5,
- lead:`답한 세 쌍을 기준으로 연결 ${rep.up+rep.down}개를 더 바꿨습니다(굵게 ${rep.up}개, 흐리게 ${rep.down}개). 흐리게 한 연결은 그래프에 가는 점선으로 남아 있습니다.`})}
+ lead:`답한 세 쌍을 기준으로 다른 연결 ${rep.up+rep.down}개도 바꿨습니다. 굵게 ${rep.up}개, 흐리게 ${rep.down}개입니다.${rep.regroup?" 그룹도 이 용도에 맞게 다시 나눴습니다.":""} 흐려진 연결은 그래프에서 숨겨 두었습니다. 파일을 누르면 그 파일에 이어진 것만 점선으로 보이고, 전부 보려면 그래프 오른쪽 위 [흐린 선 보기]를 누르세요.`})}
 document.addEventListener("click",e=>{if(e.target.closest("#seeMade")&&V&&V.madeRep){log("see_made",1);showMade(V.madeRep,FLOW[step].id=="s2"?D.intents.talk:D.intents.handover)}});
 
 /* ---------- scene 2: the talk. Setup, what changed, two look-ups for the slides ---------- */
@@ -1886,17 +1987,17 @@ function s2(){
  workspace({proj:D.main,files:D.states.s1,crumb:"발표 준비",three:true,faint:true,disagree:true,home:s2home});
  setGraph(clone(D.projects[D.main].graphs.ours));V.lvl=true;V.phase=s.phase||"setup";V.dis=new Set(s.disagree||[]);
  if(V.phase=="setup"){draw();$("gleg").innerHTML=LEG_BASE();$("gcap").innerHTML=`<span class="ik base">용도 없음</span>합류 때 본 ProjectWiki 그래프`}
- else{const g=talkG("s1"),rep=intentReport(D.projects[D.main].graphs.ours,g,s.pairEv,it,"s1");setGraph(g);V.hideFaint=true;V.madeRep=rep;V.lowered=lowerOf(diffOf(D.projects[D.main].graphs.ours,g));draw();$("gleg").innerHTML=LEG_MADE();capIntent(it.label)}
+ else{const g=talkG("s1"),rep=intentReport(D.projects[D.main].graphs.ours,g,s.pairEv,it,"s1");setGraph(g);V.hideFaint=true;V.madeRep=rep;V.lowered=lowerOf(diffOf(D.projects[D.main].graphs.ours,g));V.baseDiff=diffOf(D.projects[D.main].graphs.ours,g);V.diff={...V.baseDiff};draw();$("gleg").innerHTML=LEG_MADE();capIntent(it.label)}
  home();s2card();
  if(!s.toured)tour([{el:null,xwide:true,k:"발표 준비",title:"랩미팅 발표를 같이 준비합니다",btn:"시작하기",text:`${msgHtml("다음 주 랩미팅에서 메인 결과 발표 좀 같이 준비해 줄래? 발표에 넣을 그림이랑 표가 어디서 나왔는지만 정리해 주면 돼.")}
-  <div class="lead3"><p>발표 준비는 정리 ${LBL[LOG.order.t1.indexOf("ours")]}를 만든 ProjectWiki로 합니다. ProjectWiki에 위키를 어디에 쓸지 알려 주면 그 용도에 맞게 그래프를 다시 그립니다.</p>
-  <p>용도는 선배 부탁대로 적어 두었습니다. 파일 쌍 세 개에만 답하면 ProjectWiki가 비슷한 연결에도 같은 기준을 적용합니다.</p></div>`}],()=>{s.toured=true});
+  <div class="lead3"><p>여기부터는 정리 ${LBL[LOG.order.t1.indexOf("ours")]}를 만든 ProjectWiki를 씁니다. ProjectWiki가 폴더를 읽고 만든 그래프와 파일 설명을 묶어서 ‘위키’라고 부릅니다.</p>
+  <p>위키를 어디에 쓸지 알려 주면 ProjectWiki가 그 용도에 맞게 그래프를 다시 그립니다. 용도는 선배 부탁대로 적어 두었고, 직접 답할 것은 파일 쌍 세 개뿐입니다. 비슷한 연결에는 같은 기준이 알아서 적용됩니다.</p></div>`}],()=>{s.toured=true});
  if(V.phase=="setup")setTimeout(()=>{if(V&&FLOW[step].id=="s2"&&V.phase=="setup")setupSheet(it,s.setup||(s.setup={}),evs=>{s.pairEv=evs;V.phase="look";s.phase="look";intentMade(D.projects[D.main].graphs.ours,talkG("s1"),evs,it,"s1","talk1");s2card()})},50);
 }
 function s2home(){if(V.phase=="setup")return null;return `<div class="empty-state"><h2>발표 준비용 그래프</h2><p>발표 준비에 필요한 연결은 굵게, 덜 필요한 연결은 흐리게 바뀌었습니다.</p><button class="sm" id="seeMade">무엇이 바뀌었는지 다시 보기</button></div>`}
 function s2card(){const s=S();persist();
- if(V.phase=="setup"){card("발표 준비","",`<div class="sidebox">${todo([["오른쪽 위키 설정에서 파일 쌍 세 개에 선배 메모를 보고 답하세요. 용도는 적어 두었습니다.","다 답하셨으면 [그래프 만들기]를 누르세요.",false,"#tQ"]])}</div>`);return}
- card("발표 준비","",`<div class="sidebox">${todo([["오른쪽에 ProjectWiki가 같이 바꾼 연결이 있습니다. 줄을 누르면 바꾼 이유가 나오고, 발표 준비에 맞지 않는 것은 [동의하지 않음]에 체크할 수 있습니다.","[다음으로]를 누르면 다음 부탁으로 넘어갑니다.",false,null]])}</div>
+ if(V.phase=="setup"){card("발표 준비","",`<div class="sidebox">${todo([["오른쪽 위키 설정에서 선배 메모를 보고 파일 쌍 세 개에 답하세요.","다 답하셨으면 [그래프 만들기]를 누르세요.",false,"#tQ"]])}</div>`);return}
+ card("발표 준비","",`<div class="sidebox">${todo([["오른쪽에 ProjectWiki가 같이 바꾼 연결이 나와 있습니다. 줄을 누르면 이유가 나옵니다. 발표 준비와 맞지 않아 보이는 것은 [동의하지 않음]에 체크해 주세요.","다 보셨으면 [다음으로]를 누르세요.",false,null]])}</div>
   <div class="pinfoot"><button class="primary wide" id="s2next">다음으로</button></div>`,r=>{r.querySelector("#s2next").onclick=()=>{s.disagree=[...(V.dis||[])];persist();go(step+1)}})}
 
 /* ---------- scene 3: files arrive, a second purpose, three views side by side ---------- */
@@ -1911,18 +2012,18 @@ function s3(){
   bindTools:()=>document.querySelectorAll("#ba button").forEach(b=>b.onclick=()=>s3view(b.dataset.v))});
  V.phase=s.phase=="find"?"new":s.phase||"new";V.lvl=true;V.hideFaint=true;if(V.phase=="new")V.newf=new Set(D.final.added2);
  if(["new","setup"].includes(V.phase)){setGraph(talkG("s2"));draw();capIntent(T.label);$("gleg").innerHTML=V.phase=="new"?`<span>파란 테두리: 새 파일</span>`:LEG_CMP();if(V.phase=="setup")setTimeout(s3setup,50)}
- else{V.view="hand";setGraph(handG());V.lowered=lowerOf(diffOf(D.intents.ours_s2,handG()));draw({then:()=>{V.lay={hand:net.getPositions()}}});capIntent(H.label);$("ba").hidden=false;s3tabs();$("gleg").innerHTML=LEG_CMP()}
+ else{V.view="hand";setGraph(handG());V.lowered=lowerOf(diffOf(D.intents.ours_s2,handG()));V.baseDiff=diffOf(D.intents.ours_s2,handG());V.diff={...V.baseDiff};draw({then:()=>{V.lay={hand:net.getPositions()}}});capIntent(H.label);$("ba").hidden=false;s3tabs();$("gleg").innerHTML=LEG_CMP()}
  home();s3card();
  if(!s.toured)tour([{el:null,xwide:true,k:"인수인계 부탁",title:"폴더에 파일이 늘었습니다",btn:"확인하기",text:`${msgHtml("발표 잘 끝났어, 고마워. ablation 결과랑 논문 v2 올려 뒀어. 그리고 다음 학기에 새로 오는 후배가 이 코드로 실험을 이어 가기로 했어. 후배가 보고 따라 할 수 있게 위키 정리 좀 부탁해.")}
-  <div class="newfiles"><b>새로 들어온 파일 3개</b>${D.final.added2.map(p=>`<span>${esc(base(p))}</span>`).join("")}<p class="hint">talk_outline.md는 앞에서 찾은 자료로 만든 발표 개요입니다.</p></div>
+  <div class="newfiles"><b>새로 들어온 파일 3개</b>${D.final.added2.map(p=>`<span>${esc(base(p))}</span>`).join("")}<p class="hint">talk_outline.md는 발표 준비 때 만든 발표 개요입니다.</p></div>
   <div class="lead3"><p>ProjectWiki가 새 파일까지 읽고 발표용 위키를 다시 만들었습니다. 새 파일은 파란 테두리로 보입니다.</p>
   <p>새 파일을 둘러본 뒤 같은 폴더로 인수인계용 위키를 만듭니다.</p></div>`}],()=>{s.toured=true});
 }
-function s3home(){if(V.phase=="made"||V.phase=="compare")return `<div class="empty-state"><h2>세 그래프 비교</h2><p>위쪽 탭으로 용도 없이 만든 그래프, 발표용, 인수인계용을 오갈 수 있습니다. 초록색 선은 용도 없이 만든 그래프보다 굵어진 연결이고, 점선은 흐려진 연결입니다.</p><button class="sm" id="seeMade">인수인계용에서 바뀐 것 다시 보기</button></div>`;return null}
+function s3home(){if(V.phase=="made"||V.phase=="compare")return `<div class="empty-state"><h2>세 그래프 비교</h2><p>위쪽 탭으로 세 그래프(용도 없음, 발표용, 인수인계용)를 오갑니다. 초록 선은 용도 없음보다 굵어진 연결입니다. 흐려진 연결은 숨겨 두었고, 파일을 누르면 점선으로 보입니다.</p><button class="sm" id="seeMade">인수인계용에서 바뀐 것 다시 보기</button></div>`;return null}
 function s3tabs(){const s=S(),all=S3V.every(([v])=>(s.views||{})[v]||V.view==v);document.querySelectorAll("#ba button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==V.view));const ba=$("ba");if(ba)ba.classList.toggle("seen",all)}
 function s3view(v){if(V.view==v)return;V.view=v;log("view",v);const s=S();(s.views=s.views||{})[v]=(s.views[v]||0)+1;s3tabs();
  const base0=D.intents.ours_s2;V.diffDir={};
- V.lowered=v=="base"?new Set():lowerOf(diffOf(base0,v=="talk"?talkG("s2"):handG()));
+ V.lowered=v=="base"?new Set():lowerOf(diffOf(base0,v=="talk"?talkG("s2"):handG()));V.baseDiff=v=="base"?{}:diffOf(base0,v=="talk"?talkG("s2"):handG());
  if(v=="base"){V.lvl=true;morph(clone(base0),{key:"base",prio:new Set(),then:()=>{if(!V.sel)home()}});$("gleg").innerHTML=LEG_BASE();$("gcap").innerHTML=`<span class="ik base">용도 없음</span>새 파일까지 읽은 ProjectWiki 그래프`}
  else{const it=v=="talk"?D.intents.talk:D.intents.handover,g=v=="talk"?talkG("s2"):handG();V.lvl=true;morph(clone(g),{key:v,diff:diffOf(base0,g),prio:new Set(),then:()=>{if(!V.sel)home()}});$("gleg").innerHTML=LEG_CMP();capIntent(it.label)}
  if(V.phase=="compare")s3card()}
@@ -1930,8 +2031,8 @@ function s3card(){const s=S(),Q=s.q;persist();
  if(V.phase=="new"){card("인수인계 부탁","",`<div class="sidebox">${todo([["파란 테두리가 새 파일입니다. 어디에 붙었는지 둘러보세요.","둘러보셨으면 [인수인계용 위키 만들기]를 누르세요.",false,"#nnext"]])}</div><div class="pinfoot"><button class="primary wide" id="nnext">인수인계용 위키 만들기</button></div>`,
    r=>{r.querySelector("#nnext").onclick=()=>{V.phase="setup";s.phase="setup";V.newf=new Set();$("gleg").innerHTML=LEG_CMP();restyle();persist();home();s3card();s3setup()}});return}
  if(V.phase=="setup"){card("인수인계 부탁","",`<div class="sidebox">${todo([["용도는 선배 부탁대로 적어 두었습니다. 이번에는 선배 메모가 없으니 파일 쌍 세 개는 직접 판단해서 답하세요.","다 답하셨으면 [그래프 만들기]를 누르세요.",false,"#tQ"]])}</div>`);return}
- if(V.phase=="made"){card("인수인계 부탁","",`<div class="sidebox">${todo([["아래에 선배의 답이 있습니다. 오른쪽에서는 무엇이 바뀌었는지 볼 수 있습니다.","다 보셨으면 [세 그래프 비교하기]를 누르세요.",false,"#mnext"]])}</div>${pairCmp(D.intents.handover,(s.setup||{}).ans)}<div class="pinfoot"><button class="primary wide" id="mnext">세 그래프 비교하기</button></div>`,
-   r=>{r.querySelector("#mnext").onclick=()=>{V.phase="compare";s.phase="compare";log("phase","compare");$("ba").hidden=false;s3tabs();home();s3card();tour([{el:"#ba",side:"bottom",k:"인수인계 부탁",title:"세 그래프 오가기",text:"용도 없이 만든 그래프, 발표용, 인수인계용을 이 탭으로 오갑니다. 세 개를 한 번씩 눌러 보세요.",btn:"확인"}])}});return}
+ if(V.phase=="made"){card("인수인계 부탁","",`<div class="sidebox">${todo([["아래에서 내 답을 선배의 답과 비교해 보세요. 그래프에서 무엇이 바뀌었는지는 오른쪽에 있습니다.","다 보셨으면 [세 그래프 비교하기]를 누르세요.",false,"#mnext"]])}</div>${pairCmp(D.intents.handover,(s.setup||{}).ans)}<div class="pinfoot"><button class="primary wide" id="mnext">세 그래프 비교하기</button></div>`,
+   r=>{r.querySelector("#mnext").onclick=()=>{V.phase="compare";s.phase="compare";log("phase","compare");$("ba").hidden=false;s3tabs();home();s3card();tour([{el:"#ba",k:"인수인계 부탁",title:"세 그래프 오가기",text:"용도 없이 만든 그래프, 발표용, 인수인계용을 이 탭으로 오갑니다. 세 개를 한 번씩 눌러 보세요.",btn:"확인"}])}});return}
  if(V.phase=="compare"){const all=S3V.every(([v])=>s.views[v]||V.view==v);
   card("세 그래프 비교","",`<div class="sidebox">${todo([["위쪽 탭을 한 번씩 눌러 세 그래프를 비교하세요.","다 보셨으면 [질문에 답하기]를 누르세요.",all,all?null:"#ba"]])}</div>
    <div class="sidebox"><div class="sh">두 용도</div><div class="intents">${[D.intents.talk,D.intents.handover].map((it,i)=>`<div class="intent on"><span class="n">${i+1}</span><div><b>${esc(it.label)}</b><span class="sit">${esc(it.purpose)}</span></div></div>`).join("")}</div></div>
@@ -1942,7 +2043,7 @@ function s3card(){const s=S(),Q=s.q;persist();
   <div class="qblk"><div class="qh">한 줄 소감 <span class="hint">(선택)</span></div><textarea id="inote" class="short">${esc(Q.note||"")}</textarea></div>`,
   `<div class="err" id="ierr"></div><button class="primary wide" id="inext">다음으로</button>`,
   r=>{autoNext(r);bindScales(r,Q,()=>{$("ierr").textContent="";persist()});r.querySelector("#inote").oninput=e=>{Q.note=e.target.value};
-   r.querySelector("#inext").onclick=()=>{if(!ok())return $("ierr").textContent="세 문항에 모두 답하세요.";persist();go(step+1)}},{open:true,dlabel:"내용과 근거"})}
+   r.querySelector("#inext").onclick=()=>{if(!ok())return $("ierr").textContent="세 문항에 모두 답해 주세요.";persist();go(step+1)}},{open:true,dlabel:"내용과 근거"})}
 function s3setup(){const s=S(),H=D.intents.handover;setupSheet(H,s.setup||(s.setup={}),evs=>{s.pairEv=evs;V.phase="made";s.phase="made";V.view="hand";(s.views=s.views||{}).hand=1;
  V.lay={talk:net.getPositions()};intentMade(D.intents.ours_s2,handG(),evs,H,"s2","hand");s3card()},true)}
 
@@ -1965,7 +2066,7 @@ const BTNDO={edge_confirm:"[중요한 연결로 표시]는 선을 굵게 해서 
  edge_irrelevant:"[이번 용도엔 필요 없음]은 관계는 맞지만 이번 용도에 필요 없는 연결을 숨깁니다.",node_move:"[그룹 옮기기]는 파일을 다른 그룹으로 옮깁니다.",node_ungroup:"파일을 그룹에서 뺐습니다.",
  node_level:"중요도 버튼은 파일 점의 크기를 바꿉니다.",edge_add:"[다른 파일과 잇기]는 새 연결을 만듭니다."};
 const touches=(it,ev)=>{const f=new Set(it.files);return [ev.source,ev.target,ev.node].some(x=>x&&f.has(x))};
-function wrongMsg(it,ev,t){if(!touches(it,ev))return "방금 고친 곳은 이 항목과 관계없는 곳입니다.";if(it.wrongs&&it.wrongs[t])return it.wrongs[t];
+function wrongMsg(it,ev,t){if(!touches(it,ev))return "방금 고친 곳은 이 항목과 상관없는 곳입니다.";if(it.wrongs&&it.wrongs[t])return it.wrongs[t];
  if(t==it.fix)return "버튼은 맞게 골랐습니다. 고친 곳이 조금 다릅니다.";return `${BTNDO[t]||""} 이 항목에 필요한 것과는 다릅니다.`}
 const secOf=x=>Math.round((Date.now()-(x.t0||Date.now()))/1000);
 function focusItem(it,R){if(!it)return;const x=R[it.id]||(R[it.id]={});if(!x.t0)x.t0=Date.now();log("item",it.id);
@@ -1974,21 +2075,22 @@ function focusItem(it,R){if(!it)return;const x=R[it.id]||(R[it.id]={});if(!x.t0)
  pulseItem(it);focusOn(it.files.length>1?it.files:[...hn])}
 /* the left card: done needs in short, the current one with what to do now, then what is left */
 function coachHtml(items,R,cur){const first=items.findIndex(y=>y.level=="self");return `<div class="clist">${items.map((it,i)=>{const x=R[it.id]||{},done=itemDone(it,R),now=cur&&cur.id==it.id;
- const mk=done?(x.ok?"✎":x.skip?"–":"✓"):i+1,cls=done?(x.ok?"fixed":x.skip?"skipped":"fine"):"",head=`<div class="ct"><span class="cm">${mk}</span><span class="cn">${esc(it.need)}</span></div>`;
+ const mk=done?(x.skip?"–":"✓"):i+1,cls=done?(x.ok?"fixed":x.skip?"skipped":"fine"):"",head=`<div class="ct"><span class="cm">${mk}</span><span class="cn">${esc(it.need)}</span></div>`;
  if(!now)return `<div class="ci ${cls}">${head}</div>`;
- if(done)return `<div class="ci cur ${cls}">${head}<div class="cact"><p class="chint how">${esc(x.ok?it.after:x.skip?`건너뛰었습니다. ${it.hints[it.hints.length-1]}`:x.judge=="right"?it.right:it.extra)}</p></div></div>`;
+ if(done)return `<div class="ci cur ${cls}">${head}<div class="cact"><p class="chint how">${esc(x.ok?it.after:x.skip?`넘어갔습니다. 고치는 방법: ${(it.hints||it.guide||[]).slice(-1)[0]||""}`:x.judge=="right"?it.right:it.extra)}</p></div></div>`;
  if(it.level=="guide"){const st=stepOf(it);return `<div class="ci cur">${head}<div class="cact">${it.guide.map((g,j)=>`<p class="cstep ${j<st?"past":j==st?"now":"next"}"><i>${j<st?"✓":j+1}</i>${esc(g)}</p>`).join("")}
-  ${x.miss?`<p class="cwarn">${esc(it.notyet)} 다른 버튼을 눌렀다면 오른쪽 [되돌리기]를 먼저 눌러 주세요.</p>`:""}</div></div>`}
+  ${x.miss?`<p class="cwarn">${esc(it.notyet)} 다른 버튼을 눌렀다면 오른쪽 [되돌리기]로 되돌릴 수 있습니다.</p><div class="cbtn"><button class="sm ghost" data-refocus="1">이 항목 위치로 다시 가기</button><button class="sm ghost" data-skip="1">이 항목은 넘어가기</button></div>`:""}</div></div>`}
  const H=it.hints||[],h=x.hint||0;
- const say=it.level=="problem"?it.problem:`${[].concat(it.look).map(base).join("와 ")}부터 보세요.`;
- return `<div class="ci cur">${head}<div class="cact"><p class="cstep now"><i>!</i>${esc(say)}</p>
-  <div class="cbtn">${h<H.length?`<button class="sm ghost" data-hint="1">힌트 보기</button>`:""}${it.level=="self"&&items.some(y=>!y.fix)?`<button class="sm" data-nofix="1">고칠 것 없음</button>`:""}${it.fix&&h>=H.length?`<button class="sm ghost" data-skip="1">건너뛰기</button>`:""}</div>
-  ${x.msg?`<p class="cwarn">${esc(x.msg)}</p>`:""}${H.slice(0,h).map((t,j)=>`<p class="chint"><b>힌트${H.length>1?" "+(j+1):""}</b> ${esc(t)}</p>`).join("")}</div></div>`}).join("")}</div>`}
+ const say=it.level=="problem"?it.problem:it.where||[].concat(it.look).map(base).join(", ");
+ return `<div class="ci cur">${head}<div class="cact">${it.level=="problem"?`<p class="cstep now"><i>!</i>${esc(say)}</p>`:`<p class="cwhere"><b>살펴볼 곳</b>${esc(say)}</p>`}
+  <div class="cbtn">${h<H.length?`<button class="sm ghost" data-hint="1">힌트 보기</button>`:""}${it.level=="self"&&items.some(y=>!y.fix)?`<button class="sm" data-nofix="1">고칠 것 없음</button>`:""}${it.fix&&(h>=H.length||x.miss)?`<button class="sm ghost" data-skip="1">${x.miss?"이 항목은 넘어가기":"건너뛰기"}</button>`:""}</div>
+  ${x.msg?`<p class="cwarn">${esc(x.msg)}</p><button class="sm ghost" data-refocus="1">이 항목 위치로 다시 가기</button>`:""}${H.slice(0,h).map((t,j)=>`<p class="chint"><b>힌트${H.length>1?" "+(j+1):""}</b> ${esc(t)}</p>`).join("")}</div></div>`}).join("")}</div>`}
 function coachBind(r,items,R,again){const it=curItem(items,R),x=it?(R[it.id]||(R[it.id]={})):null;
  const h=r.querySelector("[data-hint]");if(h)h.onclick=()=>{x.hint=(x.hint||0)+1;(x.hintAt=x.hintAt||[]).push(secOf(x));log("hint",[it.id,x.hint]);if(it.level=="self"&&x.hint==1)pulseItem(it);persist();again()};
  const nf=r.querySelector("[data-nofix]");if(nf)nf.onclick=()=>{
   if(!it.fix){x.judge="right";x.fresh=true;x.sec=secOf(x);x.msg=null;V.pulse.clear();const k=ekey(...it.files);log("judge",[it.id,"nofix"]);persist();if(V.E[k])openEdge(k);stick({hn:new Set(it.files),he:new Set(V.E[k]?[k]:[])});focusOn(it.files)}
   else{x.nofix=(x.nofix||0)+1;x.msg="아직 고칠 곳이 남아 있습니다. 아래 힌트를 보세요.";if((x.hint||0)<1){x.hint=1;pulseItem(it)}log("nofix_wrong",it.id)}persist();again()};
+ const rf=r.querySelector("[data-refocus]");if(rf)rf.onclick=()=>{log("refocus",it.id);home();focusItem(it,R);again()};
  const sk=r.querySelector("[data-skip]");if(sk)sk.onclick=()=>{x.skip=true;x.fresh=true;x.sec=secOf(x);x.msg=null;V.pulse.clear();log("skip",it.id);persist();again()};
  const nx=r.querySelector("#nextItem");if(nx)nx.onclick=()=>{if(it)delete (R[it.id]||{}).fresh;const n=curItem(items,R);persist();home();if(n)focusItem(n,R);else{V.fstart=null;V.pulse.clear();stick(null)}again();}}
 function coachNudge(items,R){const it=curItem(items,R);if(!it||!it.fix||itemDone(it,R))return null;const x=R[it.id]||{};
@@ -2005,7 +2107,34 @@ function coachEvent(items,R,ev){const it=curItem(items,R);if(!it)return;const x=
 
 /* ---------- scene 4: what the next student needs, fixed with a guide; the last one judged alone ---------- */
 const FIXHELP=`<div class="fxh"><div><div class="fh">선을 눌렀을 때</div><dl><dt>중요한 연결로 표시</dt><dd>흐린 선을 굵게 해서 잘 보이게 합니다.</dd><dt>방향 바꾸기</dt><dd>화살표 방향을 반대로 바꿉니다.</dd><dt>숨기기: 관계가 틀림</dt><dd>사실과 다른 연결을 숨깁니다.</dd><dt>숨기기: 이번 용도엔 필요 없음</dt><dd>관계는 맞지만 이번 용도에 필요 없는 연결을 숨깁니다.</dd></dl></div>
- <div><div class="fh">파일을 눌렀을 때</div><dl><dt>중요도 상·중·하</dt><dd>점 크기를 바꿉니다. 처음 볼 파일일수록 크게 합니다.</dd><dt>그룹 옮기기</dt><dd>누른 뒤 왼쪽 그룹 목록에서 옮길 그룹을 고릅니다.</dd><dt>다른 파일과 잇기</dt><dd>새 연결을 만듭니다.</dd></dl></div></div>`;
+ <div><div class="fh">파일을 눌렀을 때</div><dl><dt>중요도 상·중·하</dt><dd>점 크기를 바꿉니다. 처음 볼 파일일수록 크게 합니다.</dd><dt>그룹 옮기기</dt><dd>누른 뒤 그래프의 그룹 상자나 왼쪽 그룹 목록에서 옮길 그룹을 고릅니다.</dd><dt>다른 파일과 잇기</dt><dd>새 연결을 만듭니다.</dd></dl></div></div>`;
+/* scene 4 tutorial: every fix button on one card, each with its own small looping picture (click, press, result).
+   Pure CSS, drawn apart from the real graph, so nothing is changed or logged. */
+function fxTiles(){const P=PALETTE,A=`<circle cx="28" cy="35" r="7" fill="${P[0]}"/><circle cx="172" cy="35" r="7" fill="${P[0]}"/>`,
+ R=(x,y,c="rip")=>`<circle class="${c}" cx="${x}" cy="${y}" r="8"/>`,arrow=`<path class="ah" d="M163,35 l-11,-5.5 v11 z"/>`,
+ chip=(t,on)=>`<span class="chip${on?" p":""}"><span>${t}</span></span>`,
+ tile=(i,svg,chips,txt)=>`<div class="fxt"><svg viewBox="0 0 200 70" aria-hidden="true">${svg}</svg><div class="chips">${chips}</div><p>${txt}</p></div>`;
+ const edge=[
+  tile(0,`<line class="fa" x1="36" y1="35" x2="164" y2="35"/><line class="ln show" x1="36" y1="35" x2="164" y2="35" style="stroke-width:5.5"/>${A}${R(100,35)}`,chip("중요한 연결로 표시",1),"흐린 선을 굵게 해서 잘 보이게 합니다."),
+  tile(1,`<line class="ln" x1="36" y1="35" x2="164" y2="35"/><path class="ah hide" d="M163,35 l-11,-5.5 v11 z"/><path class="ghost" d="M150,22 Q100,6 50,22" marker-end=""/><path class="ghost" d="M56,17 l-6,5 l8,2"/><path class="ah show" d="M37,35 l11,-5.5 v11 z"/>${A}${R(100,35)}`,chip("방향 바꾸기",1),"화살표 방향을 반대로 바꿉니다."),
+  tile(2,`<g class="hide"><line class="ln" x1="36" y1="35" x2="164" y2="35"/>${arrow}</g><text class="ghost xm" x="100" y="40" text-anchor="middle">✕</text>${A}${R(100,35)}`,`<span class="lbl">숨기기</span>${chip("관계가 틀림",1)}`,"사실과 다른 연결을 숨깁니다."),
+  tile(3,`<g class="hide"><line class="ln" x1="36" y1="35" x2="164" y2="35"/>${arrow}</g><text class="ghost xm" x="100" y="40" text-anchor="middle">✕</text>${A}${R(100,35)}`,`<span class="lbl">숨기기</span>${chip("이번 용도엔 필요 없음",1)}`,"관계는 맞지만 이번 용도에 필요 없는 연결을 숨깁니다.")];
+ const node=[
+  tile(4,`<line class="fa" x1="100" y1="35" x2="36" y2="52"/><line class="fa" x1="100" y1="35" x2="166" y2="20"/><circle cx="36" cy="52" r="5" fill="${P[0]}"/><circle cx="166" cy="20" r="5" fill="${P[2]}"/><circle class="grow" cx="100" cy="35" r="6" fill="${P[0]}"/><circle class="ghost" cx="100" cy="35" r="6"/>${R(100,35)}`,
+   `<span class="lbl">중요도</span>${chip("상",1)}${chip("중")}${chip("하")}`,"점 크기를 바꿉니다. 처음 열어 볼 파일일수록 크게 합니다."),
+  tile(5,`<rect x="6" y="8" width="88" height="56" rx="8" fill="${P[0]}" fill-opacity=".08" stroke="${P[0]}" stroke-opacity=".7"/><rect x="106" y="8" width="88" height="56" rx="8" fill="${P[1]}" fill-opacity=".08" stroke="${P[1]}" stroke-opacity=".7"/>
+   <circle cx="172" cy="48" r="5" fill="${P[1]}"/><circle class="ghost" cx="50" cy="34" r="7"/><path class="ghost" d="M60,34 H138"/><path class="ghost" d="M133,30 l6,4 l-6,4"/><g class="mv"><circle cx="50" cy="34" r="7" fill="${P[0]}"/></g>${R(50,34)}${R(132,22,"rip2")}`,chip("그룹 옮기기",1),"버튼을 누른 뒤 옮길 그룹 상자를 누릅니다. 점 색이 그 그룹 색으로 바뀝니다."),
+  tile(6,`<line class="ln draw" pathLength="100" x1="40" y1="42" x2="160" y2="28" style="stroke-width:3"/><circle cx="40" cy="42" r="7" fill="${P[0]}"/><circle cx="160" cy="28" r="7" fill="${P[1]}"/>${R(40,42)}${R(160,28,"rip2")}`,chip("다른 파일과 잇기",1),"버튼을 누른 뒤 이을 파일을 누르면 새 선이 생깁니다."),
+  tile(7,`<line class="fa" x1="36" y1="22" x2="164" y2="22"/><line class="ln show" x1="36" y1="22" x2="164" y2="22" style="stroke-width:5"/><line class="fa" x1="164" y1="22" x2="100" y2="56"/><line class="ln blink" x1="164" y1="22" x2="100" y2="56" style="stroke:#ffa940;stroke-width:4"/>
+   <circle cx="28" cy="22" r="6" fill="${P[0]}"/><circle cx="172" cy="22" r="6" fill="${P[0]}"/><circle cx="100" cy="58" r="6" fill="${P[2]}"/>${R(100,22)}`,`<span class="lbl">잘못 눌렀으면</span>${chip("되돌리기")}`,"고치면 비슷한 연결도 같이 바뀌고, 바뀐 선은 주황색으로 깜빡입니다.")];
+ return `<div class="fxd"><div><div class="fxgh fxhd"><span>선을 누르면</span><span class="fxtip">그림은 고친 뒤 모습입니다. 마우스를 올리면 바뀌는 과정이 보입니다</span></div><div class="fxrw">${edge.join("")}</div></div><div><div class="fxgh fxg4"><span>파일(점)을 누르면</span><span>고친 다음</span></div><div class="fxrw">${node.join("")}</div></div></div>`}
+function s4tour(again){
+ return [again?{el:null,xwide:true,k:"인수인계 점검",title:"고칠 때 쓰는 버튼",btn:"닫기",text:fxTiles()}
+  :{el:null,xwide:true,k:"인수인계 점검",title:"후배에게 필요한 것을 점검합니다",btn:"시작하기",foot:"첫 문제는 단계마다 안내합니다. 이 그림은 왼쪽 [버튼 설명]에서 다시 볼 수 있습니다.",text:`${msgHtml("후배가 위키 보다가 막힐 만한 데를 적어 봤어. 하나씩 고쳐 줘.")}
+  <p>왼쪽에 선배가 적은 문제 다섯 개가 있습니다. 메모에는 무엇이 불편한지만 적혀 있으니, 아래 버튼 중 맞는 것을 골라 고치면 됩니다. 버튼은 선이나 점을 누르면 오른쪽에 나옵니다.</p>${fxTiles()}`}]}
+/* a click plays one tile (for touch screens and for anyone who prefers to click); another click stops it */
+document.addEventListener("click",e=>{const t=e.target.closest(".fxt");if(!t)return;const on=!t.classList.contains("on");document.querySelectorAll(".fxt.on").forEach(x=>x.classList.remove("on"));t.classList.toggle("on",on)});
+document.addEventListener("click",e=>{if(e.target.closest("#fxReplay")){log("fx_replay",1);tour(s4tour(true))}});
 const stripRep=rep=>JSON.parse(JSON.stringify({direct:rep.direct,automatic:rep.automatic}));
 function s4(){
  const s=S(),C4=D.check,H=D.intents.handover;s.items=s.items||{};s.applied=s.applied||[];
@@ -2016,15 +2145,12 @@ function s4(){
  V.pulseT=setInterval(()=>{V.pulseOn=!V.pulseOn;if(V.pulse.size)restyle()},600);
  if(s.applied.length){V.replay=true;s.applied.forEach(rep=>applyRows(rep));V.replay=false}
  draw({then:()=>{const n=curItem(C4.items,s.items);if(n)focusItem(n,s.items);s4card()}});home();capIntent(H.label);$("gleg").innerHTML=LEG_FIX();s4card();
- if(!s.toured)tour([{el:null,xwide:true,k:"인수인계 점검",title:"후배에게 필요한 것을 점검합니다",btn:"시작하기",text:`${msgHtml("후배가 위키 보다가 막힐 만한 데를 적어 봤어. 하나씩 고쳐 줘.")}
-  <div class="lead3"><p>왼쪽에 선배가 적은 문제 다섯 가지가 있습니다. 하나씩 그래프에서 찾아 고칩니다. 첫 문제는 단계별로 안내하고, 뒤로 갈수록 안내가 줄어 마지막 세 문제는 어느 파일부터 볼지만 알려 드립니다.</p>
-  <p>고칠 때 쓰는 버튼입니다. 파일이나 선을 누르면 오른쪽에 나오고, 왼쪽 [버튼 설명]에서 다시 볼 수 있습니다.</p>${FIXHELP}
-  <p class="hint">버튼을 누르면 그래프가 바로 바뀌고 오른쪽에 같이 바뀐 것이 나옵니다. 납득되지 않으면 [동의하지 않음]에 체크하세요.</p></div>`}],()=>{s.toured=true});
+ if(!s.toured)tour(s4tour(),()=>{s.toured=true});
 }
 function s4home(){return `<div class="empty-state"><h2>점이나 선을 눌러 보세요</h2><p>내용과 고치는 버튼이 여기에 나옵니다.</p></div>`}
 function s4card(){const s=S(),C4=D.check,R=s.items,cur=curItem(C4.items,R),all=!cur;
  const fresh=cur&&(R[cur.id]||{}).fresh;V.nudge=null;
- card("인수인계 점검","",`<div class="sidebox"><div class="sh">선배가 적은 문제</div>${coachHtml(C4.items,R,cur)}<details class="fxhelp"><summary>버튼 설명</summary>${FIXHELP}</details></div>
+ card("인수인계 점검","",`<div class="sidebox"><div class="sh">선배가 적은 문제</div>${coachHtml(C4.items,R,cur)}<details class="fxhelp"><summary>버튼 설명</summary>${FIXHELP}<button class="linkish" id="fxReplay">그림으로 다시 보기</button></details></div>
   ${fresh?`<div class="pinfoot"><button class="primary wide" id="nextItem">${C4.items.indexOf(cur)==C4.items.length-1?"점검 마치기":"다음 항목"}</button></div>`:""}
   ${all?`<div class="sidebox"><p class="say">다섯 항목을 모두 마쳤습니다.</p></div><div class="pinfoot"><button class="primary wide" id="s4next">다음으로</button></div>`:""}`,
   r=>{coachBind(r,C4.items,R,s4card);const nx=r.querySelector("#s4next");if(nx)nx.onclick=()=>{s.disagree=[...(V.dis||[])];persist();go(step+1)}});
@@ -2041,33 +2167,54 @@ function s5(){
  V.replay=true;const again={direct:[],automatic:[]};(s4s.applied||[]).forEach(rep=>{applyRows(rep);again.direct.push(...rep.direct);again.automatic.push(...rep.automatic)});
  const ce=V.E[ekey(...D.check.items.find(i=>i.id=="c_talk").goal.edge)],hid=!!(ce&&ce.status=="removed_irrelevant");
  const follow=hid?F.follow.rows:[];if(follow.length)applyRows({direct:[],automatic:follow});s.followed=follow.length;V.replay=false;
- V.rebuild={direct:again.direct.filter(r=>r.files.every(f=>V.node[f])),automatic:follow};V.real=clone(V.g);V.join=clone(D.projects[D.main].graphs.ours);
+ V.rebuild={direct:netRows(again.direct.filter(r=>r.files.every(f=>V.node[f]))),automatic:follow};V.real=clone(V.g);V.join=clone(D.projects[D.main].graphs.ours);
  V.phase=s.phase||"rebuild";V.view=V.phase=="done"?"final":"real";if(V.phase=="rebuild")V.newf=new Set(F.new);
  draw({then:()=>{(V.lay=V.lay||{})[V.view]=net.getPositions();if(V.phase=="rebuild")s5report();if(V.phase=="succ")s5find()}});
  capIntent(H.label);$("gleg").innerHTML=LEG_FIX();s5tabs();home();s5card();
  if(!s.toured)tour([{el:null,xwide:true,k:"넘겨주기",title:"마지막 파일이 올라왔습니다",btn:"확인하기",text:`${msgHtml("마지막으로 아이디어 메모랑 프로젝트 페이지 올렸어. 이것까지 반영해서 후배한테 넘기자.")}
   <div class="newfiles"><b>새로 들어온 파일 2개</b>${F.new.map(p=>`<span>${esc(base(p))}</span>`).join("")}</div>
   <div class="lead3"><p>파일이 늘면 ProjectWiki는 위키를 처음부터 다시 만듭니다. 이때 앞에서 준 피드백을 다시 적용해서 고친 곳이 그대로 남습니다.</p>
-  <p>다시 만든 위키를 확인한 뒤 후배 입장에서 이 위키로 두 가지를 찾습니다.</p></div>`}],()=>{s.toured=true});
+  <p>고친 곳이 남았는지 확인한 뒤, 후배 입장에서 이 위키로 두 가지를 찾습니다.</p></div>`}],()=>{s.toured=true});
 }
-function s5report(){if(!V.rebuild)return;const n=V.rebuild.direct.length;
- showReport(V.rebuild,null,{title:"위키를 다시 만들었습니다",lead:`새 파일 2개를 읽고 앞에서 준 피드백 ${n}건을 다시 적용했습니다.${V.rebuild.automatic.length?" 새 파일에도 앞의 기준을 적용한 연결이 하나 있습니다. 납득되지 않으면 [동의하지 않음]에 체크하세요.":""}`,dlabel:"다시 적용한 피드백"})}
-function s5home(){if(V.phase=="rebuild"&&V.view=="raw")return `<div class="empty-state"><h2>피드백 없이 다시 만들었다면</h2><p>앞에서 고친 곳이 처음 상태로 돌아가 있습니다. 예를 들어 train.py와 base.yaml 사이 선은 다시 흐려서 보이지 않습니다. 위쪽 [다시 만든 위키]와 비교하세요.</p></div>`;return null}
+/* several presses on one link or file show as one change (first state -> last state); a change that ended where it began is left out */
+function netRows(rows){const M=new Map(),same=(a,b)=>JSON.stringify(a)==JSON.stringify(b);
+ rows.forEach(r=>{const k=r.files.length>1?"e:"+ekey(...r.files):r.from_level!==undefined?"l:"+r.files[0]:r.from_group!==undefined?"g:"+r.files[0]:"x:"+M.size;const o=M.get(k);
+  if(!o){M.set(k,clone(r));return}const m=clone(r);if(o.before!==undefined)m.before=o.before;if(o.from_level!==undefined)m.from_level=o.from_level;if(o.from_group!==undefined)m.from_group=o.from_group;M.set(k,m)});
+ return [...M.values()].filter(r=>r.from_level!==undefined?r.from_level!=r.to_level:r.from_group!==undefined?r.from_group!=r.to_group:!(r.before&&r.after&&same(r.before,r.after)&&r.action!="방향 수정"))}
+function s5report(){if(!V.rebuild)return;const rows=V.rebuild.direct,na=V.rebuild.automatic.length;
+ showReport(V.rebuild,null,{title:"위키를 다시 만들었습니다",dlabel:"인수인계 점검에서 고친 것",directHtml:keepHtml(rows),
+  lead:`새 파일 2개까지 읽고 위키를 처음부터 다시 만들었습니다. ${rows.length?`인수인계 점검에서 고친 ${rows.length}곳은 다시 적용해서 그대로 남아 있습니다.`:"인수인계 점검에서 고친 곳이 없어 처음 만든 그대로입니다."}${na?` 새 파일 쪽 연결 ${na}개에도 같은 기준을 적용했습니다.`:""}`})}
+/* one row per fix: still applied?, what it looks like now, and what the same rebuild without feedback would show */
+function keepHtml(rows){if(!rows.length)return `<p class="hint">고친 곳이 없습니다.</p>`;
+ const rawE={},rawN={};V.raw.edges.forEach(e=>rawE[e.id]=e);V.raw.nodes.forEach(n=>rawN[n.id]=n);
+ const gname=(g,id)=>{const n=g.nodes.find(x=>x.id==id),gr=n&&g.groups.find(q=>q.id==n.group);return gr?gr.name:"-"},est=e=>!e||!shown(e)?"숨김":TIER[tier(+e.score)];
+ return `<div class="keep">${rows.map(r=>{const k=r.files.length>1?ekey(...r.files):"",e=k&&V.E[k],ar=e&&DIRECTED.has(e.relation)?"→":"↔";
+  const nm=r.group_name!==undefined?r.group_name:r.files.length>1?`${stem(r.files[0])} ${ar} ${stem(r.files[1])}`:stem(r.files[0]);let now,raw,ok=true;
+  if(r.from_level!==undefined){const n=V.node[r.files[0]];now=`중요도 ${LVN[r.to_level]}`;raw=`중요도 ${LVN[(rawN[r.files[0]]||{}).level]||"-"}`;ok=!!n&&n.level==r.to_level}
+  else if(r.from_group!==undefined){now=r.to_group;raw=gname(V.raw,r.files[0]);ok=gname(V.g,r.files[0])==r.to_group}
+  else if(r.action=="방향 수정"){now="바꾼 방향";raw="원래 방향"}
+  else if(k){now=est(e);raw=est(rawE[k]);if(r.after)ok=r.after.visible?now==TIER[tier(+r.after.score)]:now=="숨김"}
+  else{now=r.action||"";raw="-"}
+  return `<button class="kp${ok?"":" off"}" data-kf="${esc(r.files.join("|"))}"><span class="ok">${ok?"✓":"!"}</span><span class="kt"><b>${esc(nm)}</b><span class="ka">${esc(ACT[r.action]||(r.from_level!==undefined?"중요도 바꾸기":r.from_group!==undefined?"그룹 옮기기":r.action||""))}</span></span><span class="ks"><span class="now">지금 ${esc(now)}</span><span class="raw">피드백 없이 ${esc(raw)}</span></span></button>`}).join("")}</div>
+  <div class="kcmp"><p>줄을 누르면 그래프에서 그 자리를 보여 줍니다. 피드백 없이 다시 만든 그래프도 볼 수 있습니다.</p><button class="sm" id="seeRaw">피드백 없이 만든 그래프 보기</button></div>`}
+document.addEventListener("click",e=>{const kp=e.target.closest(".kp");if(kp&&V){const f=kp.dataset.kf.split("|").filter(x=>V.node[x]),k=f.length>1?ekey(...f):"";if(!f.length)return;log("keep_focus",f);if(V.flashT){clearInterval(V.flashT);V.flashT=null;V.flashOn=false;V.diff={};V.diffDir={}}stick({hn:new Set(f),he:new Set(k&&V.E[k]?[k]:[])});focusOn(f);return}
+ if(e.target.closest("#seeRaw")&&V)s5view("raw");if(e.target.closest("#backReal")&&V)s5view("real")});
+function s5home(){if(V.phase=="rebuild"&&V.view=="raw")return `<div class="empty-state"><h2>피드백 없이 만든 그래프</h2><p>같은 파일로 다시 만들되 앞에서 준 피드백을 적용하지 않은 그래프입니다. 인수인계 점검에서 고친 곳이 처음 상태로 돌아가 있습니다. 예를 들어 train.py와 base.yaml 사이 선은 다시 흐려져 숨겨집니다.</p><button class="primary" id="backReal">다시 만든 위키로 돌아가기</button></div>`;return null}
 document.addEventListener("click",e=>{if(e.target.closest("#seeRe")&&V&&V.rebuild){log("see_rebuild");s5report()}});
-function s5tabs(){const ba=$("ba");if(!ba)return;const set=V.phase=="rebuild"?S5R:V.phase=="done"?S5V:null;ba.hidden=!set;if(!set)return;
+function s5tabs(){const ba=$("ba");if(!ba)return;const set=V.phase=="done"?S5V:null;ba.hidden=!set;if(!set)return;
  ba.innerHTML=set.map(([v,l])=>`<button data-v="${v}" aria-pressed="${V.view==v}">${l}</button>`).join("");ba.querySelectorAll("button").forEach(b=>b.onclick=()=>s5view(b.dataset.v))}
 function s5view(v){if(V.view==v)return;const s=S();V.view=v;log("view",v);(s.views=s.views||{})[v]=(s.views[v]||0)+1;s5tabs();
  const g=v=="raw"?V.raw:v=="real"?V.real:v=="join"?V.join:V.finalG;V.hideFaint=v!="join";
  morph(clone(g),{key:v,prio:new Set(),then:()=>{if(v=="real")s5report();else home()}});if(v=="raw")home();
- if(v=="join"){$("gcap").innerHTML=`<span class="ik base">합류 때</span>파일 23개, 용도 없음`;$("gleg").innerHTML=LEG_BASE()}else if(v=="final"){capIntent("넘겨줄 위키 (파일 28개)");$("gleg").innerHTML=LEG_FIX()}else capIntent(D.intents.handover.label);
+ if(v=="raw"){$("gcap").innerHTML=`<span class="ik base">비교용</span>피드백 없이 다시 만든 그래프`}else if(v=="join"){$("gcap").innerHTML=`<span class="ik base">합류 때</span>파일 23개, 용도 없음`;$("gleg").innerHTML=LEG_BASE()}else if(v=="final"){capIntent("넘겨줄 위키 (파일 28개)");$("gleg").innerHTML=LEG_FIX()}else capIntent(D.intents.handover.label);
  s5card()}
 /* the next student's look-ups: each is answered by a link the participant fixed in scene 4 */
 function s5find(){const s=S(),f=D.succ_finds[s.finds.length];if(!f)return;findOpen(f);markStart();s5card()}
 function s5answer(ans){const s=S(),f=D.succ_finds[s.finds.length],rec=findClose(ans,"ours");s.finds.push(rec);persist();V.fb={f,rec};
  const path=[f.start,...(f.via?[f.via]:[]),f.ok[0]],he=new Set();path.slice(1).forEach((x,i)=>{const k=ekey(path[i],x);if(V.E[k])he.add(k)});stick({hn:new Set(path),he});focusOn(path);s5card()}
 function s5card(){const s=S();persist();
- if(V.phase=="rebuild"){const seen=s.views.raw;
-  card("넘겨주기","",`<div class="sidebox">${todo([[`오른쪽에 위키를 다시 만든 결과가 있습니다. 인수인계 점검에서 고친 ${Object.values((LOG.steps.s4||{}).items||{}).filter(x=>x.ok).length}곳이 그대로 남아 있습니다.`,seen?"확인하셨으면 [후배가 되어 보기]를 누르세요.":"위쪽 [피드백 없이 다시 만들었다면]을 누르면 고친 것이 없을 때와 비교해 볼 수 있습니다.",false,seen?"#snext":"#ba"]])}</div>
+ if(V.phase=="rebuild"){
+  card("넘겨주기","",`<div class="sidebox">${todo([[V.rebuild.direct.length?"새 파일까지 넣어 위키를 다시 만들었습니다. 오른쪽 목록에서 인수인계 점검 때 고친 것이 남아 있는지 확인해 보세요.":"새 파일까지 넣어 위키를 다시 만들었습니다. 오른쪽에서 바뀐 것을 확인해 보세요.","확인하셨으면 [후배가 되어 보기]를 누르세요.",false,"#snext"]])}</div>
    <div class="pinfoot"><button class="primary wide" id="snext">후배가 되어 보기</button></div>`,
    r=>{r.querySelector("#snext").onclick=()=>{s.disagree=[...(V.dis||[])];const go2=()=>{V.phase="succ";s.phase="succ";V.newf=new Set();persist();s5tabs();home();
      tour([{el:null,wide:true,k:"넘겨주기",title:"이제 후배가 되어 봅니다",btn:"시작하기",text:`<div class="lead3"><p>다음 학기에 이 연구실에 들어온 후배라고 생각해 주세요. 선배는 졸업했고 넘겨받은 위키만 있습니다.</p><p>학습과 평가를 다시 돌려 보려면 알아야 할 것 두 가지를 위키에서 찾아 주세요.</p></div>`}],()=>s5find())};
@@ -2075,11 +2222,11 @@ function s5card(){const s=S();persist();
  if(V.phase=="succ"){const n=s.finds.length,N=D.succ_finds.length;
   if(V.fb){const {f,rec}=V.fb,last=n>=N;
    const fixed=!f.item||((LOG.steps.s4||{}).items||{})[f.item]&&LOG.steps.s4.items[f.item].ok;
-   card(`후배가 되어 찾기 (${n}/${N})`,"",findGuide(D.succ_finds,s.finds,null,fixed?f.note:f.note_open||f.note)+`<div class="pinfoot"><button class="primary wide" id="fbnext">${last?"위키 넘겨주기":"다음 문제"}</button></div>`,
+   card(`후배가 되어 찾기 (${n}/${N})`,"",findGuide(D.succ_finds,s.finds,null,fixed?f.note:f.note_open||f.note,"위키 넘겨주기")+`<div class="pinfoot"><button class="primary wide" id="fbnext">${last?"위키 넘겨주기":"다음 문제"}</button></div>`,
     r=>{r.querySelector("#fbnext").onclick=()=>{V.fb=null;stick(null);if(!last){s5find();return}s5done()}});return}
   const f=D.succ_finds[n],sel=findSel();
   card(`후배가 되어 찾기 (${n+1}/${N})`,"",findGuide(D.succ_finds,s.finds,null)+findFoot(sel),r=>{r.querySelector("#fskip").onclick=()=>s5answer(null);r.querySelector("#fgo").onclick=()=>sel&&s5answer(sel)});return}
- card("넘겨준 위키","",`<div class="sidebox">${todo([["위쪽 탭으로 합류 때 본 그래프와 넘겨줄 위키를 비교할 수 있습니다.","다 보셨으면 [마지막 질문으로]를 누르세요.",false,"#fnext"]])}</div>
+ card("넘겨준 위키","",`<div class="sidebox">${todo([["위쪽 탭으로 합류 때 본 그래프와 넘겨줄 위키를 비교해 보세요.","다 보셨으면 [마지막 질문으로]를 누르세요.",false,"#fnext"]])}</div>
   <div class="pinfoot"><button class="primary wide" id="fnext">마지막 질문으로</button></div>`,r=>{r.querySelector("#fnext").onclick=()=>{persist();go(step+1)}})}
 function s5done(){const s=S();V.phase="done";s.phase="done";log("approve",1);V.finalG=clone(V.g);V.view="final";(V.lay=V.lay||{}).final=net.getPositions();s5tabs();persist();home();
  tour([{el:null,wide:true,k:"넘겨주기",title:"위키를 넘겼습니다",btn:"확인",text:`${msgHtml("고마워. 후배가 이걸로 바로 시작할 수 있겠다.")}`}],()=>s5card())}
@@ -2115,6 +2262,9 @@ function survey(){
  const A0=S().draft||S().answer||{};SURVEY.forEach(x=>{const v=A0[x.k];if(v==null)return;if(x.t=="text"){$("s_"+x.k).value=v;return}[].concat(v).forEach(y=>{const e=document.querySelector(`input[name=${x.k}][value="${y}"]`);if(e)e.checked=true})});cnt();
  $("svback").onclick=()=>{keep();go(step-1)};
  $("app").oninput=$("app").onchange=()=>{$("err").textContent="";cnt();keep()};
+ /* picking an answer (not ticking a checkbox, where several may follow) brings the next question into view */
+ $("app").addEventListener("change",e=>{if(e.target.type!="radio")return;const q=e.target.closest(".q");let n=q&&q.nextElementSibling;while(n&&!n.classList.contains("q")&&!n.classList.contains("svfoot"))n=n.nextElementSibling;
+  if(!n)return;const r=n.getBoundingClientRect();if(r.top>innerHeight*.5||r.bottom>innerHeight-24||r.top<0)setTimeout(()=>n.scrollIntoView({behavior:"smooth",block:"center"}),160)});
  $("send").onclick=()=>{const r=qRead(SURVEY,1);if(r.err)return $("err").textContent=r.err;S().answer=r.A;go(step+1)};
 }
 /* one column per value for the result sheet; the full log goes alongside */

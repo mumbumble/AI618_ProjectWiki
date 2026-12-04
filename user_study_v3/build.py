@@ -24,7 +24,7 @@ VISIBLE = ("proposed", "confirmed")
 
 INTRO = {
     MAIN: {"who": "식물 잎 사진 몇 장으로 병을 가려내는 모델(LeafProto)을 연구하는 연구실 선배의 폴더입니다. 방법 설계부터 메인 결과까지 들어 있습니다.",
-           "dirs": [["src", "모델, 학습, 평가, 그래프 그리는 코드"], ["configs", "학습 설정"], ["logs", "학습 기록"],
+           "dirs": [["src", "모델, 학습, 평가, 그림 그리는 코드"], ["configs", "학습 설정"], ["logs", "학습 기록"],
                     ["results", "실험 결과 표"], ["figures", "논문과 발표에 쓰는 그림"], ["paper", "논문 초안"],
                     ["docs", "방법 설명, 관련 연구 정리"], ["papers", "다른 논문을 읽고 쓴 노트"], ["notes", "랩미팅 회의록"],
                     ["README.md", "프로젝트 소개와 실행 방법"], ["admin, reading", "연구와 상관없는 파일"]],
@@ -52,8 +52,8 @@ FINDS = [
 SUCC_FINDS = [
     {"id": "n_model", "start": "src/leafproto_model.py", "q": "모델 코드(leafproto_model.py)가 불러 쓰는 코드는 어느 파일일까요?", "ok": ["src/freq_mix.py"],
      "note": "화살표는 쓰는 쪽에서 쓰이는 쪽으로 납니다. leafproto_model.py에서 나가는 ‘사용’ 화살표는 freq_mix.py로 갑니다. train.py와 evaluate.py는 반대로 모델 코드를 불러 씁니다."},
-    {"id": "n_log", "start": "logs/train_2026-10-08.log", "q": "학습 로그(train_2026-10-08.log)는 어떤 실험 설정으로 돌린 결과일까요?", "ok": ["configs/fewshot_5way.yaml"],
-     "note": "로그와 ‘사용’ 선으로 이어진 설정은 fewshot_5way.yaml입니다. base.yaml은 이 설정이 물려받는 기본값이라 로그와 바로 이어져 있지 않습니다."},
+    {"id": "n_log", "start": "logs/train_2026-10-08.log", "q": "학습 로그(train_2026-10-08.log)와 바로 이어진 실험 설정 파일은 어느 것일까요?", "ok": ["configs/fewshot_5way.yaml"],
+     "note": "fewshot_5way.yaml은 로그와 ‘사용’ 선으로 바로 이어져 있습니다. base.yaml은 이 설정이 물려받는 기본값이라 로그와 바로 이어져 있지 않습니다."},
 ]
 STUDY = {"who": "KAIST AI618 수업 팀 프로젝트", "delete_by": "2026년 12월 31일"}
 
