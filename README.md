@@ -8,6 +8,12 @@
 - 위키의 용도(예: 발표 준비, 코드 인수인계)를 정하면 그 용도에 맞게 연결을 정리합니다.
 - 연결·그룹·중요도를 화면에서 고치고, 완성한 위키를 그래프·뷰어·Markdown으로 내보냅니다.
 
+## 데모 영상
+
+[![ProjectWiki 데모 영상 (1분 34초)](assets/demo/projectwiki_demo_poster.jpg)](assets/demo/projectwiki_demo.mp4)
+
+<!-- README 안에서 바로 재생하려면: GitHub 웹에서 이 파일을 편집해 이 줄 자리에 assets/demo/projectwiki_demo.mp4를 끌어다 놓고, 바로 위 미리보기 줄을 지운 뒤 커밋합니다. -->
+
 ## 논문 자료 (Paper materials)
 
 리포트 “ProjectWiki: Evidence-Grounded, Purpose-Aware Relation Maps for Research Project Folders”에 쓴 코드, 벤치마크, 영상입니다.
