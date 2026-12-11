@@ -8,6 +8,18 @@
 - 위키의 용도(예: 발표 준비, 코드 인수인계)를 정하면 그 용도에 맞게 연결을 정리합니다.
 - 연결·그룹·중요도를 화면에서 고치고, 완성한 위키를 그래프·뷰어·Markdown으로 내보냅니다.
 
+## 논문 자료 (Paper materials)
+
+리포트 “ProjectWiki: Evidence-Grounded, Purpose-Aware Relation Maps for Research Project Folders”에 쓴 코드, 벤치마크, 영상입니다.
+
+| 자료 | 위치 |
+|---|---|
+| 데모 영상 (1분 34초, 영어 내레이션) | [assets/demo/projectwiki_demo.mp4](assets/demo/projectwiki_demo.mp4) |
+| 시스템 코드 (4장) | [projectwiki/](projectwiki/). 다섯 모델 단계는 [projectwiki/models/](projectwiki/models/), 구조는 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| 교정 방법 (4.4절, 부록 C) | [docs/PREFERENCE_METHODS.md](docs/PREFERENCE_METHODS.md) |
+| 벤치마크 (5장, 부록 D·E) | [benchmark/](benchmark/): 프로젝트 20개와 정답 그래프([gt/](benchmark/gt/)), 평가 코드([eval/](benchmark/eval/)), 결과([RESULTS.md](benchmark/RESULTS.md)), 정답 그래프 보기([gt_graphs.html](benchmark/gt_graphs.html)) |
+| 사용자 스터디 (6장, 부록 F) | [user_study_v3/](user_study_v3/) |
+
 ## 빠른 시작
 
 ```bash
