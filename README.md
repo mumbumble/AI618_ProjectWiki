@@ -11,7 +11,9 @@ ProjectWiki turns a research project folder (papers, code, configs, data, figure
 
 ## Demo video
 
-[![ProjectWiki demo video (1:34)](assets/demo/projectwiki_demo_poster.jpg)](assets/demo/projectwiki_demo.mp4)
+[![ProjectWiki demo (1:36)](assets/demo/projectwiki_demo.webp)](assets/demo/projectwiki_demo.mp4)
+
+The demo plays here without sound. [Watch it with narration (1:36, mp4)](assets/demo/projectwiki_demo.mp4).
 
 ## Highlights
 
